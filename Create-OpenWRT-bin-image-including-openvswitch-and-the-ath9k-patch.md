@@ -113,5 +113,14 @@ Now we configure the sources through the **menuconfig**:
 * **Save and exit** from menuconfig. The changes will be written to .config.
 
 ### Apply patches
+* Apply libatomic patch (required by openvswitch, missing missing dependencies with libatomic)
+  Download the file with the patch:
 
+     proyecto@minipc3:~/openwrt/trunk$ git clone https://gist.github.com/7372af6d5d3bd1db5a88.git libatomic-patch
+
+  Apply it:
+
+     proyecto@minipc3:~/openwrt/trunk$ patch -b package/libs/toolchain/Makefile < libatomic-patch/openwrt-add-libatomic.patch
+
+* Apply the patch to the ath9k driver
 ### Build
