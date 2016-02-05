@@ -124,4 +124,6 @@ Now we configure the sources through the **menuconfig**:
        proyecto@minipc3:~/openwrt/trunk$ patch -b package/libs/toolchain/Makefile < libatomic-patch/openwrt-add-libatomic.patch
 
 * Apply the patch to the ath9k driver
+
+
 ### Build
