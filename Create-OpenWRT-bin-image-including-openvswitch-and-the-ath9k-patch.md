@@ -45,9 +45,11 @@ XXXX
         proyecto@minipc3:~/openwrt/trunk$ ./scripts/feeds update -a
 
 4. Add all the packages to OpenWRT sources:
+
         proyecto@minipc3:~/openwrt/trunk$ ./scripts/feeds install -a
 
- Now we configure the sources through the **menuconfig**: 
+
+Now we configure the sources through the **menuconfig**: 
       proyecto@minipc3:~/openwrt/trunk$ make menuconfig
 
       select 'Target System': Atheros AR71xxx/Ar9xxx
