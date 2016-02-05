@@ -3,7 +3,7 @@ UNDER CONSTRUCTION
 ### Linux version
 XXXX
 ### Install required packages [building environment]
- If you don’t have them, install these tools as root:** ncurses, svn, awk, build-essential, git**
+If you don’t have them, install these tools as root:** ncurses, svn, awk, build-essential, git**
 
       apt-get update
       apt-get install ncurses svn awk build-essential git
@@ -12,25 +12,25 @@ XXXX
 
 ## Building an OpenWRT image
 ### Clone OpenWRT sources
- Create the folder were the source will be downloaded (e.g. openwrt )
+Create the folder were the source will be downloaded (e.g. openwrt )
 
       proyecto@minipc3:~ $ mkdir openwrt
       proyecto@minipc3:~ $ cd openwrt
 
- Clone the repository from git (https://dev.openwrt.org/wiki/GetSource)
+Clone the repository from git (https://dev.openwrt.org/wiki/GetSource)
 
       proyecto@minipc3:~/openwrt$ git clone git://git.openwrt.org/14.07/openwrt.git trunk
 
 ### Configure OpenWRT sources
- Create an empty menuconfig:
+Create an empty menuconfig:
 
       proyecto@minipc3:~/openwrt/trunk$ make defconfig
 
- Check the prerequisites:
+Check the prerequisites:
 
       proyecto@minipc3:~/openwrt/trunk$ make prereq
 
- Now, we are going to add some extra packages to the OpenWRT sources:
+Now, we are going to add some extra packages to the OpenWRT sources:
 
 1. Move **feeds.conf.default** to **feeds.conf**
 
@@ -48,14 +48,14 @@ XXXX
 
         proyecto@minipc3:~/openwrt/trunk$ ./scripts/feeds install -a
 
-
 Now we configure the sources through the **menuconfig**: 
+
       proyecto@minipc3:~/openwrt/trunk$ make menuconfig
 
       select 'Target System': Atheros AR71xxx/Ar9xxx
       select your device. Some examples:
       select 	'Target Profile': TP-LINK TL-WR1043ND
-		or 	'Target Profile': TP-LINK Archer C5/C7
+                 or      'Target Profile': TP-LINK Archer C5/C7
 
  Select squashfs in “Target images”. This way, you will be able to flash the new firmware maintaining the configuration files.
  Select Luci
