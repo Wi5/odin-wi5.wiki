@@ -32,7 +32,7 @@ Check the prerequisites:
 
 Now, we are going to add some extra packages to the OpenWRT sources:
 
- 1. Move **feeds.conf.default** to **feeds.conf**
+1. Move **feeds.conf.default** to **feeds.conf**
 
         proyecto@minipc3:~/openwrt/trunk$ mv feeds.conf.default feeds.conf
 
