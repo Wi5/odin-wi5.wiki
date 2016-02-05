@@ -96,10 +96,12 @@ Now we configure the sources through the **menuconfig**:
 
           Network / VPN  / openvpn-nossl
 
-   * Again in Network, install **tcpdump**:
+* Again in Network, install **tcpdump**:
+
           Network / tcpdump
 
-   * Again in Network, install **openvswitch modules** and requirements
+* Again in Network, install **openvswitch modules** and requirements:
+
           Network   /	openvswitchswitch-common
 		    /	openvswitch-ipsec
 		    /	openvswitch-switch
@@ -108,7 +110,9 @@ Now we configure the sources through the **menuconfig**:
 
           Kernel modules / Libraries  /	kmod-lib-crc32c
 
-   * **Save and exit** from menuconfig. The changes will be written to .config.
+* **Save and exit** from menuconfig. The changes will be written to .config.
+
+
 
 
 
