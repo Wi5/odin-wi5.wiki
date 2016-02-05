@@ -61,13 +61,13 @@ Now we configure the sources through the **menuconfig**:
            select 	'Target Profile': TP-LINK TL-WR1043ND
                      or 'Target Profile': TP-LINK Archer C5/C7
 
-  * Select **squashfs **in `Target images`. This way, you will be able to flash the new firmware maintaining the configuration files.
+  * Select **squashfs** in `Target images`. This way, you will be able to flash the new firmware maintaining the configuration files.
 
   * Select **Luci**
 
            Luci / Collections / Luci
 
-  * Select nano and joe **editors **you like the most:
+  * Select nano and joe **editors** you like the most:
 
            Utilities / editors / nano
            Utilities / editors / joe
@@ -89,25 +89,25 @@ Now we configure the sources through the **menuconfig**:
           Native language support 	/ kmod-nls-cp437
                                         / kmod-nls-iso8859-13
 					
-   * Install openvpn-nossl (required for creating tun/tap interfaces)
+   * Install** openvpn-nossl** (required for creating tun/tap interfaces)
 
-          kernel modules / Network Support  / kmod-tun
+          Kernel modules / Network Support  / kmod-tun
 
-network 		/ VPN 			/ openvpn-nossl
+          Network / VPN  / openvpn-nossl
 
-Again in Network, install tcpdump:
-Network / tcpdump
+   * Again in Network, install **tcpdump**:
+          Network / tcpdump
 
-Again in Network, install openvswitch modules and requirements
-Network 	/	openvswitchswitch-common
-		/	openvswitch-ipsec
-		/	openvswitch-switch
+   * Again in Network, install **openvswitch modules** and requirements
+          Network   /	openvswitchswitch-common
+		    /	openvswitch-ipsec
+		    /	openvswitch-switch
 
-Kernel modules / Cryptographic API modules / kmod-crypto-crc32c
+          Kernel modules / Cryptographic API modules / kmod-crypto-crc32c
 
-Kernel modules / Libraries	 	/	kmod-lib-crc32c
+          Kernel modules / Libraries  /	kmod-lib-crc32c
 
-Save and exit from menuconfig. The changes will be written to .config.
+   * **Save and exit** from menuconfig. The changes will be written to .config.
 
 
 
