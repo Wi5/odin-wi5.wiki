@@ -88,8 +88,9 @@ Now we configure the sources through the **menuconfig**:
 
           Native language support 	/ kmod-nls-cp437
                                         / kmod-nls-iso8859-13
+
 				
-   * Install **openvpn-nossl** (required for creating tun/tap interfaces)
+* Install **openvpn-nossl** (required for creating tun/tap interfaces)
 
           Kernel modules / Network Support  / kmod-tun
 
