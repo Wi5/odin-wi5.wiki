@@ -78,19 +78,20 @@ Now we configure the sources through the **menuconfig**:
 
   * In order to **support USB drives**, select:
 
-      kernel modules / USB support / kmod-usb-storage
+          kernel modules / USB support / kmod-usb-storage
 
-      Kernel modules / filesystems / kmod-fs-ext4
+          Kernel modules / filesystems / kmod-fs-ext4
 
-                                     kmod-fs-msdos
+                                       / kmod-fs-msdos
 
-                                     kmod-fs-vfat
+                                       / kmod-fs-vfat
 
-      Native language support 	/ kmod-nls-cp437
-                                / kmod-nls-iso8859-13
+          Native language support 	/ kmod-nls-cp437
+                                        / kmod-nls-iso8859-13
 					
-Install openvpn-nossl (required for creating tun/tap interfaces)
-      kernel modules 	/ Network Support 	/ kmod-tun
+   * Install openvpn-nossl (required for creating tun/tap interfaces)
+
+          kernel modules / Network Support  / kmod-tun
 
 network 		/ VPN 			/ openvpn-nossl
 
