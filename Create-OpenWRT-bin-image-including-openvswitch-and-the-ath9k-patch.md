@@ -52,31 +52,31 @@ Now we configure the sources through the **menuconfig**:
 
      proyecto@minipc3:~/openwrt/trunk$ make menuconfig
 
-  * Select your architecture 
+* Select your architecture 
 
           'Target System': Atheros AR71xxx/Ar9xxx
 
-  * Select your device. Some examples:
+* Select your device. Some examples:
 
            select 	'Target Profile': TP-LINK TL-WR1043ND
                      or 'Target Profile': TP-LINK Archer C5/C7
 
-  * Select **squashfs** in `Target images`. This way, you will be able to flash the new firmware maintaining the configuration files.
+* Select **squashfs** in `Target images`. This way, you will be able to flash the new firmware maintaining the configuration files.
 
-  * Select **Luci**
+* Select **Luci**
 
            Luci / Collections / Luci
 
-  * Select nano and joe **editors** you like the most:
+* Select nano and joe **editors** you like the most:
 
            Utilities / editors / nano
            Utilities / editors / joe
 
-  * In order to **support c++** calls, select:
+* In order to **support c++** calls, select:
 
            Base system / libstdcpp		GNU Standard C++ Library v3
 
-  * In order to **support USB drives**, select:
+* In order to **support USB drives**, select:
 
           kernel modules / USB support / kmod-usb-storage
 
