@@ -55,7 +55,7 @@ Now we configure the sources through the **menuconfig**:
       select 'Target System': Atheros AR71xxx/Ar9xxx
       select your device. Some examples:
       select 	'Target Profile': TP-LINK TL-WR1043ND
-                 or      'Target Profile': TP-LINK Archer C5/C7
+             or 'Target Profile': TP-LINK Archer C5/C7
 
  Select squashfs in “Target images”. This way, you will be able to flash the new firmware maintaining the configuration files.
  Select Luci
@@ -78,7 +78,7 @@ Now we configure the sources through the **menuconfig**:
                                      kmod-fs-vfat
 
       Native language support 	/ kmod-nls-cp437
-		                / kmod-nls-iso8859-13
+                                / kmod-nls-iso8859-13
 					
 Install openvpn-nossl (required for creating tun/tap interfaces)
       kernel modules 	/ Network Support 	/ kmod-tun
