@@ -1,1 +1,9 @@
-XXXx
+In this section we will develop one by one the steps to must take in order to have a running Odin environment. The steps are:
+
+1. Create OpenWRT bin image including openvswitch and the ath9k patch.
+2. Configure .bin after flashing (Configuring Openvswitch)
+3. Compile and Configure Click for OpenWRT
+4. Install and test Odin master
+5. Run your own Odin scenario
+
+Note: In the section XXX we provide scripts that will create the OpenWRT bin will all the components and also install the Odin Master in an automatic way.
