@@ -33,11 +33,14 @@ Check the prerequisites:
 Now, we are going to add some extra packages to the OpenWRT sources:
 
 1. Change default feeds.conf name
+
       proyecto@minipc3:~/openwrt/trunk$ mv feeds.conf.default feeds.conf
 
 2. Add Openvswitch feed (required by Odin). With the next command, you introduce the repository of openvswitch into the feeds.conf file:
+
       proyecto@minipc3:~/openwrt/trunk$ echo 'src-git openvswitch git://github.com/ttsubo/openvswitch.git' >> feeds.conf
 3. Update the menuconfig (make sure you are connected to the Internet) with:
+
       proyecto@minipc3:~/openwrt/trunk$ ./scripts/feeds update -a
 
 
