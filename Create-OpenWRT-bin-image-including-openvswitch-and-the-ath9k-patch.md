@@ -112,11 +112,6 @@ Now we configure the sources through the **menuconfig**:
 
 * **Save and exit** from menuconfig. The changes will be written to .config.
 
-
-
-
-
-
-
+### Apply patches
 
 ### Build
