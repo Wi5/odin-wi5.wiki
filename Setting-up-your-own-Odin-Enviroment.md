@@ -1,3 +1,4 @@
+[UNDER CONSTRUCTION]
 In this section we will develop one by one the steps to must take in order to have a running Odin environment. The steps are:
 
 1. [Create OpenWRT bin image including openvswitch and ath9k patch](https://github.com/Wi5/odin/wiki/Create-OpenWRT-bin-image-including-openvswitch-and-the-ath9k-patch).
