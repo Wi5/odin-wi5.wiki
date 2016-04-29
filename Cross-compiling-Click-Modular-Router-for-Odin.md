@@ -51,6 +51,8 @@ First, download the whole Click code:
 
 If you want to add some features to click (e.g. odin agent), you should add them to `/openwrt/trunk/click/elements/local/`
 
+
+### Copy Odin Agent element
 So now download the last version of the Odin elements from the repository (select the correct branch with the –b option. master branch is selected by default):
 
       ~$ git clone git://github.com/Wi5/odin-agent.git
