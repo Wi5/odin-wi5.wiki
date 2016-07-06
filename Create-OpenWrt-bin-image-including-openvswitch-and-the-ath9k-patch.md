@@ -85,7 +85,7 @@ And now we configure sources through the **menuconfig**:
 
           Native language support 	/ kmod-nls-cp437
 				
-* Install support for tun/tap interfaces
+* Install support for **tun/tap interface**
 
           Kernel modules / Network Support  / kmod-tun
 
@@ -102,7 +102,26 @@ And now we configure sources through the **menuconfig**:
 
           Kernel modules / Libraries  /	kmod-lib-crc32c
 
+* Add the **Support for wireless debugging** in ath9k driver (this will call **debug.c**).
+
+          Kernel modules / Wireless drivers / kmod-ath / Atheros wireless debugging
+
+  **Note:** This will set the flag `CONFIG_PACKAGE_ATH_DEBUG=y` in the `.conf` file.
+
+* Remove the **"CONFIG_USE_MIPS16=y"** option. Uncheck the MIPS16 option:
+
+          Advanced config. options/ Target opt./ Build packages with MIPS16 instructions
+
+**Optional:** Add other drivers for e.g. USB 802.11 devices. In our case, we are using an extra wireless interface (TP-Link TL-WN722N), which has an ath9k chip. So you have to mark the driver:
+
+          Kernel modules / Wireless drivers / kmod-aht9k-htc
+
 * **Save and exit** from menuconfig. The changes will be written to .config.
+
+
+
+
+
 
 ### Apply patches
 * Apply **libatomic patch** (required by openvswitch, missing missing dependencies with libatomic)
