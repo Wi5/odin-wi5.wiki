@@ -21,36 +21,24 @@ Create the folder were the source will be downloaded (e.g. openwrt )
 
 Clone the repository from git (https://dev.openwrt.org/wiki/GetSource)
 
-      ~/openwrt$ git clone git://git.openwrt.org/14.07/openwrt.git trunk
+      ~/openwrt$ git clone git://git.openwrt.org/15.05/openwrt.git trunk
 
 ### Configure OpenWRT sources
-Create an empty menuconfig:
-
-      ~/openwrt/trunk$ make defconfig
-
-Check the prerequisites:
-
-      ~/openwrt/trunk$ make prereq
-
-Now, we are going to add some extra packages to the OpenWRT sources:
+We are going to add some extra packages to the OpenWRT sources:
 
 1. Move **feeds.conf.default** to **feeds.conf**
 
         ~/openwrt/trunk$ mv feeds.conf.default feeds.conf
 
-2. Add **Openvswitch feed** (required by Odin). With the next command, you introduce the repository of openvswitch into the feeds.conf file:
-
-        ~/openwrt/trunk$ echo 'src-git openvswitch git://github.com/ttsubo/openvswitch.git' >> feeds.conf
-
-3. Update the menuconfig with the new sources (**make sure you are connected to the Internet!!**) with:
+2. Update the menuconfig with the new sources (**make sure you are connected to the Internet!!**) with:
 
         ~/openwrt/trunk$ ./scripts/feeds update -a
 
-4. Add all the packages to OpenWRT sources:
+3. Add all the packages to OpenWRT sources:
 
         ~/openwrt/trunk$ ./scripts/feeds install -a
 
-Now we configure the sources through the **menuconfig**: 
+Now we configure the architecture through the **menuconfig**: 
 
         ~/openwrt/trunk$ make menuconfig
 
@@ -58,13 +46,20 @@ Now we configure the sources through the **menuconfig**:
 
           'Target System': Atheros AR71xxx/Ar9xxx
 
-* Select your device. Some examples:
+* Select **squashfs** in `Target images`. This way, you will be able to flash the new firmware maintaining the configuration files
 
-           select 	'Target Profile': TP-LINK TL-WR1043ND
-                     or 'Target Profile': TP-LINK Archer C5/C7
+Then we create a default .config for the choosen architecture:
 
-* Select **squashfs** in `Target images`. This way, you will be able to flash the new firmware maintaining the configuration files.
+      ~/openwrt/trunk$ make defconfig
 
+Check prerequisites:
+
+      ~/openwrt/trunk$ make prereq
+
+And now we configure sources through the **menuconfig**: 
+
+        ~/openwrt/trunk$ make menuconfig
+   
 * Select **Luci**
 
            Luci / Collections / Luci
@@ -89,14 +84,10 @@ Now we configure the sources through the **menuconfig**:
                                        / kmod-fs-vfat
 
           Native language support 	/ kmod-nls-cp437
-                                        / kmod-nls-iso8859-13
-
 				
-* Install **openvpn-nossl** (required for creating tun/tap interfaces)
+* Install support for tun/tap interfaces
 
           Kernel modules / Network Support  / kmod-tun
-
-          Network / VPN  / openvpn-nossl
 
 * Again in Network, install **tcpdump**:
 
@@ -104,9 +95,8 @@ Now we configure the sources through the **menuconfig**:
 
 * Again in Network, install **openvswitch modules** and requirements:
 
-          Network   /	openvswitchswitch-common
+          Network   /	openvswitchswitch
 		    /	openvswitch-ipsec
-		    /	openvswitch-switch
 
           Kernel modules / Cryptographic API modules / kmod-crypto-crc32c
 
