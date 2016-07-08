@@ -18,7 +18,7 @@ When the controller requests the tx/rx statistics of all the STAs associated to 
 In the agent, the function `String OdinAgent::read_handler(Element *e, void *user_data)` includes two handlers for transmission of tx/rx statistics, namely `case handler_txstat` and `case handler_rxstat`.
 
 
-## Initial and final timestamps
+### Initial and final timestamps
 All the statistics are collected during an **interval** between **init time** and **end time**, both in seconds
 
 Both timestamps are calculated this way in the agent:
@@ -40,20 +40,20 @@ Both timestamps are obtained this way in the controller:
 
 It is calculated this way in the agent:
 
-      num packets: " + vals_entry_rx.getValue().get("packets")
-      (...)
-      num packets: " + vals_entry_tx.getValue().get("packets")
+      stat._packets++;
 
 It is obtained this way in the controller:
 
-
-
-
+      num packets: " + vals_entry_rx.getValue().get("packets")
+      (...)
+      num packets: " + vals_entry_tx.getValue().get("packets")     
 
 
 ### Average rate of the packets received/sent during the interval
 
 It is calculated this way in the agent:
+
+      stat._avg_rate = stat._avg_rate + ((stat._rate*500 - stat._avg_rate)/stat._packets); // rate in Kbps
 
 
 It is obtained this way in the controller:
@@ -65,6 +65,17 @@ It is obtained this way in the controller:
 ### Average signal level of the packets received/sent during the interval
 
 It is calculated this way in the agent:
+
+      // Calculate the value of the signal, converting from dBm to mW and back
+      double signal_mW;
+      double avg_signal_mW;
+      signal_mW = pow (10, (stat._signal - 256) / 10);
+      if (first_packet)	// if this is the first packet, the previous average will be 0
+            avg_signal_mW  = 0;
+            else 
+      avg_signal_mW  = pow (10, stat._avg_signal / 10);
+      avg_signal_mW = avg_signal_mW + ((signal_mW - avg_signal_mW)/stat._packets);
+      stat._avg_signal = 10 * log10 (avg_signal_mW); // signal in dBm
 
 
 It is obtained this way in the controller:
