@@ -10,27 +10,36 @@ All the statistics are collected during an **interval** between **init time** an
 init time: " + vals_entry_rx.getValue().get("first_received") + " sec");
 end time: " + vals_entry_rx.getValue().get("last_received") + " sec");
 
-## Number of packets received during the interval
+### Number of packets received during the interval
 
 num packets: " + vals_entry_rx.getValue().get("packets"));
 
 
-## Average rate of the packets received during the interval
+### Average rate of the packets received during the interval
 
-avg rate: " + vals_entry_rx.getValue().get("avg_rate") + " kbps");
+It is obtained this way in the controller:
+    avg rate: " + vals_entry_rx.getValue().get("avg_rate") + " kbps");
 
-- Average signal level of the packets:
-avg signal: " + vals_entry_rx.getValue().get("avg_signal") + " dBm");
+### Average signal level of the packets received during the interval
 
-- Average length of the packets (at IP level):
-avg length: " + vals_entry_rx.getValue().get("avg_len_pkt") + " bytes");
+It is obtained this way in the controller:
+    avg signal: " + vals_entry_rx.getValue().get("avg_signal") + " dBm");
+
+### Average length (at IP level) of the packets received during the interval
+
+It is calculated this way in the agent:
+    stat._avg_len_pkt = stat._avg_len_pkt + ((stat._len_pkt - stat._avg_len_pkt)/stat._packets); // length in bytes
+It is obtained this way in the controller:
+    avg length: " + vals_entry_rx.getValue().get("avg_len_pkt") + " bytes");
+
+
+#### Air time consumed by these packets received during the interval
+
+It gives an idea of the air time this packet has consumed, i.e. the length in bits * the rate.
 
 It is calculated in the agent:
-stat._avg_len_pkt = stat._avg_len_pkt + ((stat._len_pkt - stat._avg_len_pkt)/stat._packets); // length in bytes
+    stat._air_time = stat._air_time + ((double)(8*stat._len_pkt) / (double)(stat._rate*500)); // time used by this packet (in ms)
 
-- Air time consumed by these packets. It gives an idea of the air time this packet has consumed, i.e. the length in bits * the rate.
+It is obtained this way in the controller:
+    air time: " + vals_entry_rx.getValue().get("air_time") + " ms");					
 
-air time: " + vals_entry_rx.getValue().get("air_time") + " ms");					
-
-It is calculated in the agent:
-stat._air_time = stat._air_time + ((double)(8*stat._len_pkt) / (double)(stat._rate*500)); // time used by this packet (in ms)
