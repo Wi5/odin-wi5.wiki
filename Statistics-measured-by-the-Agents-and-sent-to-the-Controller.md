@@ -1,0 +1,36 @@
+A set of statistics gathered by each of the agents is forwarded to the controller.
+
+You can see them if you run the Controller application [ShowStatistics.java](https://github.com/Wi5/odin-wi5-controller/blob/development/src/main/java/net/floodlightcontroller/odin/applications/ShowStatistics.java)
+
+The code of the agent was added [in these commits](https://github.com/Wi5/odin-wi5-agent/commit/0be52ae3179eb39848fe0cc86b47c5aed3d4e065#diff-beb2617f620d4703253c94a8f2584e14)
+
+## Initial and final timestamps
+All the statistics are collected during an **interval** between **init time** and **end time**, both in seconds
+
+init time: " + vals_entry_rx.getValue().get("first_received") + " sec");
+end time: " + vals_entry_rx.getValue().get("last_received") + " sec");
+
+## Number of packets received during the interval
+
+num packets: " + vals_entry_rx.getValue().get("packets"));
+
+
+## Average rate of the packets received during the interval
+
+avg rate: " + vals_entry_rx.getValue().get("avg_rate") + " kbps");
+
+- Average signal level of the packets:
+avg signal: " + vals_entry_rx.getValue().get("avg_signal") + " dBm");
+
+- Average length of the packets (at IP level):
+avg length: " + vals_entry_rx.getValue().get("avg_len_pkt") + " bytes");
+
+It is calculated in the agent:
+stat._avg_len_pkt = stat._avg_len_pkt + ((stat._len_pkt - stat._avg_len_pkt)/stat._packets); // length in bytes
+
+- Air time consumed by these packets. It gives an idea of the air time this packet has consumed, i.e. the length in bits * the rate.
+
+air time: " + vals_entry_rx.getValue().get("air_time") + " ms");					
+
+It is calculated in the agent:
+stat._air_time = stat._air_time + ((double)(8*stat._len_pkt) / (double)(stat._rate*500)); // time used by this packet (in ms)
