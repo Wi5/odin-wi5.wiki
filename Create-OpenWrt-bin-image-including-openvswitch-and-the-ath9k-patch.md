@@ -108,6 +108,11 @@ And now we configure sources through the **menuconfig**:
 
   **Note:** This will set the flag `CONFIG_PACKAGE_ATH_DEBUG=y` in the `.conf` file.
 
+* In order to avoid that the image you are trying to build is too big for the device, we will remove some packages (note that we have selected these, but others could also be removed):
+
+          Network / odhcpd
+          Network / odhcp6c
+
 * Remove the **"CONFIG_USE_MIPS16=y"** option. Uncheck the MIPS16 option:
 
           Advanced config. options/ Target opt./ Build packages with MIPS16 instructions
