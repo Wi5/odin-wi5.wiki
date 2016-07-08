@@ -72,10 +72,10 @@ It is calculated this way in the agent:
       signal_mW = pow (10, (stat._signal - 256) / 10);
       if (first_packet)	// if this is the first packet, the previous average will be 0
             avg_signal_mW  = 0;
-            else 
-      avg_signal_mW  = pow (10, stat._avg_signal / 10);
-      avg_signal_mW = avg_signal_mW + ((signal_mW - avg_signal_mW)/stat._packets);
-      stat._avg_signal = 10 * log10 (avg_signal_mW); // signal in dBm
+      else 
+            avg_signal_mW  = pow (10, stat._avg_signal / 10);
+            avg_signal_mW = avg_signal_mW + ((signal_mW - avg_signal_mW)/stat._packets);
+            stat._avg_signal = 10 * log10 (avg_signal_mW); // signal in dBm
 
 
 It is obtained this way in the controller:
