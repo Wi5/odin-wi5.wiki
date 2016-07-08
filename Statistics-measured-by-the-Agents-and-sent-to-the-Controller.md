@@ -4,8 +4,31 @@ You can see them if you run the Controller application [ShowStatistics.java](htt
 
 The code of the agent was added [in these commits](https://github.com/Wi5/odin-wi5-agent/commit/0be52ae3179eb39848fe0cc86b47c5aed3d4e065#diff-beb2617f620d4703253c94a8f2584e14)
 
+### Code for updating the statistics
+
+The code is mainly included in these functions, which are updated every time a packet is sent/received:
+
+      void OdinAgent::update_rx_stats(Packet *p)
+      void OdinAgent::update_tx_stats(Packet *p)
+
+### Code for sending the statistics to the controller
+
+When the controller requests the tx/rx statistics of all the STAs associated to this AP, it sends a request to the agent.
+
+In the agent, the function `String OdinAgent::read_handler(Element *e, void *user_data)` includes two handlers for transmission of tx/rx statistics, namely `case handler_txstat` and `case handler_rxstat`.
+
+
 ## Initial and final timestamps
 All the statistics are collected during an **interval** between **init time** and **end time**, both in seconds
+
+Both timestamps are calculated this way in the agent:
+
+      stat._time_first_packet.assign_now();
+      (...)
+      stat._time_last_packet.assign_now();
+
+
+Both timestamps are obtained this way in the controller:
 
       init time: " + vals_entry_rx.getValue().get("first_received") + " sec"
       end time: " + vals_entry_rx.getValue().get("last_received") + " sec"
