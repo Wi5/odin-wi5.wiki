@@ -17,11 +17,13 @@ All the statistics are collected during an **interval** between **init time** an
 
 It is calculated this way in the agent:
 
+      num packets: " + vals_entry_rx.getValue().get("packets")
+      (...)
+      num packets: " + vals_entry_tx.getValue().get("packets")
 
 It is obtained this way in the controller:
 
-      num packets: " + vals_entry_rx.getValue().get("packets"));
-      (...)
+
 
 
 
@@ -30,19 +32,24 @@ It is obtained this way in the controller:
 
 It is calculated this way in the agent:
 
+
 It is obtained this way in the controller:
 
-      avg rate: " + vals_entry_rx.getValue().get("avg_rate") + " kbps");
+      avg rate: " + vals_entry_rx.getValue().get("avg_rate") + " kbps"
       (...)
+      avg rate: " + vals_entry_tx.getValue().get("avg_rate") + " kbps"
 
 ### Average signal level of the packets received/sent during the interval
 
 It is calculated this way in the agent:
 
+
 It is obtained this way in the controller:
 
-      avg signal: " + vals_entry_rx.getValue().get("avg_signal") + " dBm");
+      avg signal: " + vals_entry_rx.getValue().get("avg_signal") + " dBm"
       (...)
+      avg signal: " + vals_entry_tx.getValue().get("avg_signal") + " dBm"
+
 
 ### Average length (at IP level) of the packets received/sent during the interval
 
@@ -53,8 +60,10 @@ It is calculated this way in the agent:
 
 It is obtained this way in the controller:
 
-      avg length: " + vals_entry_rx.getValue().get("avg_len_pkt") + " bytes");
+      avg length: " + vals_entry_rx.getValue().get("avg_len_pkt") + " bytes"
       (...)
+      avg length: " + vals_entry_tx.getValue().get("avg_len_pkt") + " bytes"
+
 
 #### Air time consumed by these packets received/sent during the interval
 
@@ -68,5 +77,6 @@ It is calculated this way in the agent:
 
 It is obtained this way in the controller:
 
-      air time: " + vals_entry_rx.getValue().get("air_time") + " ms");					
+      air time: " + vals_entry_rx.getValue().get("air_time") + " ms"				
       (...)
+      air time: " + vals_entry_tx.getValue().get("air_time") + " ms"
