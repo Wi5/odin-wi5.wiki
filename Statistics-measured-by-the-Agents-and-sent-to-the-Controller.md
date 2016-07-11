@@ -17,7 +17,6 @@ When the controller requests the tx/rx statistics of all the STAs associated to 
 
 In the agent, the function `String OdinAgent::read_handler(Element *e, void *user_data)` includes two handlers for transmission of tx/rx statistics, namely `case handler_txstat` and `case handler_rxstat`.
 
-
 ### Initial and final timestamps
 All the statistics are collected during an **interval** between **init time** and **end time**, both in seconds
 
