@@ -1,4 +1,4 @@
-A set of statistics gathered by each of the agents is forwarded to the controller.
+A set of statistics about each connected STA are gathered by each of the agents and forwarded to the controller.
 
 You can see them if you run the Controller application [ShowStatistics.java](https://github.com/Wi5/odin-wi5-controller/blob/development/src/main/java/net/floodlightcontroller/odin/applications/ShowStatistics.java)
 
