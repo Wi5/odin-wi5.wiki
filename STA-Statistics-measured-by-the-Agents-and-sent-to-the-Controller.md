@@ -6,10 +6,12 @@ The code of the agent was added [in these commits](https://github.com/Wi5/odin-w
 
 ### Code for updating the statistics
 
-The code is mainly included in these functions, which are updated every time a packet is sent/received:
+The code is mainly included in these functions, which are updated every time a packet is sent/received by the Agent:
 
       void OdinAgent::update_rx_stats(Packet *p)
       void OdinAgent::update_tx_stats(Packet *p)
+
+**Note**: 'sent' means 'downlink' and 'received' means 'uplink', as we are talking about the Agent (i.e. the AP).
 
 ### Code for sending the statistics to the controller
 
