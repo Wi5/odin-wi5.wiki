@@ -102,9 +102,9 @@ It is obtained this way in the controller:
 
 #### Air time consumed by these packets received/sent during the interval
 
-It gives an idea of the air time this packet has consumed, i.e. the length in bits * the rate.
+It gives an idea of the air time this packet has consumed, i.e. the length in bits / the rate.
 
-It is calculated this way in the agent:
+It is calculated this way in the agent. It is accummulated for each of the packets:
 
       stat._air_time = stat._air_time + ((double)(8*stat._len_pkt) / (double)(stat._rate*500)); // time used by this packet (in ms)
       (...)
