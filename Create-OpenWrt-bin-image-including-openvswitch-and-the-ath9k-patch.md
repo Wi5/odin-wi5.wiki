@@ -37,7 +37,7 @@ Clone the repository from git (https://dev.openwrt.org/wiki/GetSource)
 ### Configure OpenWrt sources
 We are going to add some extra packages to the OpenWrt sources:
 
-1. Move **feeds.conf.default** to **feeds.conf**
+* Move **feeds.conf.default** to **feeds.conf**
 
         ~/openwrt/trunk$ mv feeds.conf.default feeds.conf
 
@@ -46,11 +46,11 @@ Prepare menuconfig, to add some optional packages (including openvswitch). The c
 Note: If you want to reset your menuconfig, just delete the .config file.
 
 
-2. Update the menuconfig with the new sources (**make sure you are connected to the Internet!!**) with:
+* Update the menuconfig with the new sources (**make sure you are connected to the Internet!!**) with:
 
         ~/openwrt/trunk$ ./scripts/feeds update -a
 
-3. Add all the packages to OpenWrt sources:
+* Add all the packages to OpenWrt sources:
 
         ~/openwrt/trunk$ ./scripts/feeds install -a
 
@@ -59,7 +59,7 @@ Note: With `–a` you install all possible packages. Another option is to instal
         ~/openwrt/trunk$ ./scripts/feeds install -a -p luci
 
 
-### Select the architecture through the **menuconfig**: 
+### Select the architecture through the **menuconfig**
 
         ~/openwrt/trunk$ make menuconfig
 
@@ -69,21 +69,21 @@ Note: With `–a` you install all possible packages. Another option is to instal
 
 * Select your device. Some examples:
 
-- select 	'Target Profile': TP-LINK TL-WR1043ND
-	or 	'Target Profile': TP-LINK Archer C5/C7
+          'Target Profile': TP-LINK TL-WR1043ND
+	  'Target Profile': TP-LINK Archer C5/C7
 
 * Select **squashfs** in `Target images`. This way, you will be able to flash the new firmware maintaining the configuration files.
 
-* Save and exit menuconfig.
+* Save and exit `menuconfig`.
 
 
 ### create a default .config for the choosen architecture:
 
-      ~/openwrt/trunk$ make defconfig
+       ~/openwrt/trunk$ make defconfig
 
 Check prerequisites:
 
-      ~/openwrt/trunk$ make prereq
+       ~/openwrt/trunk$ make prereq
 
 Now, you have a complete environment for cross-compilation in OpenWrt.
 
@@ -185,12 +185,12 @@ If you have added Openvswitch, you may obtain a message `WARNING: your configura
 
 You have to patch the `debug.c` file. The idea is that you include some new functions there, in order to modify the mask that allows the AP to send the layer-2 ACKs. Odin makes use of the debugging tools for the drivers (https://wireless.wiki.kernel.org/en/users/drivers/ath9k/debug). It creates a file called `/sys/kernel/debug/ieee80211/phy0/ath9k/bssid_extra`, where the mask is stored. The driver will use it in order to decide if a frame is targeted to it, and therefore send a layer-2 ACK.
 
-Please note this: a device in monitor mode does not send layer-2 ACKs. Therefore, we will create an e.g. `mon0` device in addition to the e.g. `wlan0`, but both interfaces must be up.
+**Note**: A device in monitor mode does not send layer-2 ACKs. Therefore, we will create an e.g. `mon0` device in addition to the e.g. `wlan0`, but both interfaces must be up.
 
-### Find the correct `debug.c` file
+### Find the correct `debug.c` file and patch it
 
 The good one is this one (45324 bytes):
-      ~/openwrt/trunk/build_dir/target-mips_34kc_uClibc-0.9.33.2/linux-ar71xx_generic/compat-wireless-2014-05-22/drivers/net/wireless/ath/ath9k/**debug.c**
+         ~/openwrt/trunk/build_dir/target-mips_34kc_uClibc-0.9.33.2/linux-ar71xx_generic/compat-wireless-2014-05-22/drivers/net/wireless/ath/ath9k/**debug.c**
 
 ### Apply the patch on it
 
@@ -198,23 +198,21 @@ The patch is here: https://github.com/Wi5/odin-wi5/blob/master/odin-patch-driver
 
 * Try to apply the patch with “git apply” in Linux. If it fails (i.e. the line numbers do not match), you can try
 
-       git apply --check patch_debug.txt --ignore-space-change --ignore-whitespace
-       error: patch failed: debug_original.c:1764
-       error: debug_original.c: patch does not apply
+         $ git apply --check patch_debug.txt --ignore-space-change --ignore-whitespace
 
 * If it does not work (`error: debug.c: patch does not apply`), you can apply the patch manually.
 
 * Substitute the file `debug.c` by the patched one in this directory of the machine where you are compiling.
 
-       ~/openwrt/trunk/build_dir/target-mips_34kc_uClibc-0.9.33.2/linux-ar71xx_generic/compat-wireless-2014-05-22/drivers/net/wireless/ath/ath9k/
+         ~/openwrt/trunk/build_dir/target-mips_34kc_uClibc-0.9.33.2/linux-ar71xx_generic/compat-wireless-2014-05-22/drivers/net/wireless/ath/ath9k/
 
 ### Remove some files
 
-Remove all the `.o` and `.ko` files in the `ath9k` directory and do **NOT** run `make clean`.
+* Remove all the `.o` and `.ko` files in the `ath9k` directory and do **NOT** run `make clean`.
 
-Also remove this `.ko` file:
+*Also remove this `.ko` file:
 
-    ~/openwrt/trunk$ rm /home/proyecto/openwrt-15.05/trunk/build_dir/target-mips_34kc_uClibc-0.9.33.2/linux-ar71xx_generic/compat-wireless-2016-01-10/ipkg-ar71xx/kmod-ath9k/lib/modules/3.18.29/ath9k.ko
+         ~/openwrt/trunk$ rm /home/proyecto/openwrt-15.05/trunk/build_dir/target-mips_34kc_uClibc-0.9.33.2/linux-ar71xx_generic/compat-wireless-2016-01-10/ipkg-ar71xx/kmod-ath9k/lib/modules/3.18.29/ath9k.ko
 
 ### Build again
 
@@ -241,26 +239,27 @@ Take a PC and add an Eth address 192.168.0.x. Connect it to one of the yellow Et
 Open the web of the wireless router. In TPLink AC1750 Archer C7, it is 192.168.0.1. (user: admin, password: admin).
 Go to “System tools / firmware update” and select the .bin file you have just built.
  
-Once it installs OpenWRT, the router is rebooted.
+Once it installs OpenWrt, the router is rebooted.
 
 The first time you log in, you must do it with Telnet (use Putty). Take the PC and modify the Eth address to 192.168.1.x. Connect it to one of the yellow Eth ports of the wireless router.
 
 Do just a Telnet to the default IP address of OpenWRT (it is 192.168.1.1), and you will not be requested a password (http://wiki.openwrt.org/doc/howto/firstlogin).
 
-Run root@OpenWrt:/# passwd and set a password for root.
+Run `root@OpenWrt:/# passwd` and set a password for `root`.
 
 Then, you will be able to use SSH, so disconnect and try with SSH.
 
+
 ### If the router already has OpenWrt
 
-http://wiki.openwrt.org/doc/howto/generic.sysupgrade
+(See http://wiki.openwrt.org/doc/howto/generic.sysupgrade).
 
 Copy this file openwrt-ar71xx-generic-tl-wr1043nd-v2-squashfs-sysupgrade.bin to the router.
 
 Log in the router
 
-      $ ssh root@x.y.z.t
+         $ ssh root@x.y.z.t
 
 Run this command
 
-      $ sysupgrade openwrt-ar71xx-generic-tl-wr1043nd-v2-squashfs-sysupgrade.bin
+         $ sysupgrade openwrt-ar71xx-generic-tl-wr1043nd-v2-squashfs-sysupgrade.bin
