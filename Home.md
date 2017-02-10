@@ -12,3 +12,6 @@ The H2020 Wi-5 Project (What to do With the Wi-Fi Wild West) proposes an archite
 We are using TP-Link AC1750 v2 routers (Archer C7, which runs with ath9k driver), and we are connecting to them an extra WiFi interface: the USB TP-Link TL-WN722N (also uses ath9k driver). The datasheet of this device is available here http://www.tplink.com/resources/document/datasheet/TL-WN722N_ds.zip
 
 The aim of the extra WiFi interface is to monitor the wireless environment.
+
+You can find some information and results in this research paper. Please refer to it if you are using this software.
+Luis Sequeira, Juan Luis de la Cruz, Jose Ruiz-Mas, Jose Saldana, Julian Fernandez-Navajas, Jose Luis Almodovar, "[Building an SDN Enterprise WLAN Based on Virtual APs](http://diec.unizar.es/~jsaldana/personal/letter_handoff_2016.pdf)," IEEE Communications Letters, vol. 21, no. 2, pp. 374-377, Feb. 2017. doi [10.1109/LCOMM.2016.2623602](http://dx.doi.org/10.1109/LCOMM.2016.2623602).
