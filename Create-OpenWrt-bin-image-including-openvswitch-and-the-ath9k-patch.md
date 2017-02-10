@@ -178,4 +178,8 @@ In order to cross-compile a complete OpenWrt, run:
 
 Note: If you want to see in detail what is going on, run $ make V=s
 
-### We are not finished yet. You still have to 
+
+## Patch the wireless driver
+
+
+## Flash the `.bin` file in your device
