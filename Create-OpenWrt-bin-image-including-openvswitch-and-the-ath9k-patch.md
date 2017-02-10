@@ -167,11 +167,11 @@ If you use `<M>` it compiles the package but it does not add it to the .bin firm
 
 Check the prerequisites
 
-          ~/openwrt_2016/trunk$ make prereq
+          ~/openwrt/trunk$ make prereq
 
 In order to cross-compile a complete OpenWrt, run:
 
-           ~/openwrt_2016/trunk$ make
+           ~/openwrt/trunk$ make
 
 (This may take several minutes)
 
