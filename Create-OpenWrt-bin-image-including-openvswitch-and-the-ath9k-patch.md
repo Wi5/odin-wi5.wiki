@@ -2,10 +2,17 @@ UNDER CONSTRUCTION
 ## Before start...
 There is a script that automatically builds an OpenWrt image which you can flash in your AP. You can find it here: https://github.com/Wi5/odin-wi5/tree/master/Odin_Wi5_firmware_build
 
+If that script does not work in your computer, you can follow the next steps.
+
+Note: They are valid for OpenWrt 15.05.1: https://downloads.openwrt.org/chaos_calmer/15.05.1/
+
 ### Linux version
-XXXX
+
+
 ### Install required packages [building environment]
 If you don’t have them, install these tools as root:** ncurses, svn, awk, build-essential, git**
+
+In Debian, you can use:
 
       apt-get update
       apt-get install ncurses svn awk build-essential git
@@ -23,30 +30,50 @@ Clone the repository from git (https://dev.openwrt.org/wiki/GetSource)
 
       ~/openwrt$ git clone git://git.openwrt.org/15.05/openwrt.git trunk
 
-### Configure OpenWRT sources
-We are going to add some extra packages to the OpenWRT sources:
+### Configure OpenWrt sources
+We are going to add some extra packages to the OpenWrt sources:
 
 1. Move **feeds.conf.default** to **feeds.conf**
 
         ~/openwrt/trunk$ mv feeds.conf.default feeds.conf
 
+Prepare menuconfig, to add some optional packages (including openvswitch). The configurations of menuconfig are stored in the `.config` file.
+
+Note: If you want to reset your menuconfig, just delete the .config file.
+
+
 2. Update the menuconfig with the new sources (**make sure you are connected to the Internet!!**) with:
 
         ~/openwrt/trunk$ ./scripts/feeds update -a
 
-3. Add all the packages to OpenWRT sources:
+3. Add all the packages to OpenWrt sources:
 
         ~/openwrt/trunk$ ./scripts/feeds install -a
 
-Now we configure the architecture through the **menuconfig**: 
+Note: With `–a` you install all possible packages. Another option is to install per-package (`-p`). You can then e.g. install individual packages. For example, if you only want to add Luci to the menuconfig:
+
+        ~/openwrt/trunk$ ./scripts/feeds install -a -p luci
+
+
+4. Now configure everything through the **menuconfig**: 
 
         ~/openwrt/trunk$ make menuconfig
 
-* Select your architecture 
+* Select your architecture:
 
           'Target System': Atheros AR71xxx/Ar9xxx
 
-* Select **squashfs** in `Target images`. This way, you will be able to flash the new firmware maintaining the configuration files
+* Select your device. Some examples:
+
+- select 	'Target Profile': TP-LINK TL-WR1043ND
+	or 	'Target Profile': TP-LINK Archer C5/C7
+
+* Select **squashfs** in `Target images`. This way, you will be able to flash the new firmware maintaining the configuration files.
+
+* Save and exit menuconfig.
+
+
+
 
 Then we create a default .config for the choosen architecture:
 
