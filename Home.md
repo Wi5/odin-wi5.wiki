@@ -8,3 +8,7 @@ The H2020 Wi-5 Project (What to do With the Wi-Fi Wild West) proposes an archite
 * Consider which subsystems and protocols are needed and readily available  and identify which parts of the solution are missing and must be developed these
 * Build the complete solution for the Wi-Fi network and test and validate the integrated system in an operational network.
 * Discuss the technical concepts, considerations and choices with technical experts and potential users to work toward a solution that is optimised from the perspective of the technology and the market.
+
+We are using TP-Link AC1750 v2 routers (Archer C7, which runs with ath9k driver), and we are connecting to them an extra WiFi interface: the USB TP-Link TL-WN722N (also uses ath9k driver). The datasheet of this device is available here http://www.tplink.com/resources/document/datasheet/TL-WN722N_ds.zip
+
+The aim of the extra WiFi interface is to monitor the wireless environment.
