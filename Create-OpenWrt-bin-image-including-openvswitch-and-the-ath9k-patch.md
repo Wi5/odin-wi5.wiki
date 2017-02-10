@@ -23,8 +23,8 @@ In Ubuntu, you can install
 
 ***
 
-## Building an OpenWRT image
-### Clone OpenWRT sources
+## Building an OpenWrt image
+### Clone OpenWrt sources
 Create the folder were the source will be downloaded (e.g. openwrt )
 
       ~$ mkdir openwrt
@@ -120,7 +120,7 @@ If you use `<M>` it compiles the package but it does not add it to the .bin firm
 
                                        / kmod-fs-vfat
 
-          Native language support 	/ kmod-nls-cp437
+          Native language support      / kmod-nls-cp437
 				
 * Install support for **tun/tap interface**
 
@@ -136,8 +136,8 @@ If you use `<M>` it compiles the package but it does not add it to the .bin firm
 
 * Again in Network, install **openvswitch modules** and requirements:
 
-          Network   /	openvswitchswitch
-		    /	openvswitch-ipsec
+          Network   /   openvswitchswitch
+	            /   openvswitch-ipsec
 
           Kernel modules / Cryptographic API modules / kmod-crypto-crc32c
 
@@ -176,10 +176,91 @@ In order to cross-compile a complete OpenWrt, run:
 
 (This may take several minutes)
 
-Note: If you want to see in detail what is going on, run $ make V=s
+Note: If you want to see in detail what is going on, run `$ make V=s`
+
+If you have added Openvswitch, you may obtain a message `WARNING: your configuration is out of sync. Please run make menuconfig, oldconfig or defconfig!` It is not important.
 
 
 ## Patch the wireless driver
 
+You have to patch the `debug.c` file. The idea is that you include some new functions there, in order to modify the mask that allows the AP to send the layer-2 ACKs. Odin makes use of the debugging tools for the drivers (https://wireless.wiki.kernel.org/en/users/drivers/ath9k/debug). It creates a file called `/sys/kernel/debug/ieee80211/phy0/ath9k/bssid_extra`, where the mask is stored. The driver will use it in order to decide if a frame is targeted to it, and therefore send a layer-2 ACK.
+
+Please note this: a device in monitor mode does not send layer-2 ACKs. Therefore, we will create an e.g. `mon0` device in addition to the e.g. `wlan0`, but both interfaces must be up.
+
+### Find the correct `debug.c` file
+
+The good one is this one (45324 bytes):
+      ~/openwrt/trunk/build_dir/target-mips_34kc_uClibc-0.9.33.2/linux-ar71xx_generic/compat-wireless-2014-05-22/drivers/net/wireless/ath/ath9k/**debug.c**
+
+### Apply the patch on it
+
+The patch is here: https://github.com/Wi5/odin-wi5/blob/master/odin-patch-driver-ath9k/ath9k-bssid-mask.patch
+
+* Try to apply the patch with “git apply” in Linux. If it fails (i.e. the line numbers do not match), you can try
+
+       git apply --check patch_debug.txt --ignore-space-change --ignore-whitespace
+       error: patch failed: debug_original.c:1764
+       error: debug_original.c: patch does not apply
+
+* If it does not work (`error: debug.c: patch does not apply`), you can apply the patch manually.
+
+* Substitute the file `debug.c` by the patched one in this directory of the machine where you are compiling.
+
+       ~/openwrt/trunk/build_dir/target-mips_34kc_uClibc-0.9.33.2/linux-ar71xx_generic/compat-wireless-2014-05-22/drivers/net/wireless/ath/ath9k/
+
+### Remove some files
+
+Remove all the `.o` and `.ko` files in the `ath9k` directory and do **NOT** run `make clean`.
+
+Also remove this `.ko` file:
+
+    ~/openwrt/trunk$ rm /home/proyecto/openwrt-15.05/trunk/build_dir/target-mips_34kc_uClibc-0.9.33.2/linux-ar71xx_generic/compat-wireless-2016-01-10/ipkg-ar71xx/kmod-ath9k/lib/modules/3.18.29/ath9k.ko
+
+### Build again
+
+Now, you have to compile and build again. Everything that has been changed will be recompiled:
+
+          ~/openwrt/trunk$ make
+
+If you have added Openvswitch, you may obtain a `WARNING: your configuration is out of sync. Please run make menuconfig, oldconfig or defconfig!` It is not important.
+
+After the compilation, the directory `/home/proyecto/openwrt/trunk/bin/ar71xx` contains the `.bin` files that can be flashed in the router:
+
+- TPLink1043: `openwrt-ar71xx-generic-tl-wr1043nd-v2-squashfs-sysupgrade.bin`
+
+- Archer C5/C7: `openwrt-ar71xx-generic-archer-c7-v2-squashfs-sysupgrade.bin`
+
+Note: You may have some problems with the size of the `.bin` files. In these cases, you will not obtain some of the `.bin` files. You will then have to remove some packages.
+
 
 ## Flash the `.bin` file in your device
+
+### If the router has the default TP-link firmware
+
+Take a PC and add an Eth address 192.168.0.x. Connect it to one of the yellow Eth ports of the wireless router.
+Open the web of the wireless router. In TPLink AC1750 Archer C7, it is 192.168.0.1. (user: admin, password: admin).
+Go to “System tools / firmware update” and select the .bin file you have just built.
+ 
+Once it installs OpenWRT, the router is rebooted.
+
+The first time you log in, you must do it with Telnet (use Putty). Take the PC and modify the Eth address to 192.168.1.x. Connect it to one of the yellow Eth ports of the wireless router.
+
+Do just a Telnet to the default IP address of OpenWRT (it is 192.168.1.1), and you will not be requested a password (http://wiki.openwrt.org/doc/howto/firstlogin).
+
+Run root@OpenWrt:/# passwd and set a password for root.
+
+Then, you will be able to use SSH, so disconnect and try with SSH.
+
+### If the router already has OpenWrt
+
+http://wiki.openwrt.org/doc/howto/generic.sysupgrade
+
+Copy this file openwrt-ar71xx-generic-tl-wr1043nd-v2-squashfs-sysupgrade.bin to the router.
+
+Log in the router
+
+      $ ssh root@x.y.z.t
+
+Run this command
+
+      $ sysupgrade openwrt-ar71xx-generic-tl-wr1043nd-v2-squashfs-sysupgrade.bin
