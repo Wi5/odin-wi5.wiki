@@ -77,8 +77,6 @@ Note: With `–a` you install all possible packages. Another option is to instal
 * Save and exit menuconfig.
 
 
-
-
 Then we create a default .config for the choosen architecture:
 
       ~/openwrt/trunk$ make defconfig
@@ -87,10 +85,17 @@ Check prerequisites:
 
       ~/openwrt/trunk$ make prereq
 
-And now we configure sources through the **menuconfig**: 
+Now, you have a complete environment for cross-compilation in OpenWrt.
+
+
+Run again the **menuconfig** to configure the sources:
 
         ~/openwrt/trunk$ make menuconfig
    
+Note: If you use `<*>` it compiles the package and adds it to the .bin firmware. You should use this option.
+
+If you use `<M>` it compiles the package but it does not add it to the .bin firmware.
+
 * Select **Luci**
 
            Luci / Collections / Luci
@@ -119,6 +124,10 @@ And now we configure sources through the **menuconfig**:
 * Install support for **tun/tap interface**
 
           Kernel modules / Network Support  / kmod-tun
+
+* Install the dummy network interface
+
+          Kernel modules / Network Devices / kmod-dummy
 
 * Again in Network, install **tcpdump**:
 
@@ -154,5 +163,15 @@ And now we configure sources through the **menuconfig**:
 
 * **Save and exit** from menuconfig. The changes will be written to .config.
 
-### Build
+### Check the prerequisites:
+          ~/openwrt_2016/trunk$ make prereq
+
+In order to cross-compile a complete OpenWrt, run:
+
+           ~/openwrt_2016/trunk$ make
+
+(This may take several minutes)
+
+Note: If you want to see in detail what is going on, run $ make V=s
+
 
