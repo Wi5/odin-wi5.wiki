@@ -125,7 +125,7 @@ If you use `<M>` it compiles the package but it does not add it to the .bin firm
 
           Kernel modules / Network Support  / kmod-tun
 
-* Install the dummy network interface
+* Install the **dummy network interface**
 
           Kernel modules / Network Devices / kmod-dummy
 
@@ -148,7 +148,7 @@ If you use `<M>` it compiles the package but it does not add it to the .bin firm
 
   **Note:** This will set the flag `CONFIG_PACKAGE_ATH_DEBUG=y` in the `.conf` file.
 
-* **Optional** In order to avoid that the image you are trying to build is too big for the device, we will remove some packages (note that we have selected these, but others could also be removed):
+* **Optional**. In order to avoid that the image you are trying to build is too big for the device, we will remove some packages (note that we have selected these, but others could also be removed):
 
           Network / odhcpd
           Network / odhcp6c
@@ -157,11 +157,11 @@ If you use `<M>` it compiles the package but it does not add it to the .bin firm
 
           Advanced config. options/ Target opt./ Build packages with MIPS16 instructions
 
-* **Optional:** Add other drivers for e.g. USB 802.11 devices. In our case, we are using an extra wireless interface (TP-Link TL-WN722N), which has an ath9k chip. So you have to mark the driver:
+* **Optional**. Add other drivers for e.g. USB 802.11 devices. In our case, we are using an extra wireless interface (TP-Link TL-WN722N), which uses the ath9k driver. So you have to mark the driver:
 
           Kernel modules / Wireless drivers / kmod-aht9k-htc
 
-* **Save and exit** from menuconfig. The changes will be written to .config.
+* **Save and exit** from menuconfig. The changes will be written to `.config`.
 
 ### Do the final build
 
@@ -184,7 +184,7 @@ If you have added Openvswitch, you may obtain a message `WARNING: your configura
 
 You have to patch the `debug.c` file. The idea is that you include some new functions there, in order to modify the mask that allows the AP to send the layer-2 ACKs. Odin makes use of the debugging tools for the drivers (https://wireless.wiki.kernel.org/en/users/drivers/ath9k/debug). It creates a file called `/sys/kernel/debug/ieee80211/phy0/ath9k/bssid_extra`, where the mask is stored. The driver will use it in order to decide if a frame is targeted to it, and therefore send a layer-2 ACK.
 
-**Note**: A device in monitor mode does not send layer-2 ACKs. Therefore, we will create an e.g. `mon0` device in addition to the e.g. `wlan0`, but both interfaces must be up.
+**Note**. A device in monitor mode does not send layer-2 ACKs. Therefore, we will create an e.g. `mon0` device in addition to the e.g. `wlan0`, but both interfaces must be up.
 
 ### Find the correct `debug.c` file and patch it
 
@@ -205,7 +205,7 @@ The patch is here: https://github.com/Wi5/odin-wi5/blob/master/odin-patch-driver
 
          ~/openwrt/trunk/build_dir/target-mips_34kc_uClibc-0.9.33.2/linux-ar71xx_generic/compat-wireless-2014-05-22/drivers/net/wireless/ath/ath9k/
 
-### Remove some files
+### Remove some files which will have to be recompiled later
 
 * Remove all the `.o` and `.ko` files in the `ath9k` directory and do **NOT** run `make clean`.
 
@@ -215,7 +215,7 @@ The patch is here: https://github.com/Wi5/odin-wi5/blob/master/odin-patch-driver
 
 ### Build again
 
-Now, you have to compile and build again. Everything that has been changed will be recompiled:
+Now, you have to compile and build again. You will not have to compile everything, because you have not run `make clean`. Only the things that have been changed will be recompiled:
 
           ~/openwrt/trunk$ make
 
