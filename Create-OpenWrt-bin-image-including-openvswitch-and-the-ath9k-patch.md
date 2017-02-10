@@ -59,7 +59,7 @@ Note: With `–a` you install all possible packages. Another option is to instal
         ~/openwrt/trunk$ ./scripts/feeds install -a -p luci
 
 
-4. Now configure everything through the **menuconfig**: 
+### Select the architecture through the **menuconfig**: 
 
         ~/openwrt/trunk$ make menuconfig
 
@@ -77,7 +77,7 @@ Note: With `–a` you install all possible packages. Another option is to instal
 * Save and exit menuconfig.
 
 
-Then we create a default .config for the choosen architecture:
+### create a default .config for the choosen architecture:
 
       ~/openwrt/trunk$ make defconfig
 
@@ -87,6 +87,7 @@ Check prerequisites:
 
 Now, you have a complete environment for cross-compilation in OpenWrt.
 
+### Select the packages through the **menuconfig**
 
 Run again the **menuconfig** to configure the sources:
 
@@ -148,7 +149,7 @@ If you use `<M>` it compiles the package but it does not add it to the .bin firm
 
   **Note:** This will set the flag `CONFIG_PACKAGE_ATH_DEBUG=y` in the `.conf` file.
 
-* In order to avoid that the image you are trying to build is too big for the device, we will remove some packages (note that we have selected these, but others could also be removed):
+* **Optional** In order to avoid that the image you are trying to build is too big for the device, we will remove some packages (note that we have selected these, but others could also be removed):
 
           Network / odhcpd
           Network / odhcp6c
@@ -157,13 +158,16 @@ If you use `<M>` it compiles the package but it does not add it to the .bin firm
 
           Advanced config. options/ Target opt./ Build packages with MIPS16 instructions
 
-**Optional:** Add other drivers for e.g. USB 802.11 devices. In our case, we are using an extra wireless interface (TP-Link TL-WN722N), which has an ath9k chip. So you have to mark the driver:
+* **Optional:** Add other drivers for e.g. USB 802.11 devices. In our case, we are using an extra wireless interface (TP-Link TL-WN722N), which has an ath9k chip. So you have to mark the driver:
 
           Kernel modules / Wireless drivers / kmod-aht9k-htc
 
 * **Save and exit** from menuconfig. The changes will be written to .config.
 
-### Check the prerequisites:
+### Do the final build
+
+Check the prerequisites
+
           ~/openwrt_2016/trunk$ make prereq
 
 In order to cross-compile a complete OpenWrt, run:
@@ -174,4 +178,4 @@ In order to cross-compile a complete OpenWrt, run:
 
 Note: If you want to see in detail what is going on, run $ make V=s
 
-
+### We are not finished yet. You still have to 
