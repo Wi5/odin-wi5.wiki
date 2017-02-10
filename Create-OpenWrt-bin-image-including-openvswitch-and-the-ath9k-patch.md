@@ -17,6 +17,10 @@ In Debian, you can use:
       apt-get update
       apt-get install ncurses svn awk build-essential git
 
+In Ubuntu, you can install
+
+      apt-get install subversion libssl-dev zlibc zlib1g zlib1g-dev gzip gawk libncurses5-dev git build-essential
+
 ***
 
 ## Building an OpenWRT image
