@@ -6,19 +6,18 @@ If that script does not work in your computer, you can follow the next steps.
 
 Note: They are valid for OpenWrt 15.05.1: https://downloads.openwrt.org/chaos_calmer/15.05.1/
 
-### Linux version
+### Install the required packages (building environment) in the PC where you are going to compile.
 
-
-### Install required packages [building environment]
 If you don’t have them, install these tools as root:** ncurses, svn, awk, build-essential, git**
 
-In Debian, you can use:
+* In Debian, you can use:
 
       apt-get update
       apt-get install ncurses svn awk build-essential git
 
-In Ubuntu, you can install
+* In Ubuntu, you can do:
 
+      apt-get update
       apt-get install subversion libssl-dev zlibc zlib1g zlib1g-dev gzip gawk libncurses5-dev git build-essential
 
 ***
@@ -35,18 +34,19 @@ Clone the repository from git (https://dev.openwrt.org/wiki/GetSource)
       ~/openwrt$ git clone git://git.openwrt.org/15.05/openwrt.git trunk
 
 ### Configure OpenWrt sources
+
 We are going to add some extra packages to the OpenWrt sources:
 
-* Move **feeds.conf.default** to **feeds.conf**
+* Move `feeds.conf.default` to `feeds.conf`
 
         ~/openwrt/trunk$ mv feeds.conf.default feeds.conf
 
-Prepare menuconfig, to add some optional packages (including openvswitch). The configurations of menuconfig are stored in the `.config` file.
+* Prepare menuconfig, to add some optional packages (including openvswitch). The configurations of `menuconfig` are stored in the `.config` file.
 
-Note: If you want to reset your menuconfig, just delete the .config file.
+Note: If you want to reset your menuconfig, just delete the `.config` file.
 
 
-* Update the menuconfig with the new sources (**make sure you are connected to the Internet!!**) with:
+* Update the `menuconfig` with the new sources (**make sure you are connected to the Internet**) with:
 
         ~/openwrt/trunk$ ./scripts/feeds update -a
 
@@ -54,10 +54,9 @@ Note: If you want to reset your menuconfig, just delete the .config file.
 
         ~/openwrt/trunk$ ./scripts/feeds install -a
 
-Note: With `–a` you install all possible packages. Another option is to install per-package (`-p`). You can then e.g. install individual packages. For example, if you only want to add Luci to the menuconfig:
+Note: With `–a`, you will install all possible packages. Another option is to install per-package (`-p`). You can then install individual packages. For example, if you only want to add Luci to the `menuconfig`:
 
         ~/openwrt/trunk$ ./scripts/feeds install -a -p luci
-
 
 ### Select the architecture through the **menuconfig**
 
