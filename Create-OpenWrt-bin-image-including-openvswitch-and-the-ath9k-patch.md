@@ -222,7 +222,7 @@ Now, you have to compile and build again. You will not have to compile everythin
 
 If you have added Openvswitch, you may obtain a `WARNING: your configuration is out of sync. Please run make menuconfig, oldconfig or defconfig!` It is not important.
 
-After the compilation, the directory `/home/proyecto/openwrt/trunk/bin/ar71xx` contains the `.bin` files that can be flashed in the router:
+After the compilation, the directory `~/openwrt/trunk/bin/ar71xx` contains the `.bin` files that can be flashed in the router:
 
 - TPLink1043: `openwrt-ar71xx-generic-tl-wr1043nd-v2-squashfs-sysupgrade.bin`
 
