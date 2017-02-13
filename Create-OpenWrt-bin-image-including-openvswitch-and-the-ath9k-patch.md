@@ -69,6 +69,7 @@ Note: With `–a`, you will install all possible packages. Another option is to 
 * Select your device. Some examples:
 
           'Target Profile': TP-LINK TL-WR1043ND
+
 	  'Target Profile': TP-LINK Archer C5/C7
 
 * Select **squashfs** in `Target images`. This way, you will be able to flash the new firmware maintaining the configuration files.
@@ -203,19 +204,19 @@ The patch is here: https://github.com/Wi5/odin-wi5/blob/master/odin-patch-driver
 
 * Substitute the file `debug.c` by the patched one in this directory of the machine where you are compiling.
 
-         ~/openwrt/trunk/build_dir/target-mips_34kc_uClibc-0.9.33.2/linux-ar71xx_generic/compat-wireless-2014-05-22/drivers/net/wireless/ath/ath9k/
+         ~/openwrt/trunk/build_dir/target-mips_34kc_uClibc-0.9.33.2/linux-ar71xx_generic/compat-wireless-201x-yy-zz/drivers/net/wireless/ath/ath9k/
 
 ### Remove some files which will have to be recompiled later
 
-* Remove all the `.o` and `.ko` files in the `ath9k` directory and do **NOT** run `make clean`.
+* Remove all the `.o` and `.ko` files in the `(...)/drivers/net/wireless/ath/ath9k` directory and do **NOT** run `make clean`.
 
 *Also remove this `.ko` file:
 
-         ~/openwrt/trunk$ rm /home/proyecto/openwrt-15.05/trunk/build_dir/target-mips_34kc_uClibc-0.9.33.2/linux-ar71xx_generic/compat-wireless-2016-01-10/ipkg-ar71xx/kmod-ath9k/lib/modules/3.18.29/ath9k.ko
+         ~/openwrt/trunk$ rm build_dir/target-mips_34kc_uClibc-0.9.33.2/linux-ar71xx_generic/compat-wireless-201x-yy-zz/ipkg-ar71xx/kmod-ath9k/lib/modules/3.18.tt/ath9k.ko
 
 ### Build again
 
-Now, you have to compile and build again. You will not have to compile everything, because you have not run `make clean`. Only the things that have been changed will be recompiled:
+Now, you have to compile and build again. You will not have to compile everything, because you have **NOT** run `make clean`. Only the things that have been changed will be recompiled:
 
           ~/openwrt/trunk$ make
 
