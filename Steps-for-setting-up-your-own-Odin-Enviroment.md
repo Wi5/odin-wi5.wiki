@@ -19,7 +19,7 @@ It was initially developed by Lalith Shuresh (https://github.com/lalithsuresh).
 This is a fork with some improvements, being added within the H2020 Wi-5 (What to do With the Wi-Fi Wild West) Project (see http://www.wi5.eu/)
 
 
-## Requirements for the agent/AP:
+## Requirements for the agent/AP
 
 - An OpenWrt wireless router (https://openwrt.org/)
 
