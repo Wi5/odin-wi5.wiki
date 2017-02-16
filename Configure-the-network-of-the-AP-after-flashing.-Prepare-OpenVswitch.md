@@ -82,7 +82,7 @@ config switch_vlan
   option device 'switch0'
 ```
 
-## Edit the content of the `/etc/config/firewall` file
+### Edit the content of the `/etc/config/firewall` file
 
 This is an example.
 
