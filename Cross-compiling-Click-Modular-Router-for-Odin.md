@@ -72,7 +72,7 @@ Copy the files `odinagent.hh` and `odinagent.cc` to `~/openwrt/trunk/click/eleme
 ###Run configure
 If you want to compile Click with Odin, you will need the options `--enable-local`, `--enable-userlevel` and `--enable-wifi`, so use (for OpenWrt 15.05):
 
-      ~$ /openwrt/trunk/click# ./configure --disable-app-fuzzer --disable-app-performance --disable-app-sniffer --enable-app-tunnel --disable-app-stats --disable-doc --disable-doc-man --enable-local --enable-userlevel --enable-wifi  --host=mips-unknown-elf --build=mips --prefix=/**home/username**/openwrt/trunk/staging_dir/toolchain-mips_34kc_gcc-4.8-linaro_uClibc-0.9.33.2/ --with-linux=/**home/username**/openwrt/trunk/build_dir/toolchain-mips_34kc_gcc-4.8-linaro_uClibc-0.9.33.2/linux/
+      ~$ /openwrt/trunk/click# ./configure --disable-app-fuzzer --disable-app-performance --disable-app-sniffer --enable-app-tunnel --disable-app-stats --disable-doc --disable-doc-man --enable-local --enable-userlevel --enable-wifi  --host=mips-unknown-elf --build=mips --prefix=/home/username/openwrt/trunk/staging_dir/toolchain-mips_34kc_gcc-4.8-linaro_uClibc-0.9.33.2/ --with-linux=/home/username/openwrt/trunk/build_dir/toolchain-mips_34kc_gcc-4.8-linaro_uClibc-0.9.33.2/linux/
 
 **Note**: You may see a message `configure: WARNING: unrecognized options: --disable-app-fuzzer, --disable-app-performance, --disable-app-sniffer, --enable-app-tunnel, --disable-app-stats, --disable-doc, --disable-doc-man`. It is not important.
 
@@ -87,7 +87,7 @@ For compiling Click, run make:
 
       ~/openwrt/trunk/click$ make clean
 
-You may obtain an error stating that `click-mkmindriver could not be compiled`. However, it is not important since this application is not necessary to run Click: “the click-mkmindriver tool generates a build environment for a minimal Click driver -- that is, a driver containing only the elements necessary to run the configurations in the router-files” (http://www.read.cs.ucla.edu/click/docs/click-mkmindriver). 
+You may obtain an error stating that `click-mkmindriver could not be compiled`. However, it is not important since this application is not necessary to run Click: "the click-mkmindriver tool generates a build environment for a minimal Click driver -- that is, a driver containing only the elements necessary to run the configurations in the router-files” (http://www.read.cs.ucla.edu/click/docs/click-mkmindriver). 
 
 
 ###Result from the compilation process:
