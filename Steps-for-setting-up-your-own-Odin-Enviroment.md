@@ -2,9 +2,9 @@
 In this section we will develop one by one the steps to must take in order to have a running Odin environment. The steps are:
 
 1. [Create OpenWRT bin image including openvswitch and ath9k patch](https://github.com/Wi5/odin/wiki/Create-OpenWRT-bin-image-including-openvswitch-and-the-ath9k-patch).
-2. [Configure the network after flashing]()
+2. [Configure the network of the AP after flashing. Prepare OpenVswitch](https://github.com/Wi5/odin-wi5/wiki/Configure-the-network-of-the-AP-after-flashing.-Prepare-OpenVswitch)
 3. [Compile and Configure Click for OpenWRT](https://github.com/Wi5/odin-wi5/wiki/Cross-compiling-Click-Modular-Router-for-Odin)
 4. [Install and test Odin controller]()
-5. [Run your own Odin scenario]()
+5. [Run your Odin scenario]()
 
-Note: In the section XXX we provide scripts that will create the OpenWRT bin will all the components and also install the Odin Master in an automatic way.
+Note: In the future, we will provide scripts to create the OpenWrt `.bin`, with all the components, and also to install the Odin controller in an automatic way.
