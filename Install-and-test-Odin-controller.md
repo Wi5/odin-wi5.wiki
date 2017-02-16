@@ -41,12 +41,12 @@ net.floodlightcontroller.odin.master.OdinMaster.clientList = odin_client_list
 ```
 The meaning of some of the lines is:
 
-- odin Java module:
+#### Location of the odin Java module:
 
 `net.floodlightcontroller.odin.master.OdinMaster`
 
 
-- Poolfile. Tell Odin where the file `poolfile` is:
+#### Location of the pool file. Tell Odin where the file `poolfile` is:
 
 `net.floodlightcontroller.odin.master.OdinMaster.poolFile = poolfile`
 
@@ -55,13 +55,14 @@ This should point to a pool file (in `~/odin-wi5-controller/`), which are essent
 By default the `poolfile` should be in the `~/odin-wi5-controller/` directory. You can also 
 place it in other way, but then you should provide the path.
 
-- Port for Odin messages
+#### Port for Odin messages
 
 If you want to change the port used for the communication between Odin controller and Odin agents, you can add this line to the `floodlightdefault.properties` file:
 
-* `net.floodlightcontroller.odin.master.OdinMaster.masterPort = 2819`
+`net.floodlightcontroller.odin.master.OdinMaster.masterPort = 2819`
 
-- Another parameter you can set is `idleLvapTimeout` (see the source code of `OdinMaster.java`).
+#### Another parameter you can set is `idleLvapTimeout` (see the source code of `OdinMaster.java`).
+
 
 ### Edit `poolfile`
 
@@ -107,7 +108,6 @@ An example `odin_client_list` file looks as follows:
 74:F0:6D:20:D4:74 192.168.1.11 00:1B:B3:67:6B:11 odin-unizar-1
 20:68:3F:60:2A:F2 192.168.1.12 00:1B:B3:67:6B:12 odin-unizar-2
 80:18:7C:EB:F0:2E 192.168.1.13 00:1B:B3:67:6B:13 odin-unizar-3
-
 ```
 Each row represents a STA:
 - MAC address (the MAC of the physical interface)
