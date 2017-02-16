@@ -1,0 +1,141 @@
+[UNDER CONSTRUCTION]
+
+The controller is to be run on a server that has IP reachability to all the APs in the system.
+
+## Clone and build the controller
+
+```
+  $: git clone https://github.com/Wi5/odin-wi5-controller
+```
+
+To build the Odin Controller (which is built as an application on top of Floodlight),
+do the following:
+
+```
+  $: cd odin-wi5-controller
+  $: ant
+```
+## Set the configuration parameters of the controller
+
+### Edit the floodlight configuration file `floodlightdefault.properties`
+
+The controller expects the following configuration parameters to be set in the floodlight configuration file: `~/odin-wi5-controller/src/main/resources/floodlightdefault.properties`
+
+This is an example of the content of `floodlightdefault.properties`:
+(you can find it here: https://github.com/Wi5/odin-wi5-controller/blob/master/src/main/resources/floodlightdefault.properties)
+```
+floodlight.modules = net.floodlightcontroller.storage.memory.MemoryStorageSource,\
+net.floodlightcontroller.staticflowentry.StaticFlowEntryPusher,\
+net.floodlightcontroller.learningswitch.LearningSwitch,\
+net.floodlightcontroller.jython.JythonDebugInterface,\
+net.floodlightcontroller.counter.CounterStore,\
+net.floodlightcontroller.perfmon.PktInProcessingTime,\
+net.floodlightcontroller.ui.web.StaticWebRoutable,\
+net.floodlightcontroller.odin.master.OdinMaster
+net.floodlightcontroller.restserver.RestApiServer.port = 8080
+net.floodlightcontroller.core.FloodlightProvider.openflowport = 6633
+net.floodlightcontroller.jython.JythonDebugInterface.port = 6655
+net.floodlightcontroller.odin.master.OdinMaster.masterPort = 2819
+net.floodlightcontroller.odin.master.OdinMaster.poolFile = poolfile
+net.floodlightcontroller.odin.master.OdinMaster.clientList = odin_client_list
+```
+The meaning of some of the lines is:
+
+- odin Java module:
+
+`net.floodlightcontroller.odin.master.OdinMaster`
+
+
+- Poolfile. Tell Odin where the file `poolfile` is:
+
+`net.floodlightcontroller.odin.master.OdinMaster.poolFile = poolfile`
+
+This should point to a pool file (in `~/odin-wi5-controller/`), which are essentially slices.
+
+By default the `poolfile` should be in the `~/odin-wi5-controller/` directory. You can also 
+place it in other way, but then you should provide the path.
+
+- Port for Odin messages
+
+If you want to change the port used for the communication between Odin controller and Odin agents, you can add this line to the `floodlightdefault.properties` file:
+
+* `net.floodlightcontroller.odin.master.OdinMaster.masterPort = 2819`
+
+- Another parameter you can set is `idleLvapTimeout` (see the source code of `OdinMaster.java`).
+
+### Edit `poolfile`
+
+An example of the `poolfile` content is as follows:
+(you can find it here: https://github.com/Wi5/odin-wi5-controller/blob/master/poolfile)
+```
+  # Pool-1
+  NAME pool-1
+  NODES 192.168.1.5 192.168.1.6
+  NETWORKS odin-mobility-network
+  APPLICATIONS net.floodlightcontroller.odin.applications.OdinMobilityManager
+
+  # Pool-2
+  NAME pool-2
+  NODES 192.168.1.7 192.168.1.8 192.168.1.9
+  NETWORKS odin-guest-network
+  APPLICATIONS net.floodlightcontroller.odin.applications.SimpleLoadBalancer
+```
+
+Each pool is defined by a name, a list of IP addresses of physical APs (NODES),
+the list of SSIDs (here called NETWORKS) to be announced, and a list of applications
+that operate on that pool.
+
+
+### Odin client list (only required when DHCP is not used)
+
+If DHCP is not used, then the Odin controller is not able to hear the DHCP ACK
+packets, so it is not aware of the IPs of the clients.
+
+Therefore, if you are not using DHCP, then:
+
+- assign a static IP to each STA. These IPs must be in the same subnet as the 
+wireless interface of the AP.
+
+- you need to specify the STAs' details in a file pointed to by this property 
+(ClientList). So add to the `floodlightdefault.properties` file the next line:
+
+`net.floodlightcontroller.odin.master.OdinMaster.clientList = odin_client_list`
+
+An example `odin_client_list` file looks as follows:
+(you can find it here: https://github.com/Wi5/odin-wi5-controller/blob/master/odin_client_list)
+```
+74:F0:6D:20:D4:74 192.168.1.11 00:1B:B3:67:6B:11 odin-unizar-1
+20:68:3F:60:2A:F2 192.168.1.12 00:1B:B3:67:6B:12 odin-unizar-2
+80:18:7C:EB:F0:2E 192.168.1.13 00:1B:B3:67:6B:13 odin-unizar-3
+
+```
+Each row represents a STA:
+- MAC address (the MAC of the physical interface)
+- Static IP address (the IP of the wireless interface of the STA)
+- its LVAP's BSSID. You can invent it
+- the SSID that its LVAP will announce
+
+**Note**. If you add white lines in the end of this file, you will get an error from Odin.
+
+Please note: If you add the MAC of a device in this file, then it will not obtain
+an IP address with DHCP, so you will have to set it manually.
+
+
+
+
+
+To run the master:
+
+```
+  $: java -jar floodlight.jar
+```
+
+If you want to specify the location of the configuration file, run:
+
+```
+  $: java -jar floodlight.jar -cf configfile
+```
+An example:
+```
+  ~/odin-master# java -jar ./target/floodlight.jar -cf ./src/main/resources/floodlightdefault.properties
+```
