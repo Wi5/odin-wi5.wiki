@@ -58,7 +58,7 @@ So now download the last version of the Odin elements from the repository (selec
 
       ~$ git clone git://github.com/Wi5/odin-agent.git
 
-Or (`Development` branch)>
+Or (`Development` branch):
 
       ~$ git clone git://github.com/Wi5/odin-agent.git -b Development
 
@@ -69,7 +69,7 @@ Copy the files `odinagent.hh` and `odinagent.cc` to `~/openwrt/trunk/click/eleme
       ~$ cp odin-agent/src/odinagent.* ~/openwrt/trunk/click/elements/local/
 
 
-###Run configure
+### Run configure
 If you want to compile Click with Odin, you will need the options `--enable-local`, `--enable-userlevel` and `--enable-wifi`, so use (for OpenWrt 15.05):
 
       ~$ /openwrt/trunk/click# ./configure --disable-app-fuzzer --disable-app-performance --disable-app-sniffer --enable-app-tunnel --disable-app-stats --disable-doc --disable-doc-man --enable-local --enable-userlevel --enable-wifi  --host=mips-unknown-elf --build=mips --prefix=/home/username/openwrt/trunk/staging_dir/toolchain-mips_34kc_gcc-4.8-linaro_uClibc-0.9.33.2/ --with-linux=/home/username/openwrt/trunk/build_dir/toolchain-mips_34kc_gcc-4.8-linaro_uClibc-0.9.33.2/linux/
