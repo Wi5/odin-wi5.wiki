@@ -10,7 +10,37 @@ If you have followed the instructions to [Install and test Odin controller](http
 
 The controller will start and wait for connections.
 
+## Install a DHCP server
+
+We are going to disable the internal DHCP server of all the APs (this is required by Odin). You have to install the DHCP server in a machine (it may or may not be the same machine where the Odin controller is running).
+
+For example, you can install the package (https://wiki.debian.org/DHCP_Server):
+
+      $ apt-get install isc-dhcp-server
+
+The main configuration file for a dhcp server is `/etc/dhcp/dhcpd.conf`
+
+The interface where DHCP server is hearing is defined in `/etc/default/isc-dhcp-server`
+
+      INTERFACES=”eth0”
+
+Start and stop it:
+
+      $ /etc/init.d/isc-dhcp-server start
+      $ /etc/init.d/isc-dhcp-server stop
+      $ /etc/init.d/isc-dhcp-server status
+
+You shoud see:
+
+      Status of ISC DHCP server: dhcpd is running.
+
+
 ## Run the agent
+
+### Disable the DHCP server of the agent
+
+Odin requires that you disable the internal DHCP server of the APs. You can do that in Luci (web server of each AP). Go to `Network / Interfaces / Eth1.1 / Disable DHCP for this interface`.
+
 
 ### Prepare a .cli file
 
@@ -57,12 +87,12 @@ The file is generated, but it has to be aligned before being used in the AP. Use
 
   $: click-align agent.cli > aagent.cli
 
-Move the `aagent.cli` file generated through the click file generator to the AP. If there is no place in the main memory of the wireless router, you may need to use a external USB unit `/mt/usb/`.
+Move the `aagent.cli` file generated to the AP. If there is no place in the main memory of the wireless router, you may need to use a external USB unit `/mt/usb/`.
 
 
 ### Prepare the script that runs OpenvSwitch and starts Click in the wireless router
 
-You can use a script [start.sh](https://github.com/Wi5/odin-wi5-agent/blob/master/scripts_start_ap_odin/start.sh) to automate these things:
+You can use the script [start.sh](https://github.com/Wi5/odin-wi5-agent/blob/master/scripts_start_ap_odin/start.sh) to automate these things:
 
 * preparing the interfaces
 * starting OpenvSwitch
