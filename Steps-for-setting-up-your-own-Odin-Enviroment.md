@@ -91,4 +91,6 @@ https://www.usenix.org/system/files/conference/atc14/atc14-paper-schulz_zander.p
 And this is a presentation:
 https://www.usenix.org/conference/atc14/technical-sessions/presentation/schulz-zandery
 
+You can find some information and results in this research paper. Please refer to it if you are using this software: Luis Sequeira, Juan Luis de la Cruz, Jose Ruiz-Mas, Jose Saldana, Julian Fernandez-Navajas, Jose Luis Almodovar, "Building an SDN Enterprise WLAN Based on Virtual APs," IEEE Communications Letters, vol. 21, no. 2, pp. 374-377, Feb. 2017. doi 10.1109/LCOMM.2016.2623602.
+
 You may also find some help and utilities here: https://github.com/fgg89
