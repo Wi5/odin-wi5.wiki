@@ -1,4 +1,5 @@
 [UNDER CONSTRUCTION]
+
 In this section we will develop one by one the steps to must take in order to have a running Odin environment. The steps are:
 
 1. [Create OpenWRT bin image including openvswitch and ath9k patch](https://github.com/Wi5/odin/wiki/Create-OpenWRT-bin-image-including-openvswitch-and-the-ath9k-patch).
@@ -91,6 +92,6 @@ https://www.usenix.org/system/files/conference/atc14/atc14-paper-schulz_zander.p
 And this is a presentation:
 https://www.usenix.org/conference/atc14/technical-sessions/presentation/schulz-zandery
 
-You can find some information and results in this research paper. Please refer to it if you are using this software: Luis Sequeira, Juan Luis de la Cruz, Jose Ruiz-Mas, Jose Saldana, Julian Fernandez-Navajas, Jose Luis Almodovar, "Building an SDN Enterprise WLAN Based on Virtual APs," IEEE Communications Letters, vol. 21, no. 2, pp. 374-377, Feb. 2017. doi 10.1109/LCOMM.2016.2623602.
+You can find some information and results in this research paper. Please refer to it if you are using this software: Luis Sequeira, Juan Luis de la Cruz, Jose Ruiz-Mas, Jose Saldana, Julian Fernandez-Navajas, Jose Luis Almodovar, "[Building an SDN Enterprise WLAN Based on Virtual APs](http://diec.unizar.es/~jsaldana/personal/letter_handoff_2016.pdf)," IEEE Communications Letters, vol. 21, no. 2, pp. 374-377, Feb. 2017. doi [10.1109/LCOMM.2016.2623602](http://dx.doi.org/10.1109/LCOMM.2016.2623602).
 
 You may also find some help and utilities here: https://github.com/fgg89
