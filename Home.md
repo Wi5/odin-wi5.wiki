@@ -1,5 +1,7 @@
 In this page we summarize our experiences while adapting Odin (Initially created by [Lalith Suresh](https://github.com/lalithsuresh)) to its use in the H2020 Wi-5 project ([Wi5](http://www.wi5.eu)).
 
+If you want to build it, follow the [steps here (Steps for setting up your own Odin Enviroment)](https://github.com/Wi5/odin-wi5/wiki/Steps-for-setting-up-your-own-Odin-Enviroment)
+
 Our aim is to share experiences and to gather interested people.
 
 The H2020 Wi-5 Project (What to do With the Wi-Fi Wild West) proposes an architecture based on an integrated and coordinated set of smart solutions. The overall approach of the project can be summarised as follows:
