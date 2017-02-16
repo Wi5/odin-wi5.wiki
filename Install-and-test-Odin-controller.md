@@ -121,10 +121,7 @@ Please note: If you add the MAC of a device in this file, then it will not obtai
 an IP address with DHCP, so you will have to set it manually.
 
 
-
-
-
-To run the master:
+## Run the controller:
 
 ```
   $: java -jar floodlight.jar
@@ -137,5 +134,5 @@ If you want to specify the location of the configuration file, run:
 ```
 An example:
 ```
-  ~/odin-master# java -jar ./target/floodlight.jar -cf ./src/main/resources/floodlightdefault.properties
+  ~/odin-controller# java -jar ./target/floodlight.jar -cf ./src/main/resources/floodlightdefault.properties
 ```
