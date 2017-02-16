@@ -105,4 +105,6 @@ Tune the parameters of the script (IP addresses, ports, locations of files, etc.
 
 At this point, you should be able to connect from a STA and ping. You should see an ESSID created by Odin in the STA. You can connect in Linux using:
 
-  $: iwconfig wlan0 essid odin-ssid
+         $ iwconfig wlan0 essid odin-ssid
+
+If you are here, congratulations!
