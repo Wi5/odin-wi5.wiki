@@ -15,13 +15,13 @@ If you don’t have them, install these tools as root: **ncurses, svn, awk, buil
 
 * In Debian, you can use:
 
-      apt-get update
-      apt-get install ncurses svn awk build-essential git
+        apt-get update
+        apt-get install ncurses svn awk build-essential git
 
 * In Ubuntu, you can do:
 
-      apt-get update
-      apt-get install subversion libssl-dev zlibc zlib1g zlib1g-dev gzip gawk libncurses5-dev git build-essential
+        apt-get update
+        apt-get install subversion libssl-dev zlibc zlib1g zlib1g-dev gzip gawk libncurses5-dev git build-essential
 
 ***
 
@@ -66,13 +66,16 @@ Note: With `–a`, you will install all possible packages. Another option is to 
         ~/openwrt/trunk$ make menuconfig
 
 * Select your architecture:
-
-          'Target System': Atheros AR71xxx/Ar9xxx
+```
+  'Target System': Atheros AR71xxx/Ar9xxx
+```
 
 * Select your device. Some examples:
+```
+  'Target Profile': TP-LINK TL-WR1043ND
 
-          'Target Profile': TP-LINK TL-WR1043ND
-	  'Target Profile': TP-LINK Archer C5/C7
+  'Target Profile': TP-LINK Archer C5/C7
+```
 
 * Select **squashfs** in `Target images`. This way, you will be able to flash the new firmware maintaining the configuration files.
 
