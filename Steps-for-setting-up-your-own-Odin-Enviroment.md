@@ -44,41 +44,9 @@ of the STA); c) a BSSID that the AP will use for communicating with this
 single STA; and d) the SSID that the AP will use for communicating with this
 single STA.
 
-This is a scheme of these elements:
+This is a scheme of these elements, for the particular case of the router TP-Link AC1750 (note that the names of the network interfaces may change for other routers):
 
-```
-
-      Access Point                                       Controller
-+-------------------------------+                        +------------------+
-| +---------------------------+ |                        | +-----------+    |
-| |+--------+ +------+ +-----+| |                        | |Floodligh  |    |
-| || ap TAP | | LOCAL| |eth1 || |   openflow TCP 6633    | |controller |    |
-| |+-------2+ +------+ +----1+| |   openflow TCP 6655    | +-----------+    |
-| |  |   ^    Openvswitch br0 | |  <----------------->   |    ^             |
-| +--|---|--------------------+ |                        |    |             |
-|    v   |                      |   odin UDP skt 2819    |    v             |
-| +-----------------+           |   ----------------->   | +--------------+ |
-| | Click +--------+|           |  click controlskt 6777 | | Odin         | |
-| |       |odin ag ||           |  click chatterskt 6778 | | Master       | |
-| |       +--------+|           |  <---------------->    | +--------------+ |
-| +-----------------+           |                        |                  |
-|    |   ^                      |                        +------------------+
-|    v   |                      |
-|  +--------+                   |       Ethernet
-+--| mon0   |-------------------+
-   +--------+      
-     |                         Protocol between Odin master and agents:
-     |                           - Click controlsocket port 6777:
-     |  <- -WiFi- >  |              - ADD_LVAP
-                     |              - REMOVE_LVAP
-                     |              - QUERY_STATS
-                +-----+             - ADD_SUBSCRIPTION
-                |     |             
-                | STA |          - Odin UDP socket port 2819:
-                |     |             - RECVD_PROBE_REQUEST
-                +-----+             - PING
-                                    - PUBLISH
-```
+[https://github.com/Wi5/odin-wi5/blob/master/pictures/scheme_odin_controller%26AP_with_mon1_v4.png](Scheme of the entities)
 
 
 ## References
