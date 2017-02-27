@@ -39,9 +39,7 @@ You shoud see:
 
 ## Run the agent
 
-### Disable the DHCP server of the agent
-
-Odin requires that you disable the internal DHCP server of the APs. You can do that in Luci (web server of each AP). Go to `Network / Interfaces / Eth1.1 / Disable DHCP for this interface`.
+**Note**. The DHCP server of the agents (APs) must be disabled. For example, you can do that with Luci (web server of each AP). Go to `Network / Interfaces / Eth1.1 / Disable DHCP for this interface`.
 
 
 ### Prepare a .cli file
