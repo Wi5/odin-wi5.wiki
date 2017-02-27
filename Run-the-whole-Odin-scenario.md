@@ -44,7 +44,7 @@ You shoud see:
 
 ### Prepare a .cli file
 
-Use the file [`agent-click-file-gen.py`](https://github.com/Wi5/odin-wi5-agent/blob/master/agent-click-file-gen.py) to generate the .cli file required by the agent
+Use the file [`agent-click-file-gen.py`](https://github.com/Wi5/odin-wi5-agent/blob/Development/agent-click-file-gen.py) to generate the .cli file required by the agent
 
 Configure and use this script to generate the appropriate Odin agent click file.
 
