@@ -12,9 +12,11 @@ The controller will start and wait for connections.
 
 ## Install a DHCP server
 
-We are going to disable the internal DHCP server of all the APs (this is required by Odin). You have to install the DHCP server in a machine (it may or may not be the same machine where the Odin controller is running).
+As we are going to disable the internal DHCP server of all the APs (this is required by Odin), you have to install a DHCP server in a machine (it should not be the same machine where the Odin controller is running).
 
-For example, you can install the package (https://wiki.debian.org/DHCP_Server):
+### Example with Debian
+
+For example, **in Debian**, you can install the package (https://wiki.debian.org/DHCP_Server):
 
       $ apt-get install isc-dhcp-server
 
