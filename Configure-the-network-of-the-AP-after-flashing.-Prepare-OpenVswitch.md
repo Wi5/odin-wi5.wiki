@@ -119,30 +119,3 @@ config wifi-iface
 	option encryption 'none'
 	option ssid 'yourssidhere'
 ```
-
-### Modify the boot configuration of the AP
-
-In `/etc/rc.d`, you will have a link:
-
-          S15openvswitch -> ../init.d/openvswitch
-
-`S15` means that it is the 15th service to be initiated. This means that the AP, at boot time, will start `openvswitch`, taking the parameters from `/etc/config/openflow`.
-
-This is an example of what you may find in `openflow`:
-
-```
-config 'ofswitch'
-       option 'dp' 'dp0'
-       option 'dpid' '000000000001'
-       option 'ofports' 'eth1.1 eth1.3 eth1.4 eth1.5 wlan0 ap'
-       option 'ofctl' 'tcp:x.y.z.t:6633'
-       option 'mode'  'outofband'
-```
-
-Now, you must remove `openvswitch` from the boot, so remove the link:
-
-        root@OpenWrt:/etc/rc.d# rm S15openvswitch
-
-And also remove the DHCP server (`odhcpd)`:
-
-        root@OpenWrt:/etc/rc.d# rm S35odhcpd
