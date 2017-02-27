@@ -46,8 +46,7 @@ single STA.
 
 This is a scheme of these elements, for the particular case of the router TP-Link AC1750 (note that the names of the network interfaces may change for other routers):
 
-[https://github.com/Wi5/odin-wi5/blob/master/pictures/scheme_odin_controller%26AP_with_mon1_v4.png](Scheme of the entities)
-
+![Scheme of the different entities](https://github.com/Wi5/odin-wi5/blob/master/pictures/scheme_odin_controller%26AP_with_mon1_v4.png)
 
 ## References
 
