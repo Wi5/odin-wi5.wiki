@@ -39,6 +39,9 @@ net.floodlightcontroller.odin.master.OdinMaster.masterPort = 2819
 net.floodlightcontroller.odin.master.OdinMaster.poolFile = poolfile
 net.floodlightcontroller.odin.master.OdinMaster.clientList = odin_client_list
 ```
+
+**Note**. The line `net.floodlightcontroller.learningswitch.LearningSwitch,\` will not be necessary once the SDN features are fully integrated (we will update this later).
+
 The meaning of some of the lines is:
 
 #### Location of the odin Java module:
