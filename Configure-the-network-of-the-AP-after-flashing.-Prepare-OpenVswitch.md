@@ -4,7 +4,7 @@ You must modify the `interfaces`, `firewall` and `wireless` configuration files 
 
 As an example, this is the internal scheme of the TP-Link AC1750 router:
 
-![Scheme of the AC 1750 router](https://github.com/Wi5/odin-wi5/blob/master/pictures/TP-Link%20AC1750.png)
+![Scheme of the AC 1750 router](https://github.com/Wi5/odin-wi5/blob/master/pictures/TP-Link%20AC1750_with_mon1.png)
 
 ### Edit the content of `/etc/config/network` file
 
