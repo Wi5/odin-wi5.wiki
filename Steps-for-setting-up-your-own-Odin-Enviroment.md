@@ -48,6 +48,9 @@ This is a scheme of these elements, for the particular case of the router TP-Lin
 
 ![Scheme of the different entities](https://github.com/Wi5/odin-wi5/blob/master/pictures/scheme_odin_controller%26AP_with_mon1_v4.png)
 
+As you may observe, we have used different interfaces for the Data plane and the Control plane, in order to separate them.
+
+
 ## References
 
 The system is described in the following Masters' thesis:
