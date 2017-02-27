@@ -64,8 +64,9 @@ If you want to change the port used for the communication between Odin controlle
 
 `net.floodlightcontroller.odin.master.OdinMaster.masterPort = 2819`
 
-#### Another parameter you can set is `idleLvapTimeout` (see the source code of `OdinMaster.java`).
+#### Timeout for an idle LVAP
 
+Another parameter you can set is `idleLvapTimeout` (see the source code of `OdinMaster.java`).
 
 ### Edit `poolfile`
 
