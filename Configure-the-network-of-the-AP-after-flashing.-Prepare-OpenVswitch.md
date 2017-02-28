@@ -8,78 +8,86 @@ As an example, this is the internal scheme of the TP-Link AC1750 router:
 
 ### Edit the content of `/etc/config/network` file
 
-This is an example of what you have to put there. Note that `eth1.3` and `eth1.4` are not used in this case.
+This is an example of what you have to put there:
+
+- `eth0` is used for the WAN connection (data plane).
+- `eth1.1` is used for the control plane.
+- `eth1.2` is used for the data plane.
+- `eth1.3` and `eth1.4` are not used in this case.
+- `eth1.*` must be static and controlled by the controller
 
 ```
 config interface 'loopback'
-  option ifname 'lo'
-  option proto 'static'
-  option ipaddr '127.0.0.1'
-  option netmask '255.0.0.0'
-
-config interface 'lan1'
-  option ifname 'eth1.1'
-  option force_link '1'
-  option proto 'static'
-  option netmask '255.255.255.0'
-  option ip6assign '60'
-  option ipaddr '192.168.1.7'
-
-config interface 'lan2'                    
-  option ifname 'eth1.2'            
-  option force_link '1'             
-  option proto 'static'             
-  option netmask '255.255.255.0'    
-  option ip6assign '60'             
-  option ipaddr '192.168.2.7'
-
-config interface 'lan3'
-  option ifname 'eth1.3'
-  option proto 'static'
- 
-config interface 'lan4'
-  option ifname 'eth1.4'
-  option proto 'static'
+	option ifname 'lo'
+	option proto 'static'
+	option ipaddr '127.0.0.1'
+	option netmask '255.0.0.0'
 
 config interface 'wan'
-  option ifname 'eth0'
-  option proto 'static'
-  option netmask '255.255.255.0'
-  option ipaddr 'x.y.x.t'
-  option gateway 'x.y.z.254'
-  option broadcast 'x.y.z.255'
-  option dns 'a.b.c.d'
+        option ifname 'eth0'
+        option proto 'static'
+        option netmask '255.255.255.0'
+        option ipaddr 'x.y.z.t'
+        option gateway 'x.y.z.254'
+        option broadcast 'x.y.z.255'
+        option dns 'a.b.c.d'
 
 config switch
-  option name 'switch0'
-  option reset '1'
-  option enable_vlan '1'
-  option enable_learning '0'
+        option name 'switch0'
+        option reset '1'
+        option enable_vlan '1'
+        option enable_learning '0'
 
 config switch_vlan
-  option vlan '1'
-  option ports '2 0t'
-  option device 'switch0'
+        option vlan '1'
+        option ports '2 0t'
+        option device 'switch0'
 
 config switch_vlan
-  option vlan '2'
-  option ports '3 0t'
-  option device 'switch0'
- 
+        option vlan '2'
+        option ports '3 0t'
+        option device 'switch0'
+
 config switch_vlan
-  option vlan '3'
-  option ports '4 0t'
-  option device 'switch0'
- 
+        option vlan '3'
+        option ports '4 0t'
+        option device 'switch0'
+
 config switch_vlan
-  option vlan '4'
-  option ports '5 0t'
-  option device 'switch0'
- 
+        option vlan '4'
+        option ports '5 0t'
+        option device 'switch0'
+
 config switch_vlan
-  option vlan '5'
-  option ports '1 6'
-  option device 'switch0'
+        option vlan '5'
+        option ports '1 6'
+        option device 'switch0'
+
+# eth1.* should be static and controlled by the controller
+
+config interface 'lan1'
+	option ifname 'eth1.1'
+	option force_link '1'
+	option proto 'static'
+	option netmask '255.255.255.0'
+	option ip6assign '60'
+	option ipaddr '192.168.1.9'
+
+config interface 'lan2'                    
+        option ifname 'eth1.2'            
+        option force_link '1'             
+        option proto 'static'             
+        option netmask '255.255.255.0'    
+        option ip6assign '60'             
+        option ipaddr '192.168.2.9'
+
+config interface 'lan3'
+        option ifname 'eth1.3'
+        option proto 'static'
+ 
+config interface 'lan4'
+        option ifname 'eth1.4'
+        option proto 'static'
 ```
 
 ### Edit the content of the `/etc/config/firewall` file
@@ -96,14 +104,14 @@ config defaults
 
 ### Edit the content of  `/etc/config/wireless` file
 
-This is an example.
+It includes an extra interface `radio1`, which is used for monitoring.
 
 **Note**. The channel number must be the same you put in the `.cli` script running in the agent.
 
 **Note**. Do not use capital letters in the SSID.
 
 ```
-config wifi-device 'radio0'
+cconfig wifi-device 'radio0'
 	option type 'mac80211'
 	option hwmode '11ac'
 	option path 'platform/qca955x_wmac'
@@ -111,6 +119,7 @@ config wifi-device 'radio0'
 	option txpower '30'
 	option country 'US'
 	option channel '1'
+	option disabled 0
 
 config wifi-iface
 	option device 'radio0'
@@ -118,4 +127,20 @@ config wifi-iface
 	option mode 'ap'
 	option encryption 'none'
 	option ssid 'yourssidhere'
+
+config wifi-device  radio1
+	option type     mac80211
+	option channel  11
+	option hwmode	11g
+	option path	'platform/ehci-platform.0/usb1/1-1/1-1:1.0'
+	option htmode	HT20
+	# REMOVE THIS LINE TO ENABLE WIFI:
+	option disabled 0
+
+config wifi-iface
+	option device   radio1
+	option network  lan
+	option mode     ap
+	option ssid     OpenWrt-152
+	option encryption none
 ```
