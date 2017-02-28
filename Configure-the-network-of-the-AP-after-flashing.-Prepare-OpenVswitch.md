@@ -10,7 +10,7 @@ As an example, this is the internal scheme of the TP-Link AC1750 router:
 
 This is an example of what you have to put there:
 
-- `eth0` is used for the WAN connection (data plane).
+- `eth0` is used for connecting via SSH (management).
 - `eth1.1` is used for the control plane.
 - `eth1.2` is used for the data plane.
 - `eth1.3` and `eth1.4` are not used in this case.
