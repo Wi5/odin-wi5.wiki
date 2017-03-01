@@ -58,7 +58,7 @@ where the parameters have the next meaning:
 
 `50`			size of the queue
 
-`14:CC:20:AC:72:91`	MAC address of the AP
+`14:CC:20:AC:72:91`	MAC address of the main wireless interface of the AP
 
 `192.168.1.129`		IP address of the Controller
 
