@@ -68,7 +68,7 @@ where the parameters have the next meaning:
 
 `odin-unizar`		SSID
 
-`192.168.1.7`		IP address of the AP
+`192.168.1.7`		IP address of the control interface of the AP
 
 `0`			No click debug info
 
