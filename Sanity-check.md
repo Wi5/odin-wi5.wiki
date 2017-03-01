@@ -1,7 +1,7 @@
 This is a list of things that you must take into account before running Odin. Otherwise, it will not work.
 * The **Odin SSID cannot have CAPITAL letters**.
 
-* Each AP has a datapath ID. You can find it in the `init_ovs.sh` script [of the Agent](https://github.com/Wi5/odin-wi5-agent/blob/master/scripts_start_ap_odin). **If two APs have the same DPID, Odin will not work**.
+* Each AP has a datapath ID. You can find it in the `.sh` script [of the Agent](https://github.com/Wi5/odin-wi5-agent/blob/master/scripts_start_ap_odin). **If two APs have the same DPID, Odin will not work**.
 
 * You must specify **the same SSID** in two places: a) `NETWORK` parameter in the [Odin Controller](https://github.com/Wi5/odin-wi5-controller/blob/master/poolfile) `poolfile`; b) the `.cli` file running in the Agent, generated [with this script](https://github.com/Wi5/odin-wi5-agent/blob/master/agent-click-file-gen.py).
 
