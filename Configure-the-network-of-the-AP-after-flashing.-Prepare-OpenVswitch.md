@@ -104,7 +104,9 @@ config defaults
 
 ### Edit the content of  `/etc/config/wireless` file
 
-It includes an extra interface `radio1`, which is used for monitoring.
+It includes an extra interface `radio1`, which in this case is the one used for monitoring.
+
+**Note**. You have to create a `mon0` and a `mon1` in your wireless router. `mon0` is the one that creates the AP, and `mon1` is only used for monitoring purposes. In [this page](https://github.com/Wi5/odin-wi5/wiki/Create-the-monitor-interfaces) you have some help for this task.
 
 **Note**. The channel number must be the same you put in the `.cli` script running in the agent.
 
