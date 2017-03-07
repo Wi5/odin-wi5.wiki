@@ -131,11 +131,11 @@ If you use `<M>` it compiles the package but it does not add it to the .bin firm
 
           Kernel modules / Network Support  / kmod-tun
 
-* Install the **dummy network interface** (may be needed if you don't have a secondary wireless interface)
+* **Optional**. Install the **dummy network interface** (may be needed if you don't have a secondary wireless interface)
 
           Kernel modules / Network Devices / kmod-dummy
 
-* Install the **`ip link`** commmand (may be needed if you don't have a secondary wireless interface)
+* **Optional**. Install the **`ip link`** commmand (may be needed if you don't have a secondary wireless interface)
 
           Base system / Busybox / Networking utilities / ip link
 
