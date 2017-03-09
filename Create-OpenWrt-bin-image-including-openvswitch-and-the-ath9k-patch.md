@@ -146,7 +146,7 @@ If you use `<M>` it compiles the package but it does not add it to the .bin firm
 * Again in Network, install **openvswitch modules** and requirements:
 
           Network   /   openvswitchswitch
-	            /   openvswitch-ipsec
+                    /   openvswitch-ipsec
 
           Kernel modules / Cryptographic API modules / kmod-crypto-crc32c
 
@@ -167,9 +167,11 @@ If you use `<M>` it compiles the package but it does not add it to the .bin firm
 
           Advanced config. options/ Target opt./ Build packages with MIPS16 instructions
 
-* **Optional**. Add other drivers for e.g. USB 802.11 devices. In our case, we are using an extra wireless interface (TP-Link TL-WN722N), which uses the ath9k driver. So you have to mark the driver:
+* Add the drivers for 802.11 devices. In our case, we are using ath9k in the main interface, and also in an extra wireless interface (TP-Link TL-WN722N). So you have to mark the driver:
 
           Kernel modules / Wireless drivers / kmod-aht9k-htc
+
+**Note**. Do not mark other drivers, as then OpenWrt may use them for the main wireless card instead of ath9k.
 
 * **Save and exit** from menuconfig. The changes will be written to `.config`.
 
@@ -205,11 +207,21 @@ The good one is this one (45324 bytes):
 
 The patch is here: https://github.com/Wi5/odin-wi5/blob/master/odin-patch-driver-ath9k/ath9k-bssid-mask.patch
 
-* Try to apply the patch with “git apply” in Linux. If it fails (i.e. the line numbers do not match), you can try
+* Apply the patch with this command:
 
-         $ git apply --check patch_debug.txt --ignore-space-change --ignore-whitespace
+         ~/openwrt/trunk/build_dir/target-mips_34kc_uClibc-0.9.33.2/linux-ar71xx_generic/compat-wireless-2016-01-10/drivers/net/wireless/ath/ath9k$ **patch debug.c < /home/intelnuc/openwrt_compile_environment/ath9k-bssid-mask.patch**
 
-* If it does not work (`error: debug.c: patch does not apply`), you can apply the patch manually.
+You should see this result:
+```
+     patching file debug.c
+     Hunk #1 succeeded at 862 with fuzz 2 (offset -125 lines).
+     Hunk #2 succeeded at 1601 (offset 17 lines).
+```
+
+**Note**. You may find some help in https://www.cyberciti.biz/faq/appy-patch-file-using-patch-command/
+
+
+* If it does not work, you can apply the patch manually (i.e. manually editing the file and adding the two hunks in their corresponding places.
 
 * Substitute the file `debug.c` by the patched one in this directory of the machine where you are compiling.
 
@@ -231,7 +243,7 @@ Now, you have to compile and build again. You will not have to compile everythin
 
 If you have added Openvswitch, you may obtain a `WARNING: your configuration is out of sync. Please run make menuconfig, oldconfig or defconfig!` It is not important.
 
-After the compilation, the directory `~/openwrt/trunk/bin/ar71xx` contains the `.bin` files that can be flashed in the router:
+After the compilation, **the directory `~/openwrt/trunk/bin/ar71xx` contains the `.bin` files** that can be flashed in the router:
 
 - TPLink1043: `openwrt-ar71xx-generic-tl-wr1043nd-v2-squashfs-sysupgrade.bin`
 
