@@ -209,7 +209,7 @@ The patch is here: https://github.com/Wi5/odin-wi5/blob/master/odin-patch-driver
 
 * Apply the patch with this command:
 
-         ~/openwrt/trunk/build_dir/target-mips_34kc_uClibc-0.9.33.2/linux-ar71xx_generic/compat-wireless-2016-01-10/drivers/net/wireless/ath/ath9k$ **patch debug.c < /home/intelnuc/openwrt_compile_environment/ath9k-bssid-mask.patch**
+         ~/openwrt/trunk/build_dir/target-mips_34kc_uClibc-0.9.33.2/linux-ar71xx_generic/compat-wireless-2016-01-10/drivers/net/wireless/ath/ath9k$ patch debug.c < /home/intelnuc/openwrt_compile_environment/ath9k-bssid-mask.patch
 
 You should see this result:
 ```
