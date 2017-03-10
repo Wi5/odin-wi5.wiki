@@ -201,7 +201,7 @@ You have to patch the `debug.c` file. The idea is that you include some new func
 ### Find the correct `debug.c` file and patch it
 
 The good one is this one (45324 bytes):
-         ~/openwrt/trunk/build_dir/target-mips_34kc_uClibc-0.9.33.2/linux-ar71xx_generic/compat-wireless-2014-05-22/drivers/net/wireless/ath/ath9k/**debug.c**
+         ~/openwrt/trunk/build_dir/target-mips_34kc_uClibc-0.9.33.2/linux-ar71xx_generic/compat-wireless-2014-05-22/drivers/net/wireless/ath/ath9k/debug.c
 
 ### Apply the patch on it
 
@@ -257,14 +257,14 @@ Note: You may have some problems with the size of the `.bin` files. In these cas
 ### If the router has the default TP-link firmware
 
 Take a PC and add an Eth address 192.168.0.x. Connect it to one of the yellow Eth ports of the wireless router.
-Open the web of the wireless router. In TPLink AC1750 Archer C7, it is 192.168.0.1. (user: admin, password: admin).
-Go to “System tools / firmware update” and select the .bin file you have just built.
+Open the web of the wireless router. In TPLink AC1750 Archer C7, it is `192.168.0.1`. (user: `admin`, password: `admin`).
+Go to “System tools / firmware update” and select the `.bin` file you have just built.
  
 Once it installs OpenWrt, the router is rebooted.
 
-The first time you log in, you must do it with Telnet (use Putty). Take the PC and modify the Eth address to 192.168.1.x. Connect it to one of the yellow Eth ports of the wireless router.
+The first time you log in, you must do it with Telnet (use Putty). Take the PC and modify the Eth address to `192.168.1.x`. Connect it to one of the yellow Eth ports of the wireless router.
 
-Do just a Telnet to the default IP address of OpenWRT (it is 192.168.1.1), and you will not be requested a password (http://wiki.openwrt.org/doc/howto/firstlogin).
+Do just a Telnet to the default IP address of OpenWrt (it is `192.168.1.1`), and you will not be requested a password (http://wiki.openwrt.org/doc/howto/firstlogin).
 
 Run `root@OpenWrt:/# passwd` and set a password for `root`.
 
@@ -275,7 +275,7 @@ Then, you will be able to use SSH, so disconnect and try with SSH.
 
 (See http://wiki.openwrt.org/doc/howto/generic.sysupgrade).
 
-Copy this file openwrt-ar71xx-generic-tl-wr1043nd-v2-squashfs-sysupgrade.bin to the router.
+Copy the file `openwrt-ar71xx-generic-tl-wr1043nd-v2-squashfs-sysupgrade.bin` to the router.
 
 Log in the router
 
