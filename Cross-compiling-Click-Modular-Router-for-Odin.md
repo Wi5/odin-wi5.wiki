@@ -40,7 +40,7 @@ Modify the STAGING_DIR variable:
 
 Use `$set` to see the values of the variables and confirm that they have been changed.
 
-###Download Click
+### Download Click
 Download Click router source code to the directory:
 
       ~$ cd openwrt/trunk/
@@ -69,7 +69,7 @@ Copy the files `odinagent.hh` and `odinagent.cc` to `~/openwrt/trunk/click/eleme
       ~$ cp odin-agent/src/odinagent.* ~/openwrt/trunk/click/elements/local/
 
 
-### Run configure
+### Run `configure`
 If you want to compile Click with Odin, you will need the options `--enable-local`, `--enable-userlevel` and `--enable-wifi`, so use (for OpenWrt 15.05):
 
       ~$ /openwrt/trunk/click# ./configure --disable-app-fuzzer --disable-app-performance --disable-app-sniffer --enable-app-tunnel --disable-app-stats --disable-doc --disable-doc-man --enable-local --enable-userlevel --enable-wifi  --host=mips-unknown-elf --build=mips --prefix=/home/username/openwrt/trunk/staging_dir/toolchain-mips_34kc_gcc-4.8-linaro_uClibc-0.9.33.2/ --with-linux=/home/username/openwrt/trunk/build_dir/toolchain-mips_34kc_gcc-4.8-linaro_uClibc-0.9.33.2/linux/
@@ -77,7 +77,7 @@ If you want to compile Click with Odin, you will need the options `--enable-loca
 **Note**: You may see a message `configure: WARNING: unrecognized options: --disable-app-fuzzer, --disable-app-performance, --disable-app-sniffer, --enable-app-tunnel, --disable-app-stats, --disable-doc, --disable-doc-man`. It is not important.
 
 
-###Run make
+### Run `make`
 
 For compiling Click, run make:
 
@@ -89,12 +89,12 @@ For compiling Click, run make:
 
 You may obtain an error stating that `click-mkmindriver could not be compiled`. However, it is not important since this application is not necessary to run Click: "the click-mkmindriver tool generates a build environment for a minimal Click driver -- that is, a driver containing only the elements necessary to run the configurations in the router-files” (http://www.read.cs.ucla.edu/click/docs/click-mkmindriver). 
 
-###Result from the compilation process
+### Result from the compilation process
 
 - The application `click` is generated in `~/openwrt/trunk/click/userlevel`
 - The application `click-align` is generated in `~/openwrt/trunk/click/tools/click-align`. If it is not generated (because of an error), enter in the `~/click/tools/click-align` directory and run `$make`
 - After compilation, an entry odinagent.cc should be found in `~/openwrt/trunk/click/userlevel/elements.conf`. Otherwise, it means that the odin element has not been found.
 
-###Copy the files to the router
+### Copy the files to the router
 
 After cross-compiling `click` and `click-align` binaries, they have to be copied to the Wi-Fi routers.
