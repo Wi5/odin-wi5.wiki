@@ -5,6 +5,8 @@ This is a list of things that you must take into account before running Odin. Ot
 
 * You must specify **the same SSID** in two places: a) `NETWORK` parameter in the [Odin Controller](https://github.com/Wi5/odin-wi5-controller/blob/master/poolfile) `poolfile`; b) the `.cli` file running in the Agent, generated [with this script](https://github.com/Wi5/odin-wi5-agent/blob/master/agent-click-file-gen.py).
 
+* The AP SSIDs set in `/etc/config/wireless` **has to be different** than the SSID used for Odin/Wi5.
+
 * You must specify **the same wi-fi channel number** in two places: a) the `.cli` file running in the Agent, generated [with this script](https://github.com/Wi5/odin-wi5-agent/blob/master/agent-click-file-gen.py); b) the file `/etc/config/wireless` of the AP.
 
 * You must specify **the same Odin UDP socket port** (default 2819) in two places: a) the `.cli` file running in the Agent, generated [with this script](https://github.com/Wi5/odin-wi5-agent/blob/master/agent-click-file-gen.py); b) the `src/main/resources/floodlightdefault.properties` [file](https://github.com/Wi5/odin-wi5-controller/blob/master/src/main/resources/floodlightdefault.properties), line `net.floodlightcontroller.odin.master.OdinMaster.masterPort = 2819`
