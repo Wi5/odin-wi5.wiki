@@ -112,6 +112,8 @@ It includes an extra interface `radio1`, which in this case is the one used for 
 
 **Note**. Do not use capital letters in the SSID.
 
+**Note**. The AP SSIDs set in `/etc/config/wireless` *has to be different* than the SSID used for Odin/Wi5.
+
 ```
 cconfig wifi-device 'radio0'
 	option type 'mac80211'
