@@ -6,8 +6,15 @@ If that script does not work in your computer, you can follow the next steps.
 
 Note: They are valid for OpenWrt 15.05.1: https://downloads.openwrt.org/chaos_calmer/15.05.1/
 
-**Note**. We are using TP-Link AC1750 v2 routers (Archer C7, which runs with ath9k driver), and we are connecting to them an extra WiFi interface: the USB TP-Link TL-WN722N (also uses ath9k driver). Some of the experiences we are adding here may only be valid for this particular hardware, and may require an adaptation before being useful for other hardware.
+## Supported routers
 
+We are using the next routers, which run with ath9k driver:
+
+* Netgear R6100. More information https://wiki.openwrt.org/toh/netgear/netgear_r6100
+
+* TP-Link AC1750 v2 routers (Archer C7). More information: https://wiki.openwrt.org/toh/tp-link/archer-c5-c7-wdr7500
+
+We are connecting to them an extra WiFi interface: the USB TP-Link TL-WN722N (also uses ath9k driver). Some of the experiences we are adding here may only be valid for this particular hardware, and may require an adaptation before being useful for other hardware.
 
 ### Install the required packages (building environment) in the PC where you are going to compile.
 
@@ -70,11 +77,24 @@ Note: With `–a`, you will install all possible packages. Another option is to 
   'Target System': Atheros AR71xxx/Ar9xxx
 ```
 
-* Select your device. Some examples:
+* Select the Subtarget:
+
+For Netgear 6100 use:
 ```
-  'Target Profile': TP-LINK TL-WR1043ND
+Generic devices with nand flash 
+```
+
+For TP-Link AC1750 use:
+```
+Generic devices
+```
+
+* Select your device
+```
+  'Target Profile': Netgear R6100
 
   'Target Profile': TP-LINK Archer C5/C7
+
 ```
 
 * Select **squashfs** in `Target images`. This way, you will be able to flash the new firmware maintaining the configuration files.
