@@ -15,7 +15,7 @@ The H2020 Wi-5 Project (What to do With the Wi-Fi Wild West) proposes an archite
 
 We are using the next routers, which run with ath9k driver:
 
-* Netgear R6100. More information https://wiki.openwrt.org/toh/netgear/netgear_r6100
+* Netgear R6100. More information https://wiki.openwrt.org/toh/netgear/netgear_r6100. You have the `.bin` file to flash the router here: https://github.com/Wi5/odin-wi5/tree/master/bin%20files%20to%20flash%20in%20the%20routers/Netgear%20R6100
 
 * TP-Link AC1750 v2 routers (Archer C7). More information: https://wiki.openwrt.org/toh/tp-link/archer-c5-c7-wdr7500
 
