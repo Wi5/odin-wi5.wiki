@@ -189,7 +189,7 @@ If you use `<M>` it compiles the package but it does not add it to the .bin firm
 
 * Add the drivers for 802.11 devices. In our case, we are using ath9k in the main interface, and also in an extra wireless interface (TP-Link TL-WN722N). So you have to mark the driver:
 
-          Kernel modules / Wireless drivers / kmod-aht9k-htc
+          Kernel modules / Wireless drivers / kmod-ath9k-htc
 
 **Note**. Do not mark other drivers, as then OpenWrt may use them for the main wireless card instead of ath9k.
 
