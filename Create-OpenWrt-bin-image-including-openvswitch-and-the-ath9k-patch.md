@@ -207,6 +207,8 @@ In order to cross-compile a complete OpenWrt, run:
 
 (This may take several minutes)
 
+Note: If you want to use more threads, use `make -j 4` (this is for 4 threads). Be careful, depending on the number of threads supported by your computer.
+
 Note: If you want to see in detail what is going on, run `$ make V=s`
 
 If you have added Openvswitch, you may obtain a message `WARNING: your configuration is out of sync. Please run make menuconfig, oldconfig or defconfig!` It is not important.
