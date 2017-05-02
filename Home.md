@@ -1,4 +1,4 @@
-In this page we summarize our experiences while adapting Odin (Initially created by [Lalith Suresh](https://github.com/lalithsuresh)) to its use in the H2020 Wi-5 project ([Wi5](http://www.wi5.eu))
+In this page we summarize our experiences while adapting Odin (Initially created by [Lalith Suresh](https://github.com/lalithsuresh)) to its use in the H2020 Wi-5 project ([Wi5](http://www.wi5.eu)).
 
 If you want to build it, follow the [Steps for setting up your own Odin Enviroment](https://github.com/Wi5/odin-wi5/wiki/Steps-for-setting-up-your-own-Odin-Enviroment)
 
