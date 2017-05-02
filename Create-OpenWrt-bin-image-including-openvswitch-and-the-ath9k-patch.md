@@ -1,7 +1,7 @@
 UNDER CONSTRUCTION
 ## Before start...
 
-If you have any of the supported routers, you will find the `.bin` files [here[(https://github.com/Wi5/odin-wi5/tree/master/files%20to%20flash%20in%20the%20routers), so you can skip this step.
+If you have any of the supported routers, you will find the `.bin` files [here](https://github.com/Wi5/odin-wi5/tree/master/files%20to%20flash%20in%20the%20routers), so you can skip this step.
 
 There is a script that automatically builds an OpenWrt image which you can flash in your AP. You can find it here: https://github.com/Wi5/odin-wi5/tree/master/Odin_Wi5_firmware_build
 
