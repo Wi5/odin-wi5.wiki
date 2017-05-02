@@ -216,6 +216,21 @@ Note: If you want to see in detail what is going on, run `$ make V=s`
 
 If you have added Openvswitch, you may obtain a message `WARNING: your configuration is out of sync. Please run make menuconfig, oldconfig or defconfig!` It is not important.
 
+If your computer does not find any of the required packages, you can edit `trunk/scripts/download.pl`, and add:
+
+                foreach my $dir (@extra) {
+                        push @mirrors, "https://www.kernel.org/pub/$dir";
+                        push @mirrors, "http://www.kernel.org/pub/$dir";
+                        push @mirrors, "ftp://kernel.org/pub/$dir";
+                }
+
+(..)
+                push @mirrors, 'http://mirror1.openwrt.org';
+                push @mirrors, 'http://mirror2.openwrt.org/sources';
+                push @mirrors, 'http://downloads.openwrt.org/sources';
+                push @mirrors, 'https://www.kernel.org/pub/linux/kernel/v3.x';
+                push @mirrors, 'http://www.kernel.org/pub/linux/kernel/v3.x';
+
 
 ## Patch the wireless driver
 
