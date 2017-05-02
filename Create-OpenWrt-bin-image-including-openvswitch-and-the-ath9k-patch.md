@@ -13,9 +13,9 @@ Note: They are valid for OpenWrt 15.05.1: https://downloads.openwrt.org/chaos_ca
 
 We are using the next routers, which run with ath9k driver:
 
-* Netgear R6100. More information https://wiki.openwrt.org/toh/netgear/netgear_r6100
+* **Netgear R6100**. More information https://wiki.openwrt.org/toh/netgear/netgear_r6100
 
-* TP-Link AC1750 v2 routers (Archer C7). More information: https://wiki.openwrt.org/toh/tp-link/archer-c5-c7-wdr7500
+* **TP-Link AC1750 v2** routers (Archer C7). More information: https://wiki.openwrt.org/toh/tp-link/archer-c5-c7-wdr7500
 
 We are connecting to them an extra WiFi interface: the USB TP-Link TL-WN722N (also uses ath9k driver). Some of the experiences we are adding here may only be valid for this particular hardware, and may require an adaptation before being useful for other hardware.
 
