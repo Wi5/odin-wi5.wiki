@@ -1,13 +1,5 @@
 UNDER CONSTRUCTION
-## Before start...
 
-If you have any of the supported routers, you will find the `.bin` files [here](https://github.com/Wi5/odin-wi5/tree/master/files%20to%20flash%20in%20the%20routers), so you can skip this step.
-
-There is a script that automatically builds an OpenWrt image which you can flash in your AP. You can find it here: https://github.com/Wi5/odin-wi5/tree/master/Odin_Wi5_firmware_build
-
-If that script does not work in your computer, you can follow the next steps.
-
-Note: They are valid for OpenWrt 15.05.1: https://downloads.openwrt.org/chaos_calmer/15.05.1/
 
 ## Supported routers
 
@@ -19,7 +11,17 @@ We are using the next routers, which run with ath9k driver:
 
 We are connecting to them an extra WiFi interface: the USB TP-Link TL-WN722N (also uses ath9k driver). Some of the experiences we are adding here may only be valid for this particular hardware, and may require an adaptation before being useful for other hardware.
 
-### Install the required packages (building environment) in the PC where you are going to compile.
+## Options
+
+You have three different options:
+
+1. If you have any of the supported routers, you will find the `.bin` files [here](https://github.com/Wi5/odin-wi5/tree/master/files%20to%20flash%20in%20the%20routers), so you can skip this step and flash them directly.
+
+2. There is a script that automatically builds an OpenWrt image which you can flash in your AP. You can find it here: (https://github.com/Wi5/odin-wi5/tree/master/Odin_Wi5_firmware_build
+
+3. You can follow the next steps. **Note**: They are valid for [OpenWrt 15.05.1](https://downloads.openwrt.org/chaos_calmer/15.05.1/)
+
+### Install the required packages (building environment) in a PC where you are going to compile.
 
 If you don’t have them, install these tools as root: **ncurses, svn, awk, build-essential, git**
 
