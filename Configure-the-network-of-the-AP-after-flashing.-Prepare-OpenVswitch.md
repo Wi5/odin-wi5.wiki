@@ -2,11 +2,14 @@
 
 ## Find the information about the internal structure of your router
 
-These are two examples. You can find detailed information in the [OpenWrt wiki] (https://wiki.openwrt.org/toh):
+You can find detailed information in the [OpenWrt wiki] (https://wiki.openwrt.org/toh).
+
+These are two examples:
 
 1. Internal scheme of the **TP-Link AC1750 v2** router, adapted for Wi5:
 
 ![Scheme of the TP-Link AC 1750 v2 router](https://github.com/Wi5/odin-wi5/blob/master/pictures/TP-Link%20AC1750_with_mon1.png)
+
 
 2. Internal scheme of the **NetGear R6100** router, adapted for Wi5:
 
@@ -15,7 +18,7 @@ These are two examples. You can find detailed information in the [OpenWrt wiki] 
 
 ## Modify the configuration files
 
-You must modify the `interfaces`, `firewall` and `wireless` configuration files of your router.
+You must modify the `network`, `firewall` and `wireless` configuration files of your router.
 
 
 ### Edit the content of `/etc/config/network` file
@@ -26,7 +29,6 @@ This is an example of what you have to put there:
 - `eth1.1` is used for the control plane.
 - `eth1.2` is used for the data plane.
 - `eth1.3` and `eth1.4` are not used in this case.
-- `eth1.*` must be static and controlled by the controller
 
 ```
 config interface 'loopback'
