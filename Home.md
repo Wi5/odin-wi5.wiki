@@ -15,11 +15,13 @@ The H2020 Wi-5 Project (What to do With the Wi-Fi Wild West) proposes an archite
 
 We are using the next routers, which run with ath9k driver:
 
-* Netgear R6100. More information https://wiki.openwrt.org/toh/netgear/netgear_r6100. You have the `.bin` file to flash the router here: https://github.com/Wi5/odin-wi5/tree/master/bin%20files%20to%20flash%20in%20the%20routers/Netgear%20R6100
+* **Netgear R6100**. More information https://wiki.openwrt.org/toh/netgear/netgear_r6100. You have the `.bin` file to flash the router [here](https://github.com/Wi5/odin-wi5/tree/master/bin%20files%20to%20flash%20in%20the%20routers/Netgear%20R6100)
 
-* TP-Link AC1750 v2 routers (Archer C7). More information: https://wiki.openwrt.org/toh/tp-link/archer-c5-c7-wdr7500
-* TP-Link TL-WR1043ND. For more information please visit: https://wiki.openwrt.org/toh/tp-link/tl-wr1043nd
-* TP-Link TL-WDR4300. For more information please visit: https://wiki.openwrt.org/toh/tp-link/tl-wdr4300
+* **TP-Link AC1750 v2** routers (Archer C7). More information: https://wiki.openwrt.org/toh/tp-link/archer-c5-c7-wdr7500. You have the `.bin` file to flash the router [here](https://github.com/Wi5/odin-wi5/tree/master/files%20to%20flash%20in%20the%20routers/TP_LINK_AC1750_v2)
+
+* **TP-Link TL-WR1043ND**. For more information please visit: https://wiki.openwrt.org/toh/tp-link/tl-wr1043nd
+
+* **TP-Link TL-WDR4300**. For more information please visit: https://wiki.openwrt.org/toh/tp-link/tl-wdr4300
 
 We are connecting to them an extra WiFi interface: the USB TP-Link TL-WN722N (also uses ath9k driver). Some of the experiences we are adding here may only be valid for this particular hardware, and may require an adaptation before being useful for other hardware.
 
