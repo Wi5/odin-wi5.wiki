@@ -8,7 +8,7 @@ You must modify the `interfaces`, `firewall` and `wireless` configuration files 
 
 2. Internal scheme of the **NetGear R6100** router, adapted for Wi5:
 
-![Scheme of the NetGear R6100 router](https://github.com/Wi5/odin-wi5/blob/master/pictures/NetGear%20R6100_with_mon1.png)
+![Scheme of the Netgear R6100 router](https://github.com/Wi5/odin-wi5/blob/master/pictures/Netgear_R6100_with_mon1.png)
 
 ### Edit the content of `/etc/config/network` file
 
