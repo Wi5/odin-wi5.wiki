@@ -2,9 +2,13 @@
 
 You must modify the `interfaces`, `firewall` and `wireless` configuration files of your router.
 
-As an example, this is the internal scheme of the TP-Link AC1750 router:
+1. Internal scheme of the **TP-Link AC1750 v2** router, adapted for Wi5:
 
-![Scheme of the AC 1750 router](https://github.com/Wi5/odin-wi5/blob/master/pictures/TP-Link%20AC1750_with_mon1.png)
+![Scheme of the TP-Link AC 1750 v2 router](https://github.com/Wi5/odin-wi5/blob/master/pictures/TP-Link%20AC1750_with_mon1.png)
+
+2. Internal scheme of the **NetGear R6100** router, adapted for Wi5:
+
+![Scheme of the NetGear R6100 router](https://github.com/Wi5/odin-wi5/blob/master/pictures/NetGear%20R6100_with_mon1.png)
 
 ### Edit the content of `/etc/config/network` file
 
@@ -53,6 +57,7 @@ config switch_vlan
         option ports '4 0t'
         option device 'switch0'
 
+# The next 4 lines are not necessary for the NetGear R6100
 config switch_vlan
         option vlan '4'
         option ports '5 0t'
