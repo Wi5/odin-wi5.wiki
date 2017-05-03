@@ -1,6 +1,8 @@
 [UNDER CONSTRUCTION]
 
-You must modify the `interfaces`, `firewall` and `wireless` configuration files of your router.
+## Find the information about the internal structure of your router
+
+These are two examples. You can find detailed information in the [OpenWrt wiki] (https://wiki.openwrt.org/toh):
 
 1. Internal scheme of the **TP-Link AC1750 v2** router, adapted for Wi5:
 
@@ -9,6 +11,12 @@ You must modify the `interfaces`, `firewall` and `wireless` configuration files 
 2. Internal scheme of the **NetGear R6100** router, adapted for Wi5:
 
 ![Scheme of the Netgear R6100 router](https://github.com/Wi5/odin-wi5/blob/master/pictures/Netgear_R6100_with_mon1.png)
+
+
+## Modify the configuration files
+
+You must modify the `interfaces`, `firewall` and `wireless` configuration files of your router.
+
 
 ### Edit the content of `/etc/config/network` file
 
@@ -94,6 +102,21 @@ config interface 'lan4'
         option ifname 'eth1.4'
         option proto 'static'
 ```
+
+If you have problems with the switch, you can use the command `swconfig` for getting information. Some examples:
+
+* Information about `switch0`:
+
+        $swconfig dev switch0 show
+
+* Setting manually an VLAN in a port:
+
+        $swconfig switch0 port 2 set pvid 1
+
+* Telling `swconfig` to read a configuration from a file:
+
+       $swconfig dev switch0 load /etc/config/network
+
 
 ### Edit the content of the `/etc/config/firewall` file
 
