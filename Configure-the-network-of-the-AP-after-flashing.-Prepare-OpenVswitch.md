@@ -69,10 +69,11 @@ config switch_vlan
 
 config switch_vlan
         option vlan '4'
-        option ports '5 0t'
+        option ports '5 0t' #For the TPLink1750
+        option ports '1 0t' #For the Netgear R6100
         option device 'switch0'
 
-# The next 4 lines are not necessary for the NetGear R6100
+# The next 4 lines are not necessary for the Netgear R6100
 config switch_vlan
         option vlan '5'
         option ports '1 6'
