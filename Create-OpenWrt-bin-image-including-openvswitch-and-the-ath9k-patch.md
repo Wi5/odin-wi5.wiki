@@ -318,6 +318,23 @@ Run `root@OpenWrt:/# passwd` and set a password for `root`.
 Then, you will be able to use SSH, so disconnect and try with SSH.
 
 
+### If the router has the default Netgear R6100 firmware
+
+Put the network card of your computer in DHCP mode.
+
+Connect a wire from your computer to one of the Ethernet (black) ports of the Netgear router.
+
+Open www.routerlogin.net in your browser. You will see the internal web page of the router.
+
+Go to `Advanced / Administration / Firmware Upgrade`
+
+Select the file [openwrt-ar71xx-nand-r6100-ubi-factory.img](https://github.com/Wi5/odin-wi5/tree/master/files%20to%20flash%20in%20the%20routers/Netgear_R6100)
+
+After flashing it, you will be able to access the OpenWrt firmware in `192.168.1.1`
+
+Go to `System Administration / Router Password`, and set a new password. Tick "Allow remote hosts to connect to local SSH forwarded ports". Save & Apply. Reboot the router.
+
+
 ### If the router already has OpenWrt
 
 (See http://wiki.openwrt.org/doc/howto/generic.sysupgrade).
