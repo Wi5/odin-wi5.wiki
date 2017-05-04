@@ -328,7 +328,7 @@ Open www.routerlogin.net in your browser. You will see the internal web page of 
 
 Go to `Advanced / Administration / Firmware Upgrade`
 
-Select the file [openwrt-ar71xx-nand-r6100-ubi-factory.img](https://github.com/Wi5/odin-wi5/tree/master/files%20to%20flash%20in%20the%20routers/Netgear_R6100)
+Select the file [openwrt-ar71xx-nand-r6100-ubi-factory.img](https://github.com/Wi5/odin-wi5/tree/master/files%20to%20flash%20in%20the%20routers/Netgear_R6100), which you have to download to your computer.
 
 After flashing it, you will be able to access the OpenWrt firmware in `192.168.1.1`
 
