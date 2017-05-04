@@ -67,12 +67,12 @@ config switch_vlan
         option ports '4 0t'
         option device 'switch0'
 
-# The next 4 lines are not necessary for the NetGear R6100
 config switch_vlan
         option vlan '4'
         option ports '5 0t'
         option device 'switch0'
 
+# The next 4 lines are not necessary for the NetGear R6100
 config switch_vlan
         option vlan '5'
         option ports '1 6'
