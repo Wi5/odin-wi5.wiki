@@ -11,6 +11,12 @@ The H2020 Wi-5 Project (What to do With the Wi-Fi Wild West) proposes an archite
 * Build the complete solution for the Wi-Fi network and test and validate the integrated system in an operational network.
 * Discuss the technical concepts, considerations and choices with technical experts and potential users to work toward a solution that is optimised from the perspective of the technology and the market.
 
+### Scheme of the setup
+
+This is the scheme of our setup, which includes a separate control and data planes:
+
+![Scheme of the setup](https://github.com/Wi5/odin-wi5/blob/master/pictures/Scheme_setup_Wi-5_v1.png)
+
 ### Supported routers
 
 We are using the next routers, which run with ath9k driver:
@@ -29,6 +35,5 @@ The datasheet of TP-Link TL-WN722N is available here http://www.tplink.com/resou
 
 The aim of the extra WiFi interface is to monitor the wireless environment.
 
-You can find some information and results in this research paper. Please refer to it if you are using this software:
-
+You can find some information and results in the next research paper. Please refer to it if you are using this software:
 Luis Sequeira, Juan Luis de la Cruz, Jose Ruiz-Mas, Jose Saldana, Julian Fernandez-Navajas, Jose Luis Almodovar, "[Building an SDN Enterprise WLAN Based on Virtual APs](http://diec.unizar.es/~jsaldana/personal/letter_handoff_2016.pdf)," IEEE Communications Letters, vol. 21, no. 2, pp. 374-377, Feb. 2017. doi [10.1109/LCOMM.2016.2623602](http://dx.doi.org/10.1109/LCOMM.2016.2623602).
