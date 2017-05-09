@@ -2,6 +2,12 @@
 
 This assumes you have run all the previous steps, so you have installed the controller, and a number of agents.
 
+## Set up the scenario
+
+This is the scheme of our setup, which includes a separate control and data planes:
+
+![Scheme of the setup](https://github.com/Wi5/odin-wi5/blob/master/pictures/Scheme_setup_Wi-5_v1.png)
+
 ## Run the controller
 
 If you have followed the instructions to [Install and test Odin controller](https://github.com/Wi5/odin-wi5/wiki/Install-and-test-Odin-controller), you just have to run:
