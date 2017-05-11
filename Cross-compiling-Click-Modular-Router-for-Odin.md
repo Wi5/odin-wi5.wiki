@@ -14,7 +14,7 @@ Create the folder were the source will be downloaded (e.g. openwrt )
       ~$ mkdir openwrt
       ~$ cd openwrt
 
-Download the sources from the OpenWrt git (14.07 version):
+Download the sources from the OpenWrt git (15.05 version):
 
       ~/openwrt$ git clone git://git.openwrt.org/15.05/openwrt.git trunk 
 
@@ -25,7 +25,7 @@ Modify the `CC` variable in order to make the compiler be the MIPS one (the loca
 
        ~$ export CC=/home/username/openwrt/trunk/staging_dir/toolchain-mips_34kc_gcc-4.8-linaro_uClibc-0.9.33.2/bin/mips-openwrt-linux-gcc
 
-Modify CXX (the location of the c++ compiler):
+Modify `CXX` (the location of the c++ compiler):
 
        ~$ export CXX=/home/username/openwrt/trunk/staging_dir/toolchain-mips_34kc_gcc-4.8-linaro_uClibc-0.9.33.2/bin/mips-openwrt-linux-g++
 
@@ -34,7 +34,7 @@ Add this to the path:
         ~$ export PATH=/home/username/openwrt/trunk/staging_dir/toolchain-mips_34kc_gcc-4.8-linaro_uClibc-0.9.33.2/:$PATH
 
 
-Modify the STAGING_DIR variable:
+Modify the `STAGING_DIR` variable:
 
        ~$ export STAGING_DIR=/home/username/openwrt/trunk/staging_dir/toolchain-mips_34kc_gcc-4.8-linaro_uClibc-0.9.33.2/
 
