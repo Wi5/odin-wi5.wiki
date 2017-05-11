@@ -40,6 +40,16 @@ Modify the STAGING_DIR variable:
 
 Use `$set` to see the values of the variables and confirm that they have been changed.
 
+Example: If your user name is `proyecto`, in an OpenWrt 15.05, with a compiling directory called ‘openwrt-15.05-archer’ you should run this:
+
+```
+export CC=/home/proyecto/openwrt-15.05-archer/trunk/staging_dir/toolchain-mips_34kc_gcc-4.8-linaro_uClibc-0.9.33.2/bin/mips-openwrt-linux-gcc
+export CXX=/home/proyecto/openwrt-15.05-archer/trunk/staging_dir/toolchain-mips_34kc_gcc-4.8-linaro_uClibc-0.9.33.2/bin/mips-openwrt-linux-g++
+export PATH=/home/proyecto/openwrt-15.05-archer/trunk/staging_dir/toolchain-mips_34kc_gcc-4.8-linaro_uClibc-0.9.33.2/:$PATH
+export STAGING_DIR=/home/proyecto/openwrt-15.05-archer/trunk/staging_dir/toolchain-mips_34kc_gcc-4.8-linaro_uClibc-0.9.33.2/
+set
+```
+
 ### Download Click
 Download Click router source code to the directory:
 
@@ -78,6 +88,10 @@ If you want to compile Click with Odin, you will need the options `--enable-loca
 
 
 ### Run `make`
+
+Build the list of elements:
+
+      ~/openwrt/trunk/click$ make elemlist
 
 For compiling Click, run make:
 
