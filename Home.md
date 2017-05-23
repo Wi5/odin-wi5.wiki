@@ -15,7 +15,7 @@ The H2020 Wi-5 Project (What to do With the Wi-Fi Wild West) proposes an archite
 
 This is the scheme of our setup, which includes a separate control and data planes:
 
-![Scheme of the setup](https://github.com/Wi5/odin-wi5/blob/master/pictures/Scheme_setup_Wi-5_v1.png)
+![Scheme of the setup](https://github.com/Wi5/odin-wi5/blob/master/pictures/Scheme_setup_Wi-5_v3.png)
 
 ### Supported routers
 
