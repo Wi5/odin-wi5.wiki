@@ -12,6 +12,6 @@ Some examples are:
 
 * `ShowStatistics.java`: It gets the statistics from the APs, and periodically shows them by the screen of the controller.
 
-* `SimpleLoadBalancer.java`: It makes a distribution of the STAs between the APs. In principle, it uses a round-robin algorithm.
+* `SimpleLoadBalancer.java`: It makes a distribution of the STAs between the APs. In principle, it uses a round-robin algorithm. It works with APs in the same channel.
 
 * `FlowDetectionManager.java`: It gets the information from the [detection agent](https://github.com/Wi5/odin-wi5-flow-detection) and shows it by the screen of the controller.
