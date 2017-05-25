@@ -1,5 +1,3 @@
-# Applications available
-
 Different applications can run in the controller. To activate or de-activate them, you have to put their name(s) in the [`poolfile`](https://github.com/Wi5/odin-wi5-controller/blob/master/poolfile) of the controller.
 
 They can be found in the [applications directory](https://github.com/Wi5/odin-wi5-controller/tree/master/src/main/java/net/floodlightcontroller/odin/applications) of the controller.
