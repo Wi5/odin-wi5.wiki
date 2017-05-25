@@ -1,0 +1,19 @@
+#Applications available
+
+Different applications can run in the controller. To activate or de-activate them, you have to put their name(s) in the [`poolfile`](https://github.com/Wi5/odin-wi5-controller/blob/master/poolfile) of the controller.
+
+They can be found in the [applications directory](https://github.com/Wi5/odin-wi5-controller/tree/master/src/main/java/net/floodlightcontroller/odin/applications) of the controller.
+
+Some examples are:
+
+* `HandoverMultichannel.java`: It is able to make a kind of ping-pong of a STA between two APs. A period is defined, and the STAs periodically make a seamless handoff between the APs, as long as the minimum power threshold is accomplished.
+
+* `MobilityManager.java`: It uses the statistics for selecting the best suited AP for each STA. If the STAs move, this application is in charge of making the decision about the best suited AP for each of them. The entity that starts the handoff is the origin AP, when it "feels" that the STA is going away.
+
+* `OdinMobilityManager.java`: It is an old version of MobilityManager.java. The entity that starts the handoff is the destination AP, when it feels a new STA approaching. It only works if the APs are in the same channel.
+
+* `ShowStatistics.java`: It gets the statistics from the APs, and periodically shows them by the screen of the controller.
+
+* `SimpleLoadBalancer.java`: It makes a distribution of the STAs between the APs. In principle, it uses a round-robin algorithm.
+
+* `FlowDetectionManager.java`: It gets the information from the [detection agent](https://github.com/Wi5/odin-wi5-flow-detection) and shows it by the screen of the controller.
