@@ -107,6 +107,14 @@ You can use the script [start.sh](https://github.com/Wi5/odin-wi5-agent/blob/mas
 
 Tune the parameters of the script (IP addresses, ports, locations of files, etc.) and run it.
 
+### Run the scripts
+
+The order is:
+
+1. Launch the script [start.sh](https://github.com/Wi5/odin-wi5-agent/blob/master/scripts_start_ap_odin/start.sh) in all the APs. You will see a message `Now you can launch the controller and press Enter`
+2. Launch the Wi-5 odin controller
+3. Press ENTER on each of the APs
+
 ### Connect a STA to the odin wifi SSID
 
 At this point, you should be able to connect from a STA and ping. You should see an ESSID created by Odin in the STA. You can connect in Linux using:
