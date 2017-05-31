@@ -91,7 +91,7 @@ where the parameters have the next meaning:
 
 The file is generated, but it has to be aligned before being used in the AP. Use the click-align tool you have generated before, for that aim:
 
-  $: click-align agent.cli > aagent.cli
+          $: click-align agent.cli > aagent.cli
 
 Move the `aagent.cli` file generated to the AP. If there is no place in the main memory of the wireless router, you may need to use a external USB unit `/mt/usb/`.
 
