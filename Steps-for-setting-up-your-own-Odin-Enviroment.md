@@ -6,8 +6,6 @@ In this section we will explain one by one the steps to must take in order to ha
 4. [Install and test Odin controller](https://github.com/Wi5/odin-wi5/wiki/Install-and-test-Odin-controller)
 5. [Run the whole Odin scenario](https://github.com/Wi5/odin-wi5/wiki/Run-the-whole-Odin-scenario). Before running, have a look to the [Sanity check](https://github.com/Wi5/odin-wi5/wiki/Sanity-check) list.
 
-Note: In the future, we will provide scripts to create the OpenWrt `.bin`, with all the components, and also to install the Odin controller in an automatic way.
-
 The **terminology** we are using is [here](https://github.com/Wi5/odin-wi5/wiki/Scheme-and-terminology).
 
 You have a **list of supported routers [here](https://github.com/Wi5/odin-wi5/wiki/Supported-hardware)**.
