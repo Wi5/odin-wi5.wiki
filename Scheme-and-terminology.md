@@ -1,4 +1,4 @@
-# Scheme of the elements
+## Scheme of the elements
 
 This is a scheme of these elements, for the particular case of the router TP-Link AC1750 (note that the names of the network interfaces may change for other routers):
 
