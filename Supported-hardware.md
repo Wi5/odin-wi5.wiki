@@ -15,3 +15,7 @@ We are connecting to them an extra WiFi interface: the USB **TP-Link TL-WN722N**
 The datasheet of TP-Link TL-WN722N is available here http://www.tplink.com/resources/document/datasheet/TL-WN722N_ds.zip
 
 The aim of the extra WiFi interface is to monitor the wireless environment.
+
+![Photo of the setup with three Netgear R6100 routers](https://github.com/Wi5/odin-wi5/raw/master/pictures/netgear_setup.jpg). Each one has an auxiliary (white) interface.
+
+![Photo of a TP-Link router with an auxiliary interface](https://github.com/Wi5/odin-wi5/raw/master/pictures/netgear_setup.jpg).
