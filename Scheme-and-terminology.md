@@ -6,6 +6,12 @@ This is a scheme of these elements, for the particular case of the router TP-Lin
 
 As you may observe, we have used different interfaces for the Data plane and the Control plane, in order to separate them.
 
+### Scheme of our setup
+
+This is the scheme of our setup, which includes a separate control and data planes:
+
+![Scheme of the setup](https://github.com/Wi5/odin-wi5/blob/master/pictures/Scheme_setup_Wi-5_v3.png)
+
 # Terminology
 
 - **Odin Controller**: The entity (a PC) who controls the whole system. It
