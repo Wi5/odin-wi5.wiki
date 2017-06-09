@@ -4,6 +4,12 @@ Odin is an SDN framework programmable enterprise WLANs. It provides a platform f
 
 If you want to build it, follow the [Steps for setting up your own Odin Enviroment](https://github.com/Wi5/odin-wi5/wiki/Steps-for-setting-up-your-own-Odin-Enviroment).
 
+This is the **[terminology we are using](https://github.com/Wi5/odin-wi5/wiki/terminology)**.
+
+These are the **[schemes we are using](https://github.com/Wi5/odin-wi5/wiki/schemes)**.
+
+This is a **[list of supported routers](https://github.com/Wi5/odin-wi5/wiki/Supported-hardware)**.
+
 More **information about the [Wi-5 Project](http://www.wi5.eu)**.
 
 ## References
