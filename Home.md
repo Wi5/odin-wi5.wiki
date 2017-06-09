@@ -1,4 +1,4 @@
-In this page we summarize our experiences while adapting Odin (Initially created by [Lalith Suresh](https://github.com/lalithsuresh)) to its use in the H2020 Wi-5 (What to do With the Wi-Fi Wild West) project ([Wi5](http://www.wi5.eu)). This is a fork with some improvements.
+In this page we summarize our experiences while adapting Odin (Initially created by [Lalith Suresh](https://github.com/lalithsuresh)) to its use in the H2020 Wi-5 (What to do With the Wi-Fi Wild West) project ([Wi5](http://www.wi5.eu)). We are adding some improvements as e.g. the support of multi-channel handoffs.
 
 Odin is an SDN framework programmable enterprise WLANs. It provides a platform for developing typical enterprise WLAN services such as mobility management, load balancing, seamless handover, etc. as "network applications". It was initially developed by Lalith Shuresh (https://github.com/lalithsuresh). Our aim is to share experiences and to gather interested people.
 
