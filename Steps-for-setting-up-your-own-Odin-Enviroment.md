@@ -18,3 +18,5 @@ You have a **list of supported routers [here](https://github.com/Wi5/odin-wi5/wi
 patch provided in https://github.com/Wi5/odin-wi5/tree/master/odin-patch-driver-ath9k
 
 - It must also be able to run Click Modular Router (https://github.com/kohler/click) with the Odin elements added (https://github.com/Wi5/odin-agent), and Open vSwitch.
+
+- We are also using an additional Wi-Fi card for monitoring and scanning.
