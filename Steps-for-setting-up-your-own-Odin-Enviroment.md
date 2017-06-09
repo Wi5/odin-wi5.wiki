@@ -8,7 +8,9 @@ In this section we will develop one by one the steps to must take in order to ha
 
 Note: In the future, we will provide scripts to create the OpenWrt `.bin`, with all the components, and also to install the Odin controller in an automatic way.
 
-The terminology we are using is [here](https://github.com/Wi5/odin-wi5/wiki/Scheme-and-terminology)
+The **terminology** we are using is [here](https://github.com/Wi5/odin-wi5/wiki/Scheme-and-terminology).
+
+You have a **list of supported routers [here](https://github.com/Wi5/odin-wi5/wiki/Supported-hardware)**.
 
 ## Requirements for the agent/AP
 
