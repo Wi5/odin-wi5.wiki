@@ -1,8 +1,10 @@
-In this page we summarize our experiences while adapting Odin (Initially created by [Lalith Suresh](https://github.com/lalithsuresh)) to its use in the H2020 Wi-5 project ([Wi5](http://www.wi5.eu)).
+In this page we summarize our experiences while adapting Odin (Initially created by [Lalith Suresh](https://github.com/lalithsuresh)) to its use in the H2020 Wi-5 (What to do With the Wi-Fi Wild West) project ([Wi5](http://www.wi5.eu)). This is a fork with some improvements.
+
+Odin is an SDN framework programmable enterprise WLANs. It provides a platform for developing typical enterprise WLAN services such as mobility management, load balancing, seamless handover, etc. as "network applications". It was initially developed by Lalith Shuresh (https://github.com/lalithsuresh). Our aim is to share experiences and to gather interested people.
 
 If you want to build it, follow the [Steps for setting up your own Odin Enviroment](https://github.com/Wi5/odin-wi5/wiki/Steps-for-setting-up-your-own-Odin-Enviroment)
 
-Our aim is to share experiences and to gather interested people.
+## About the [Wi-5 Project](http://www.wi5.eu)
 
 The H2020 Wi-5 Project (What to do With the Wi-Fi Wild West) proposes an architecture based on an integrated and coordinated set of smart solutions. The overall approach of the project can be summarised as follows:
 
@@ -11,13 +13,6 @@ The H2020 Wi-5 Project (What to do With the Wi-Fi Wild West) proposes an archite
 * Build the complete solution for the Wi-Fi network and test and validate the integrated system in an operational network.
 * Discuss the technical concepts, considerations and choices with technical experts and potential users to work toward a solution that is optimised from the perspective of the technology and the market.
 
-## About Odin
-
-Odin is an SDN framework programmable enterprise WLANs. It provides a platform for developing typical enterprise WLAN services such as mobility management, load balancing, seamless handover, etc. as "network applications".
-
-It was initially developed by Lalith Shuresh (https://github.com/lalithsuresh).
-
-This is a fork with some improvements, being added within the H2020 Wi-5 (What to do With the Wi-Fi Wild West) Project (see http://www.wi5.eu/)
 
 ## References
 
