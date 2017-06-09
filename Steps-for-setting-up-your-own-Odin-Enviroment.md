@@ -6,9 +6,11 @@ In this section we will explain one by one the steps to must take in order to ha
 4. [Install and test Odin controller](https://github.com/Wi5/odin-wi5/wiki/Install-and-test-Odin-controller)
 5. [Run the whole Odin scenario](https://github.com/Wi5/odin-wi5/wiki/Run-the-whole-Odin-scenario). Before running, have a look to the [Sanity check](https://github.com/Wi5/odin-wi5/wiki/Sanity-check) list.
 
-The **terminology** we are using is [here](https://github.com/Wi5/odin-wi5/wiki/Scheme-and-terminology).
+The **terminology** we are using is [here](https://github.com/Wi5/odin-wi5/wiki/terminology).
 
-You have a **list of supported routers [here](https://github.com/Wi5/odin-wi5/wiki/Supported-hardware)**.
+The **schemes** we are using are [here](https://github.com/Wi5/odin-wi5/wiki/schemes).
+
+This is a **[list of supported routers](https://github.com/Wi5/odin-wi5/wiki/Supported-hardware)**.
 
 ## Requirements for the agent/AP
 
