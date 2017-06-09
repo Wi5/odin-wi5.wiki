@@ -10,7 +10,7 @@ More **information about the [Wi-5 Project](http://www.wi5.eu)**.
 
 You can find some information and results in this research paper. Please refer to it if you are using this software: Luis Sequeira, Juan Luis de la Cruz, Jose Ruiz-Mas, Jose Saldana, Julian Fernandez-Navajas, Jose Luis Almodovar, "[Building an SDN Enterprise WLAN Based on Virtual APs](http://diec.unizar.es/~jsaldana/personal/letter_handoff_2016.pdf)," IEEE Communications Letters, vol. 21, no. 2, pp. 374-377, Feb. 2017. doi [10.1109/LCOMM.2016.2623602](http://dx.doi.org/10.1109/LCOMM.2016.2623602).
 
-Some useful information is available on the [Deliverables of the Wi-5 Project](http://www.wi5.eu/?page_id=30), especially in [Deliverable 3.1 about monitoring](http://www.wi5.eu/wp-content/uploads/2015/02/D3_1-Definition-of-the-performance-monitoring-mechanisms.pdf), [D3.2](http://www.wi5.eu/wp-content/uploads/2015/02/D3_2-Specification-of-Smart-AP-solutions-final.pdf) and [D3.3](hhttp://www.wi5.eu/wp-content/uploads/2015/02/D3_3-Specification-of-Smart-AP-solutions-version2.pdf), which specify the developed solutions.
+Some useful information is available on the [Deliverables of the Wi-5 Project](http://www.wi5.eu/?page_id=30), especially in [Deliverable 3.1](http://www.wi5.eu/wp-content/uploads/2015/02/D3_1-Definition-of-the-performance-monitoring-mechanisms.pdf) about monitoring, [D3.2](http://www.wi5.eu/wp-content/uploads/2015/02/D3_2-Specification-of-Smart-AP-solutions-final.pdf) and [D3.3](http://www.wi5.eu/wp-content/uploads/2015/02/D3_3-Specification-of-Smart-AP-solutions-version2.pdf), which specify the developed solutions.
 
 The original system is described in the following Masters' thesis:
 http://lalithsuresh.files.wordpress.com/2011/04/lalith-thesis.pdf
