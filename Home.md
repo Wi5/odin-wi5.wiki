@@ -4,15 +4,7 @@ Odin is an SDN framework programmable enterprise WLANs. It provides a platform f
 
 If you want to build it, follow the [Steps for setting up your own Odin Enviroment](https://github.com/Wi5/odin-wi5/wiki/Steps-for-setting-up-your-own-Odin-Enviroment).
 
-## About the [Wi-5 Project](http://www.wi5.eu)
-
-The H2020 Wi-5 Project (What to do With the Wi-Fi Wild West) proposes an architecture based on an integrated and coordinated set of smart solutions. The overall approach of the project can be summarised as follows:
-
-* Define the use cases, the requirements, and system architecture for a mature Wi-Fi networking solution to warrant the quality of the solution.
-* Consider which subsystems and protocols are needed and readily available  and identify which parts of the solution are missing and must be developed these
-* Build the complete solution for the Wi-Fi network and test and validate the integrated system in an operational network.
-* Discuss the technical concepts, considerations and choices with technical experts and potential users to work toward a solution that is optimised from the perspective of the technology and the market.
-
+More **information about the [Wi-5 Project](http://www.wi5.eu)**.
 
 ## References
 
