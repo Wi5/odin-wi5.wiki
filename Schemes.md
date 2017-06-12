@@ -11,3 +11,9 @@ As you may observe, we have used different interfaces for the Data plane and the
 This is the scheme of our setup, which includes a separate control and data planes:
 
 ![Scheme of the setup](https://github.com/Wi5/odin-wi5/blob/master/pictures/Scheme_setup_Wi-5.png)
+
+Each agent has an IP address on each plane:
+
+- Control plane: 192.168.1.x, eth1.1
+
+- Data plane: 192.168.2.x, eth1.2
