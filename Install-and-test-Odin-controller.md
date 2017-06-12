@@ -21,8 +21,8 @@ do the following:
 
 The controller expects the following configuration parameters to be set in the floodlight configuration file: `~/odin-wi5-controller/src/main/resources/floodlightdefault.properties`
 
-This is an example of the content of `floodlightdefault.properties`:
-(you can find it here: https://github.com/Wi5/odin-wi5-controller/blob/master/src/main/resources/floodlightdefault.properties)
+This is an example of the content of [`floodlightdefault.properties`](https://github.com/Wi5/odin-wi5-controller/blob/master/src/main/resources/floodlightdefault.properties):
+
 ```
 floodlight.modules = net.floodlightcontroller.storage.memory.MemoryStorageSource,\
 net.floodlightcontroller.staticflowentry.StaticFlowEntryPusher,\
@@ -72,8 +72,8 @@ Another parameter you can set is `idleLvapTimeout` (see the source code of `Odin
 
 ### Edit `poolfile`
 
-An example of the `poolfile` content is as follows:
-(you can find it here: https://github.com/Wi5/odin-wi5-controller/blob/master/poolfile)
+An example of the [`poolfile`](https://github.com/Wi5/odin-wi5-controller/blob/master/poolfile) content:
+
 ```
   # Pool-1
   NAME pool-1
