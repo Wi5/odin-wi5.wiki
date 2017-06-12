@@ -155,6 +155,13 @@ If you use `<M>` it compiles the package but it does not add it to the .bin firm
                                        / kmod-fs-vfat
 
           Native language support      / kmod-nls-cp437
+			
+* Install **hostapd utils**
+
+          Network / hostapd-utils
+
+They are needed in order to change the channel of the auxiliary interface.
+
 				
 * Install support for **tun/tap interface**
 
