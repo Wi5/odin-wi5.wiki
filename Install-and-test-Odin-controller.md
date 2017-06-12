@@ -85,7 +85,7 @@ An example of the `poolfile` content is as follows:
   NETWORKS odin-guest-network
   APPLICATIONS net.floodlightcontroller.odin.applications.SimpleLoadBalancer
 ```
-**Note**. Use the control plane IP addresses in the `poolfile`.
+**Note. Use the control plane IP addresses of the agents (192.168.1.x in this case) in the `poolfile`**.
 
 Each pool is defined by a name, a list of IP addresses of physical APs (NODES),
 the list of SSIDs (here called NETWORKS) to be announced, and a list of applications
