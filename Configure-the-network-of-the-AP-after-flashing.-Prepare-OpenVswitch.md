@@ -26,8 +26,8 @@ You must modify the `network`, `firewall` and `wireless` configuration files of 
 This is an example of what you have to put there:
 
 - `eth0` is used for connecting via SSH (management).
-- `eth1.1` is used for the control plane.
-- `eth1.2` is used for the data plane.
+- `eth1.1` is used for the control plane (192.168.1.x).
+- `eth1.2` is used for the data plane (192.168.2.x).
 - `eth1.3` and `eth1.4` are not used in this case.
 
 ```
@@ -87,7 +87,7 @@ config interface 'lan1'
 	option proto 'static'
 	option netmask '255.255.255.0'
 	option ip6assign '60'
-	option ipaddr '192.168.1.9'
+	option ipaddr '192.168.1.X'
 
 config interface 'lan2'                    
         option ifname 'eth1.2'            
@@ -95,7 +95,7 @@ config interface 'lan2'
         option proto 'static'             
         option netmask '255.255.255.0'    
         option ip6assign '60'             
-        option ipaddr '192.168.2.9'
+        option ipaddr '192.168.2.X'
 
 config interface 'lan3'
         option ifname 'eth1.3'
