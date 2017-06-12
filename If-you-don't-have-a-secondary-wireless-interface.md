@@ -1,4 +1,6 @@
-##UNDER CONSTRUCTION
+## UNDER CONSTRUCTION
+
+**Note: This has not been checked yet**
 
 The solutions we are developing assume that the AP has a secondary wireless interface, just for monitoring purposes. It is called `mon1`.
 
