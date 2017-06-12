@@ -2,7 +2,7 @@
 
 ## Find the information about the internal structure of your router
 
-You can find detailed information in the [OpenWrt wiki] (https://wiki.openwrt.org/toh).
+You can find detailed information in the [OpenWrt wiki](https://wiki.openwrt.org/toh).
 
 These are two examples:
 
