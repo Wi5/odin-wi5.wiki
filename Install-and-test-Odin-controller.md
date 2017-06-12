@@ -44,12 +44,14 @@ net.floodlightcontroller.odin.master.OdinMaster.clientList = odin_client_list
 
 The meaning of some of the lines is:
 
-#### Location of the odin Java module:
+#### Location of the odin Java module
 
 `net.floodlightcontroller.odin.master.OdinMaster`
 
 
-#### Location of the pool file. Tell Odin where the file `poolfile` is:
+#### Location of the pool file
+
+Tell Odin where the file `poolfile` is:
 
 `net.floodlightcontroller.odin.master.OdinMaster.poolFile = poolfile`
 
