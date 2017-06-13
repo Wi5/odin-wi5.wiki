@@ -54,7 +54,7 @@ Configure and use this script to generate the appropriate Odin agent click file.
 
 This is an example of how to use the python command:
 
-    $ python agent-click-file-gen.py 4 50  14:CC:20:AC:72:91 192.168.1.129 2819 /sys/kernel/debug/ieee80211/phy0/ath9k/bssid_extra odin-unizar 192.168.1.7 0 11 12 25 0
+    $ python agent-click-file-gen.py 4 50  14:CC:20:AC:72:91 192.168.1.129 2819 /sys/kernel/debug/ieee80211/phy0/ath9k/bssid_extra odin-unizar 192.168.1.7 0 11 12 25 0 1 100 10 > agent.cli
 
 where the parameters have the next meaning:
 
@@ -82,8 +82,15 @@ where the parameters have the next meaning:
 
 `25`            the Tx power of the AP is 25 dBm (obtained with `$iw dev mon0 info`)
 
-`0              no hidden mode: the AP will respond to all active scanning requests, even if they have no SSID name
+`0`             no hidden mode: the AP will respond to all active scanning requests, even if they have no SSID name
 
+`1`             MULTICHANNEL_AGENTS: If 1, it means that the APs can be in different channels, 0 same channel
+
+`100`           DEFAULT_BEACON_INTERVAL: Time between beacons (in milliseconds). Recommended values: 20-100
+
+`10`            BURST_BEACON_INTERVAL: Time between beacons when a burst of CSAs is sent after a handoff (in milliseconds). Recommended values: 5-10
+
+**Note**. Always refer to the info provided by [`agent-click-file-gen.py`](https://github.com/Wi5/odin-wi5-agent/blob/Development/agent-click-file-gen.py).
 
 ### Align the .cli file
 
