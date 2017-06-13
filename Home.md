@@ -2,7 +2,7 @@ In this page we summarize our experiences while adapting Odin (Initially created
 
 Odin is an SDN framework programmable enterprise WLANs. It provides a platform for developing typical enterprise WLAN services such as mobility management, load balancing, seamless handover, etc. as "network applications". Our aim is to share experiences and to gather interested people.
 
-If you want to build it, follow the **[Steps for setting up your own Odin Enviroment](https://github.com/Wi5/odin-wi5/wiki/Steps-for-setting-up-your-own-Odin-Wi5-Enviroment)**.
+If you want to build it, follow the **[Steps for setting up your own Odin Wi5 Enviroment](https://github.com/Wi5/odin-wi5/wiki/Steps-for-setting-up-your-own-Odin-Wi5-Enviroment)**.
 
 This is the **[terminology we are using](https://github.com/Wi5/odin-wi5/wiki/terminology)**.
 
