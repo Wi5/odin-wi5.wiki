@@ -1,13 +1,16 @@
-- **Odin Controller**: The entity (a PC) who controls the whole system. It
+**Odin Controller**: The entity (a PC) who controls the whole system. It
 is an application which runs on top of Floodlight Openflow controller.
-- **Odin Agent** / **Access Point** / **AP**: It runs Click Modular Router with Odin elements,
+
+**Odin Agent** / **Access Point** / **AP**: It runs Click Modular Router with Odin elements,
 and communicates with the Odin Controller in two ways: through a control socket,
 and through Openflow protocol.
-- **STA** / **Client**: The terminals that connect to the APs.
-- **LVAP**: A light virtual Access Point, which is in charge of each STA
+
+**STA** / **Client**: The terminals that connect to the APs.
+
+**LVAP**: A light virtual Access Point, which is in charge of each STA
 connected to an Odin AP. It is a 4-tuple including
 
-1. the STA MAC address (the real MAC);
-2. its static IP address (the IP of the wireless interface of the STA); 
-3. a BSSID that the AP will use for communicating with this single STA;
-4. the SSID that the AP will use for communicating with this single STA.
+- the STA MAC address (the real MAC);
+- its static IP address (the IP of the wireless interface of the STA); 
+- a BSSID that the AP will use for communicating with this single STA;
+- the SSID that the AP will use for communicating with this single STA.
