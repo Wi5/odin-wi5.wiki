@@ -1,5 +1,3 @@
-[UNDER CONSTRUCTION]
-
 The controller is to be run on a server that has IP reachability to all the APs in the system.
 
 ## Clone and build the controller
@@ -93,7 +91,7 @@ An example of the [`poolfile`](https://github.com/Wi5/odin-wi5-controller/blob/m
 Each pool is defined by a name, a list of IP addresses of physical APs (NODES),
 the list of SSIDs (here called NETWORKS) to be announced, and a list of applications
 that operate on that pool. As an optional section, it is possible to define the detector
-IP address (DETECTION) used to implement [`flow detection`](https://github.com/Wi5/odin-wi5-controller/tree/integrate_detection).
+IP address (DETECTION) used to implement [`flow detection`](https://github.com/Wi5/odin-wi5-flow-detection).
 
 
 ### Odin client list (only required when DHCP is not used)
