@@ -1,5 +1,3 @@
-[UNDER CONSTRUCTION]
-
 This assumes you have run all the previous steps, so you have installed the controller, and a number of agents.
 
 ## Set up the scenario
