@@ -40,7 +40,7 @@ Modify the `STAGING_DIR` variable:
 
 Use `$set` to see the values of the variables and confirm that they have been changed.
 
-**Example**. If your user name is `proyecto`, in an OpenWrt 15.05, with a compiling directory called ‘openwrt-15.05-archer’ you should run this:
+**Example**. If your user name is `proyecto`, in an OpenWrt 15.05, with a compiling directory called ‘openwrt’ you should run this:
 
 ```
 export CC=/home/proyecto/openwrt/trunk/staging_dir/toolchain-mips_34kc_gcc-4.8-linaro_uClibc-0.9.33.2/bin/mips-openwrt-linux-gcc
