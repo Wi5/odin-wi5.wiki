@@ -21,22 +21,22 @@ Download the sources from the OpenWrt git (15.05 version):
 and compile them with `make`. As a result, this machine will have a complete OpenWrt toolchain and SDK including the sources in the directory `~openwrt/trunk/`
 
 ### Prepare the variables for cross-compiling
-Modify the `CC` variable in order to make the compiler be the MIPS one (the location of the c compiler):
+Modify the `CC` variable in order to make the compiler be the MIPS one (the location of the c compiler). Note: the name of the user in this example is 'proyecto':
 
-       ~$ export CC=/home/username/openwrt/trunk/staging_dir/toolchain-mips_34kc_gcc-4.8-linaro_uClibc-0.9.33.2/bin/mips-openwrt-linux-gcc
+       ~$ export CC=/home/proyecto/openwrt/trunk/staging_dir/toolchain-mips_34kc_gcc-4.8-linaro_uClibc-0.9.33.2/bin/mips-openwrt-linux-gcc
 
 Modify `CXX` (the location of the c++ compiler):
 
-       ~$ export CXX=/home/username/openwrt/trunk/staging_dir/toolchain-mips_34kc_gcc-4.8-linaro_uClibc-0.9.33.2/bin/mips-openwrt-linux-g++
+       ~$ export CXX=/home/proyecto/openwrt/trunk/staging_dir/toolchain-mips_34kc_gcc-4.8-linaro_uClibc-0.9.33.2/bin/mips-openwrt-linux-g++
 
 Add this to the path:
 
-        ~$ export PATH=/home/username/openwrt/trunk/staging_dir/toolchain-mips_34kc_gcc-4.8-linaro_uClibc-0.9.33.2/:$PATH
+        ~$ export PATH=/home/proyecto/openwrt/trunk/staging_dir/toolchain-mips_34kc_gcc-4.8-linaro_uClibc-0.9.33.2/:$PATH
 
 
 Modify the `STAGING_DIR` variable:
 
-       ~$ export STAGING_DIR=/home/username/openwrt/trunk/staging_dir/toolchain-mips_34kc_gcc-4.8-linaro_uClibc-0.9.33.2/
+       ~$ export STAGING_DIR=/home/proyecto/openwrt/trunk/staging_dir/toolchain-mips_34kc_gcc-4.8-linaro_uClibc-0.9.33.2/
 
 Use `$set` to see the values of the variables and confirm that they have been changed.
 
@@ -80,9 +80,9 @@ Copy the files `odinagent.hh` and `odinagent.cc` to `~/openwrt/trunk/click/eleme
 
 
 ### Run `configure`
-If you want to compile Click with Odin, you will need the options `--enable-local`, `--enable-userlevel` and `--enable-wifi`, so use (for OpenWrt 15.05):
+If you want to compile Click with Odin, you will need the options `--enable-local`, `--enable-userlevel` and `--enable-wifi`, so use (for OpenWrt 15.05). Note: the name of the user in this example is 'proyecto':
 
-      ~$ /openwrt/trunk/click# ./configure --disable-app-fuzzer --disable-app-performance --disable-app-sniffer --enable-app-tunnel --disable-app-stats --disable-doc --disable-doc-man --enable-local --enable-userlevel --enable-wifi  --host=mips-unknown-elf --build=mips --prefix=/home/username/openwrt/trunk/staging_dir/toolchain-mips_34kc_gcc-4.8-linaro_uClibc-0.9.33.2/ --with-linux=/home/username/openwrt/trunk/build_dir/toolchain-mips_34kc_gcc-4.8-linaro_uClibc-0.9.33.2/linux/
+      ~$ /openwrt/trunk/click# ./configure --disable-app-fuzzer --disable-app-performance --disable-app-sniffer --enable-app-tunnel --disable-app-stats --disable-doc --disable-doc-man --enable-local --enable-userlevel --enable-wifi  --host=mips-unknown-elf --build=mips --prefix=/home/proyecto/openwrt/trunk/staging_dir/toolchain-mips_34kc_gcc-4.8-linaro_uClibc-0.9.33.2/ --with-linux=/home/proyecto/openwrt/trunk/build_dir/toolchain-mips_34kc_gcc-4.8-linaro_uClibc-0.9.33.2/linux/
 
 **Example**: In OpenWrt15.05, with the directory called `openwrt`, you should run:
 
