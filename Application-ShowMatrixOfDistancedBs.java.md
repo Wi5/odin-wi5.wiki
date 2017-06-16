@@ -2,6 +2,11 @@ It builds a matrix of the "distance" in dB between Wi-5 APs. During a time inter
 
 Both things (sending and receiving) are performed by the auxiliary wireless interface.
 
+In the example shown below, there are 3 APs:
+
+* 1 - 192.168.1.13
+* 2 - 192.168.1.14
+* 3 - 192.168.1.15
 ```
 [ShowScannedStationsStatistics] Matrix of Distance
 [ShowScannedStationsStatistics] ==================
@@ -47,12 +52,6 @@ Both things (sending and receiving) are performed by the auxiliary wireless inte
 	AP MAC: DC:EF:09:E6:9E:DF
 		avg signal: -50.8462611787 dBm
 ```
-
-In the case shown above, there are 3 APs:
-
-* 1 - 192.168.1.13
-* 2 - 192.168.1.14
-* 3 - 192.168.1.15
 
 This would be the matrix of "distances" in dB between the APs:
 ```
