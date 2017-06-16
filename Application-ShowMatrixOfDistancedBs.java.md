@@ -1,0 +1,62 @@
+It builds a matrix of the "distance" in dB between Wi-5 APs. During a time interval, each AP sends beacons with a special SSID, and the rest of APs hear them. They can then calculate the average signal level.
+
+Both things (sending and receiving) are performed by the auxiliary wireless interface.
+
+```
+[ShowScannedStationsStatistics] Matrix of Distance
+[ShowScannedStationsStatistics] ==================
+[ShowScannedStationsStatistics]
+[ShowMatrixOfDistancedBs] Scanning channel 6
+[ShowScannedStationsStatistics]
+[ShowMatrixOfDistancedBs] Agent to send mesurement beacon: /192.168.1.13
+[ShowMatrixOfDistancedBs] Request for scanning during the interval of  5000 ms in SSID odin_init
+[ShowMatrixOfDistancedBs] Agent: /192.168.1.15
+
+[ShowMatrixOfDistancedBs]
+[ShowMatrixOfDistancedBs] Agent: /192.168.1.15 in channel 6
+	AP MAC: DC:EF:09:E6:9C:DB
+		avg signal: -69.3930215965 dBm
+[ShowMatrixOfDistancedBs]
+[ShowMatrixOfDistancedBs] Agent: /192.168.1.14 in channel 6
+	AP MAC: DC:EF:09:E6:9C:DB
+		avg signal: -52.4795155218 dBm
+
+[ShowMatrixOfDistancedBs] Agent to send mesurement beacon: /192.168.1.15
+[ShowMatrixOfDistancedBs] Request for scanning during the interval of  5000 ms in SSID odin_init
+[ShowMatrixOfDistancedBs] Agent: /192.168.1.13
+
+[ShowMatrixOfDistancedBs]
+[ShowMatrixOfDistancedBs] Agent: /192.168.1.13 in channel 6
+	AP MAC: E4:F4:C6:F4:87:EF
+		avg signal: -69.3930215965 dBm
+[ShowMatrixOfDistancedBs]
+[ShowMatrixOfDistancedBs] Agent: /192.168.1.14 in channel 6
+	AP MAC: E4:F4:C6:F4:87:EF
+		avg signal: -50 dBm
+
+[ShowMatrixOfDistancedBs] Agent to send mesurement beacon: /192.168.1.14
+[ShowMatrixOfDistancedBs] Request for scanning during the interval of  5000 ms in SSID odin_init
+[ShowMatrixOfDistancedBs] Agent: /192.168.1.13
+
+[ShowMatrixOfDistancedBs]
+[ShowMatrixOfDistancedBs] Agent: /192.168.1.13 in channel 6
+	AP MAC: DC:EF:09:E6:9E:DF
+		avg signal: -50 dBm
+[ShowMatrixOfDistancedBs]
+[ShowMatrixOfDistancedBs] Agent: /192.168.1.15 in channel 6
+	AP MAC: DC:EF:09:E6:9E:DF
+		avg signal: -50.8462611787 dBm
+```
+
+In the case shown above, there are 3 APs:
+
+* 1 - 192.168.1.13
+* 2 - 192.168.1.14
+* 3 - 192.168.1.15
+
+This would be the matrix of "distances" in dB between the APs:
+```
+  0     -52.47    -69.39
+-50       0       -50.84
+-69.39  -50         0
+```
