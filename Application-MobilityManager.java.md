@@ -1,0 +1,3 @@
+The code is [here](https://github.com/Wi5/odin-wi5-controller/blob/Handover_Improvement/src/main/java/net/floodlightcontroller/odin/applications/MobilityManager.java)
+
+It uses the statistics for selecting the best suited AP for each STA. If the STAs move, this application is in charge of making the decision about the best suited AP for each of them. The entity that starts the handoff is the origin AP, when it "feels" that the STA is going away.
