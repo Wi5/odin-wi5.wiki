@@ -59,3 +59,5 @@ This would be the matrix of "distances" in dB between the APs:
 -50       0       -50.84
 -69.39  -50         0
 ```
+
+The code is [here](https://github.com/Wi5/odin-wi5-controller/blob/Handover_Improvement/src/main/java/net/floodlightcontroller/odin/applications/ShowMatrixOfDistancedBs.java)
