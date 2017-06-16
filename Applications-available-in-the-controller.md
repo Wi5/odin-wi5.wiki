@@ -16,9 +16,9 @@ Some examples are:
 
 * `FlowDetectionManager.java`: It gets the information from the [detection agent](https://github.com/Wi5/odin-wi5-flow-detection) and shows it by the screen of the controller.
 
-* `ShowMatrixOfDistancedBs.java`: It builds a matrix of the "distance" in dB between Wi-5 APs. During a time interval, each AP sends beacons with a special SSID, and the rest of APs hear them. They can then calculate the average signal level.
+* `ShowMatrixOfDistancedBs.java`: It builds a matrix of the "distance" in dB between Wi-5 APs. During a time interval, each AP sends beacons with a special SSID, and the rest of APs hear them. They can then calculate the average signal level. Both things (sending and receiving) are performed by the auxiliary wireless interface.
 
-* `ShowScannedStationsStatistics.java`: An AP uses its secondary interface to scan all the channels, and obtain all the frames heard, and its statistics.
+* `ShowScannedStationsStatistics.java`: An AP uses its secondary interface to scan all the channels, and obtain all the frames heard, and their statistics. This is done with the auxiliary wireless interface.
 
 ## Some things to take into account
 
