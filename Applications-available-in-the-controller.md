@@ -16,6 +16,10 @@ Some examples are:
 
 * `FlowDetectionManager.java`: It gets the information from the [detection agent](https://github.com/Wi5/odin-wi5-flow-detection) and shows it by the screen of the controller.
 
+* `ShowMatrixOfDistancedBs.java`: It builds a matrix of the "distance" in dB between Wi-5 APs. During a time interval, each AP sends beacons with a special SSID, and the rest of APs hear them. They can then calculate the average signal level.
+
+* `ShowScannedStationsStatistics.java`: An AP uses its secondary interface to scan all the channels, and obtain all the frames heard, and its statistics.
+
 ## Some things to take into account
 
 * Some applications have an initial period in which they are idle, in order to let you start the agents. For example, `MobilityManager.java` has a line `this.giveTime(30000);` which stops the application for 30 seconds before calling `init()`. You MUST start the agents during this period, or they will not participate in the application algorithms. 
