@@ -4,7 +4,7 @@ This is done with the auxiliary wireless interface.
 
 It is here: https://github.com/Wi5/odin-wi5-controller/blob/Handover_Improvement/src/main/java/net/floodlightcontroller/odin/applications/ShowScannedStationsStatistics.java
 
-The output is like this:
+The output is like this (three agents scanning in channel 8):
 
 ```
 [ShowScannedStationsStatistics] Scanning channel 8
