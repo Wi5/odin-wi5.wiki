@@ -1,6 +1,6 @@
 The code is [here](https://github.com/Wi5/odin-wi5-controller/blob/Handover_Improvement/src/main/java/net/floodlightcontroller/odin/applications/ShowScannedStationsStatistics.java).
 
-An AP uses its secondary interface to scan all the channels, and obtains all the frames heard, and their statistics.
+An AP uses its secondary interface to scan all the channels, and obtains all the frames heard, and their statistics. This information can then be used for different purposes e.g. before running a channel assignment algorithm.
 
 This is done with the auxiliary wireless interface.
 
