@@ -1,14 +1,14 @@
 The code is [here](https://github.com/Wi5/odin-wi5-controller/blob/Handover_Improvement/src/main/java/net/floodlightcontroller/odin/applications/MobilityManager.java).
 
-It uses the statistics for selecting the best suited AP for each STA. If the STAs move, this application is in charge of making the decision about the best suited AP for each of them. The entity that starts the handoff is the origin AP, when it "feels" that the STA is going away.
-
-![Multichannel Handoff](https://github.com/Wi5/odin-wi5/blob/master/pictures/scheme_multichannel_handoff.png)
+When the STA moves, this application uses the statistics obtained with the auxiliary wireless interface, for selecting the best suited AP for it. 
 
 The figure shows the handoff scheme, in which we suppose that an STA is associated to AP1 (in channel A). AP2 is in channel B. Besides this, an Ethernet control plane connection is used to communicate between the controller and the APs.
 
-The handoff scheme has been designed according to the following process:
+![Multichannel Handoff](https://github.com/Wi5/odin-wi5/blob/master/pictures/scheme_multichannel_handoff.png)
 
-* First, the controller establishes different “subscriptions” in the APs, in order to raise an event whenever a threshold (noise level, power, etc.) is reached by an STA.
+The handoff scheme follows the next process:
+
+Initially, the wi5 controller establishes different “subscriptions” in the APs, in order to raise an event whenever a power threshold (noise level, power, etc.) is reached by an STA associated to an AP. Thus, the entity that starts the handoff process is the origin AP, when it "feels" that the STA is going away.
 
 * When the STA moves **(1)** away from the Origin AP (AP1 in channel A), it detects that the signal is below a threshold and sends a PUBLISH message to the controller **(2)**.
 
