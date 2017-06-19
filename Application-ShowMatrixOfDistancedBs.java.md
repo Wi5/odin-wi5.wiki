@@ -2,7 +2,9 @@ The code is [here](https://github.com/Wi5/odin-wi5-controller/blob/Handover_Impr
 
 It builds a matrix of the "distance" in dB between Wi-5 APs. During a time interval, each AP sends beacons with a special SSID (`odin_init`), and the rest of APs hear them. They can then calculate the average signal level.
 
-Both things (sending and receiving) are performed by the auxiliary wireless interface.
+Both things (sending and receiving) are performed by the auxiliary wireless interface (shown in **green** in the figure): it switches to channel 6 in the three APs.
+
+![Example scenario](https://github.com/Wi5/odin-wi5/blob/master/pictures/scanning_APs.png)
 
 In the example shown below, there are 3 APs:
 
