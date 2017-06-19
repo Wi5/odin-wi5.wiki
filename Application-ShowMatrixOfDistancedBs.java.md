@@ -1,6 +1,6 @@
 The code is [here](https://github.com/Wi5/odin-wi5-controller/blob/Handover_Improvement/src/main/java/net/floodlightcontroller/odin/applications/ShowMatrixOfDistancedBs.java).
 
-It builds a matrix of the "distance" in dB between Wi-5 APs. During a time interval, each AP sends beacons with a special SSID, and the rest of APs hear them. They can then calculate the average signal level.
+It builds a matrix of the "distance" in dB between Wi-5 APs. During a time interval, each AP sends beacons with a special SSID (`odin_init`), and the rest of APs hear them. They can then calculate the average signal level.
 
 Both things (sending and receiving) are performed by the auxiliary wireless interface.
 
