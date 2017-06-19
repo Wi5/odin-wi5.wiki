@@ -6,7 +6,7 @@ Some examples are:
 
 * `HandoverMultichannel.java`: It is able to make a kind of ping-pong of a STA between two APs. A period is defined, and the STAs periodically make a seamless handoff between the APs, as long as the minimum power threshold is accomplished.
 
-* [`MobilityManager.java`](https://github.com/Wi5/odin-wi5/wiki/Application-MobilityManager.java): It uses the statistics for selecting the best suited AP for each STA. If the STAs move, this application is in charge of making the decision about the best suited AP for each of them. The entity that starts the handoff is the origin AP, when it "feels" that the STA is going away.
+* [`MobilityManager.java`](https://github.com/Wi5/odin-wi5/wiki/Application-MobilityManager.java): When the STA moves, this application uses the statistics obtained with the auxiliary wireless interface, for selecting the best suited AP for it. It then runs a seamless handoff between the "origin" and the "destination" APs.
 
 * `OdinMobilityManager.java`: It is an old version of MobilityManager.java. The entity that starts the handoff is the destination AP, when it feels a new STA approaching. It only works if the APs are in the same channel.
 
