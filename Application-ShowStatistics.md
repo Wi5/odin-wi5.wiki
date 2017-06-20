@@ -25,3 +25,13 @@ Radio statistics are sent from the agents to the controller under its request to
 [ShowStatistics] Agent: /192.168.101.10
 [ShowStatistics] Last ping heard from agent /192.168.101.10 1472547344335
 ```
+
+As it can be observed, the parameters previously gathered by the agent are now shown in the controller:
+* the number of packets sent or received during the period;
+* the average rate
+* the signal level
+* the average length
+* the air time usage
+* the initial and final timestamps of the interval.
+
+As every agent sends regular keep alive messages to the controller (every second by default), the application also shows the timestamp of the last ping heard from the agent.
