@@ -106,7 +106,7 @@ config interface 'lan4'
         option proto 'static'
 ```
 
-If you have problems with the switch, you can use the command `swconfig` for getting information. Some examples:
+**If you have problems with the switch**, you can use the command `swconfig` for getting information. Some examples:
 
 * Information about `switch0`:
 
