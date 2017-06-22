@@ -76,7 +76,7 @@ Each pool is defined by a name, a list of IP addresses of physical APs (NODES),
 the list of SSIDs (here called NETWORKS) to be announced, and a list of applications
 that operate on that pool.
 
-Each application has two lines, one declaring itself as active and the other one for its parameters.
+Each application has two lines, one declaring itself as active and the other one for its parameters. Each pack of parameters is storaged in a variable in [OdinMaster](https://github.com/Wi5/odin-wi5-controller/blob/Development/src/main/java/net/floodlightcontroller/odin/master/OdinMaster.java), which can be delivered by a specific function to the application.
 
 As an optional section, it is possible to define the detector IP address (DETECTION) used to implement [`flow detection`](https://github.com/Wi5/odin-wi5-flow-detection).
 
