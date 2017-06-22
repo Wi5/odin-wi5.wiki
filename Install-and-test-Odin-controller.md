@@ -80,7 +80,7 @@ Each application has two lines, one declaring itself as active and the other one
 
 As an optional section, it is possible to define the detector IP address (DETECTION) used to implement [`flow detection`](https://github.com/Wi5/odin-wi5-flow-detection).
 
-An example of the [`poolfile`](https://github.com/Wi5/odin-wi5-controller/blob/master/poolfile) content:
+An example of the [`poolfile`](https://github.com/Wi5/odin-wi5-controller/blob/Development/poolfile) content:
 
 ```
 # Pool-1
@@ -98,17 +98,17 @@ DETECTION 192.168.1.200
 APPLICATION net.floodlightcontroller.odin.applications.ShowStatistics
 
 ####### MobilityManager params
-####### MOBILITY TimeToStart(seg) IdleClient(seg) Hysteresis(seg) SignalThreshold(dBm) ScanningTime(seg) NumberOfTriggers TimerResetTriggers(seg)
+####### MOBILITY TimeToStart(sec) IdleClient(sec) Hysteresis(sec) SignalThreshold(dBm) ScanningTime(sec) NumberOfTriggers TimerResetTriggers(sec)
 APPLICATION net.floodlightcontroller.odin.applications.MobilityManager
 MOBILITY 30 180 15 -56 1 5 1
 
 ####### ShowScannedStationsStatistics params
-####### INTERFERENCES TimeToStart(seg) ReportingPeriod(seg) ScanningInterval(seg) AddedTime(seg)
+####### INTERFERENCES TimeToStart(sec) ReportingPeriod(sec) ScanningInterval(sec) AddedTime(sec)
 APPLICATION net.floodlightcontroller.odin.applications.ShowScannedStationsStatistics
 INTERFERENCES 30 30 5 1
 
 ####### ShowMatrixOfDistancedBs params
-####### MATRIX TimeToStart(seg) ReportingPeriod(seg) ScanningInterval(seg) AddedTime(seg) Channel
+####### MATRIX TimeToStart(sec) ReportingPeriod(sec) ScanningInterval(sec) AddedTime(sec) Channel
 APPLICATION net.floodlightcontroller.odin.applications.ShowMatrixOfDistancedBs
 MATRIX 30 30 5 1 6
 
@@ -117,7 +117,7 @@ MATRIX 30 30 5 1 6
 NAME pool-2
 NODES 192.168.1.7 192.168.1.8 192.168.1.9
 NETWORKS odin-guest-network
-APPLICATIONS net.floodlightcontroller.odin.applications.SimpleLoadBalancer
+APPLICATION net.floodlightcontroller.odin.applications.SimpleLoadBalancer
 ```
 **Note. Use the control plane IP addresses of the agents (192.168.1.x in this case) in the `poolfile`**.
 
