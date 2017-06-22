@@ -70,30 +70,56 @@ Another parameter you can set is `idleLvapTimeout` (see the source code of `Odin
 
 ### Edit `poolfile`
 
-An example of the [`poolfile`](https://github.com/Wi5/odin-wi5-controller/blob/master/poolfile) content:
-
-```
-  # Pool-1
-  NAME pool-1
-  NODES 192.168.1.5 192.168.1.6
-  NETWORKS odin-mobility-network
-  APPLICATIONS net.floodlightcontroller.odin.applications.OdinMobilityManager
-  DETECTION 192.168.1.200
-
-  # Pool-2
-  NAME pool-2
-  NODES 192.168.1.7 192.168.1.8 192.168.1.9
-  NETWORKS odin-guest-network
-  APPLICATIONS net.floodlightcontroller.odin.applications.SimpleLoadBalancer
-```
-**Note. Use the control plane IP addresses of the agents (192.168.1.x in this case) in the `poolfile`**.
+It is possible to add comments and blank lines between app declarations in `poolfile`.
 
 Each pool is defined by a name, a list of IP addresses of physical APs (NODES),
 the list of SSIDs (here called NETWORKS) to be announced, and a list of applications
 that operate on that pool.
 
-As an optional section, it is possible to define the detector
-IP address (DETECTION) used to implement [`flow detection`](https://github.com/Wi5/odin-wi5-flow-detection).
+Each application has two lines, one declaring itself as active and the other one for its parameters.
+
+As an optional section, it is possible to define the detector IP address (DETECTION) used to implement [`flow detection`](https://github.com/Wi5/odin-wi5-flow-detection).
+
+An example of the [`poolfile`](https://github.com/Wi5/odin-wi5-controller/blob/master/poolfile) content:
+
+```
+# Pool-1
+NAME pool-1
+NODES 192.168.1.14 192.168.1.15
+NETWORKS wi5-demo
+
+####### Now applications and its parameters are defined ######
+
+####### FlowDetectionManager params
+####### DETECTION IpAddressOfDetector
+APPLICATION net.floodlightcontroller.odin.applications.FlowDetectionManager
+DETECTION 192.168.1.200
+
+APPLICATION net.floodlightcontroller.odin.applications.ShowStatistics
+
+####### MobilityManager params
+####### MOBILITY TimeToStart(seg) IdleClient(seg) Hysteresis(seg) SignalThreshold(dBm) ScanningTime(seg) NumberOfTriggers TimerResetTriggers(seg)
+APPLICATION net.floodlightcontroller.odin.applications.MobilityManager
+MOBILITY 30 180 15 -56 1 5 1
+
+####### ShowScannedStationsStatistics params
+####### INTERFERENCES TimeToStart(seg) ReportingPeriod(seg) ScanningInterval(seg) AddedTime(seg)
+APPLICATION net.floodlightcontroller.odin.applications.ShowScannedStationsStatistics
+INTERFERENCES 30 30 5 1
+
+####### ShowMatrixOfDistancedBs params
+####### MATRIX TimeToStart(seg) ReportingPeriod(seg) ScanningInterval(seg) AddedTime(seg) Channel
+APPLICATION net.floodlightcontroller.odin.applications.ShowMatrixOfDistancedBs
+MATRIX 30 30 5 1 6
+
+
+# Pool-2
+NAME pool-2
+NODES 192.168.1.7 192.168.1.8 192.168.1.9
+NETWORKS odin-guest-network
+APPLICATIONS net.floodlightcontroller.odin.applications.SimpleLoadBalancer
+```
+**Note. Use the control plane IP addresses of the agents (192.168.1.x in this case) in the `poolfile`**.
 
 
 ### Odin client list (only required when DHCP is not used)
