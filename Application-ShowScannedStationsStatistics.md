@@ -4,7 +4,7 @@ An AP uses its secondary interface to scan all the channels, and obtains all the
 
 This is done with the auxiliary wireless interface.
 
-The output is like this (three agents scanning in channel 8):
+The output by the screen is like this (three agents scanning in channel 8):
 
 ```
 [ShowScannedStationsStatistics] Scanning channel 8
@@ -73,6 +73,42 @@ The output is like this (three agents scanning in channel 8):
 		air time: 1.008 ms
 		init time: 1497610021.135052241 sec
 		end time: 1497610021.700429284 sec
+		AP of client: none
+		Channel of AP: none
+		Code: non-Wi-5 Equipment
+```
+
+In the [`poolfile`](https://github.com/Wi5/odin-wi5-controller/blob/master/poolfile) you can specify a filename, and a file will be created with this content:
+
+```
+[ShowScannedStationsStatistics] External Monitoring Table
+[ShowScannedStationsStatistics] ================
+[ShowScannedStationsStatistics]
+[ShowScannedStationsStatistics] Scanning channel 1
+[ShowScannedStationsStatistics] Request for scanning during the interval of  5000 ms in SSID *
+[ShowScannedStationsStatistics] Agent: /192.168.1.13
+[ShowScannedStationsStatistics]
+[ShowScannedStationsStatistics] Agent: /192.168.1.13 in channel 1
+	Station MAC: 00:22:6B:9C:94:B5
+		num packets: 8
+		avg rate: 1000 kbps
+		avg signal: -74.8811663902 dBm
+		avg length: 75 bytes
+		air time: 4.8 ms
+		init time: 1499344829.866023894 sec
+		end time: 1499344833.966264438 sec
+		AP of client: none
+		Channel of AP: none
+		Code: non-Wi-5 Equipment
+
+	Station MAC: 68:C4:4D:FE:09:F4
+		num packets: 1
+		avg rate: 1000 kbps
+		avg signal: -80 dBm
+		avg length: 42 bytes
+		air time: 0.336 ms
+		init time: 1499344829.213198179 sec
+		end time: 1499344829.213616994 sec
 		AP of client: none
 		Channel of AP: none
 		Code: non-Wi-5 Equipment
