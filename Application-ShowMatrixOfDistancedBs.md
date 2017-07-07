@@ -11,6 +11,32 @@ In the example shown below, there are 3 APs:
 * 1 - 192.168.1.13
 * 2 - 192.168.1.14
 * 3 - 192.168.1.15
+
+This is the output of an AP, first sending beacons and then scanning:
+
+```
+[Odinagent.cc] ########### Read scanning flags --> ClientScanningFlag: 0 APScanningFlag: 0 MesurementBeaconFlag: 0
+[Odinagent.cc] ########### Send mesurement beacon (SSID odin_init) in channel 6
+[Odinagent.cc] ########### Send mesurement beacon: Testing command line --> hostapd_cli -i wlan1 chan_switch 0 2437 > /dev/null
+[Odinagent.cc] ########### Send mesurement beacon: command line --> hostapd_cli -i wlan1 chan_switch 0 2437 > /dev/null
+[Odinagent.cc] ########### Changing scanning flags --> ClientScanningFlag:0 APScanningFlag:0 MesurementBeaconFlag:0
+[Odinagent.cc] ########### Read scanning flags --> ClientScanningFlag: 0 APScanningFlag: 0 MesurementBeaconFlag: 0
+[Odinagent.cc] ########### Scanning for APs (SSID odin_init) in channel 6
+[Odinagent.cc] ########### Scanning for APs: Testing command line --> hostapd_cli -i wlan1 chan_switch 0 2437 > /dev/null
+[Odinagent.cc] ########### Scanning: Sending AP scanning values
+
+[Odinagent.cc] ########### Read scanning flags --> ClientScanningFlag: 0 APScanningFlag: 0 MesurementBeaconFlag: 0
+[Odinagent.cc] ########### Send mesurement beacon (SSID odin_init) in channel 6
+[Odinagent.cc] ########### Send mesurement beacon: Testing command line --> hostapd_cli -i wlan1 chan_switch 0 2437 > /dev/null
+[Odinagent.cc] ########### Changing scanning flags --> ClientScanningFlag:0 APScanningFlag:0 MesurementBeaconFlag:0
+[Odinagent.cc] ########### Read scanning flags --> ClientScanningFlag: 0 APScanningFlag: 0 MesurementBeaconFlag: 0
+[Odinagent.cc] ########### Scanning for APs (SSID odin_init) in channel 6
+[Odinagent.cc] ########### Scanning for APs: Testing command line --> hostapd_cli -i wlan1 chan_switch 0 2437 > /dev/null
+[Odinagent.cc] ########### Scanning: Sending AP scanning values
+```
+
+
+This is the output in the controller:
 ```
 [ShowScannedStationsStatistics] Matrix of Distance
 [ShowScannedStationsStatistics] ==================
