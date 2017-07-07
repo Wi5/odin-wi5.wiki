@@ -102,10 +102,10 @@ APPLICATION net.floodlightcontroller.odin.applications.ShowStatistics
 APPLICATION net.floodlightcontroller.odin.applications.MobilityManager
 MOBILITY 30 180 15 -56 1 5 1
 
-####### ShowScannedStationsStatistics params
+####### ShowScannedStationsStatistics params - Optional filename to save statistics
 ####### INTERFERENCES TimeToStart(sec) ReportingPeriod(sec) ScanningInterval(sec) AddedTime(sec)
 APPLICATION net.floodlightcontroller.odin.applications.ShowScannedStationsStatistics
-INTERFERENCES 30 30 5 1
+INTERFERENCES 30 30 5 1 ScannedStationsStatistics.txt
 
 ####### ShowMatrixOfDistancedBs params
 ####### MATRIX TimeToStart(sec) ReportingPeriod(sec) ScanningInterval(sec) AddedTime(sec) Channel
