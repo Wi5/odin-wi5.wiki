@@ -112,4 +112,38 @@ In the [`poolfile`](https://github.com/Wi5/odin-wi5-controller/blob/master/poolf
 		AP of client: none
 		Channel of AP: none
 		Code: non-Wi-5 Equipment
+(...)
+
+[ShowScannedStationsStatistics]
+[ShowScannedStationsStatistics] Agent: /192.168.1.15 in channel 1
+	Station MAC: 00:C0:CA:72:76:62
+		num packets: 1
+		avg rate: 11000 kbps
+		avg signal: -90 dBm
+		avg length: 84 bytes
+		air time: 0.0610909090909 ms
+		init time: 1499344828.984932476 sec
+		end time: 1499344828.985072334 sec
+		AP of client: none
+		Channel of AP: none
+		Code: non-Wi-5 Equipment
+
+(...)
+
+[ShowScannedStationsStatistics] Scanning channel 5
+[ShowScannedStationsStatistics] Request for scanning during the interval of  5000 ms in SSID *
+[ShowScannedStationsStatistics] Agent: /192.168.1.13
+[ShowScannedStationsStatistics]
+[ShowScannedStationsStatistics] Agent: /192.168.1.13 in channel 5
+	Station MAC: 00:80:5A:5C:4B:0C
+		num packets: 1
+		avg rate: 1000 kbps
+		avg signal: -80 dBm
+		avg length: 136 bytes
+		air time: 1.088 ms
+		init time: 1499344857.167473254 sec
+		end time: 1499344857.167612083 sec
+		AP of client: none
+		Channel of AP: none
+		Code: non-Wi-5 Equipment
 ```
