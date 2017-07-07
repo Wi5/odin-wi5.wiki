@@ -1,4 +1,4 @@
-The code is [here](https://github.com/Wi5/odin-wi5-controller/blob/Development/src/main/java/net/floodlightcontroller/odin/applications/MobilityManager.java).
+The code is [here](https://github.com/Wi5/odin-wi5-controller/blob/master/src/main/java/net/floodlightcontroller/odin/applications/MobilityManager.java).
 
 When the STA moves, this application uses the statistics obtained with the auxiliary wireless interface, for selecting the best suited AP for it. 
 
