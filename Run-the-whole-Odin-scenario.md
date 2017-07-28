@@ -53,7 +53,9 @@ Use the file [`agent-click-file-gen.py`](https://github.com/Wi5/odin-wi5-agent/t
 Configure and use this script to generate the appropriate Odin agent click file.
 
 
-### Align the `.cli` file (this is not needed if you use the last versions of the script [start.sh](https://github.com/Wi5/odin-wi5-agent/blob/master/scripts_start_ap_odin/start.sh).
+### Align the `.cli` file
+
+**Note**. This is not needed if you use the last versions of the script [start.sh](https://github.com/Wi5/odin-wi5-agent/blob/master/scripts_start_ap_odin/start.sh).
 
 The file is generated, but it has to be aligned before being used in the AP. Use the click-align tool you have generated before, for that aim:
 
