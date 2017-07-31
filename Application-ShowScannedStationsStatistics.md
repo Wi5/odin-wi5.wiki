@@ -4,81 +4,7 @@ An AP uses its secondary interface to scan all the channels, and obtains all the
 
 This is done with the auxiliary wireless interface.
 
-The output by the screen is like this (three agents scanning in channel 8):
-
-```
-[ShowScannedStationsStatistics] Scanning channel 8
-[ShowScannedStationsStatistics] Request for scanning during the interval of  5000 ms in SSID *
-[ShowScannedStationsStatistics] Agent: /192.168.1.13
-
-[ShowScannedStationsStatistics]
-[ShowScannedStationsStatistics] Agent: /192.168.1.13 in channel 8
-	Station MAC: 00:19:E0:68:16:E0
-		num packets: 3
-		avg rate: 1000 kbps
-		avg signal: -51.5490195999 dBm
-		avg length: 42 bytes
-		air time: 1.008 ms
-		init time: 1497610021.134713550 sec
-		end time: 1497610021.807581862 sec
-		AP of client: none
-		Channel of AP: none
-		Code: non-Wi-5 Equipment
-(...)
-	Station MAC: 00:15:AF:E0:13:5A
-		num packets: 3
-		avg rate: 1000 kbps
-		avg signal: -70 dBm
-		avg length: 42 bytes
-		air time: 1.008 ms
-		init time: 1497610021.415346643 sec
-		end time: 1497610021.504648633 sec
-		AP of client: none
-		Channel of AP: none
-		Code: non-Wi-5 Equipment
-
-[ShowScannedStationsStatistics]
-[ShowScannedStationsStatistics] Agent: /192.168.1.15 in channel 8
-	Station MAC: C0:C9:76:89:88:CE
-		num packets: 1
-		avg rate: 1000 kbps
-		avg signal: -90 dBm
-		avg length: 42 bytes
-		air time: 0.336 ms
-		init time: 1497610023.001125465 sec
-		end time: 1497610023.001264462 sec
-		AP of client: none
-		Channel of AP: none
-		Code: non-Wi-5 Equipment
-(...)
-	Station MAC: 84:16:F9:16:61:EE
-		num packets: 70
-		avg rate: 1000 kbps
-		avg signal: -52.0263351977 dBm
-		avg length: 111.885714286 bytes
-		air time: 62.656 ms
-		init time: 1497610017.985176666 sec
-		end time: 1497610023.823606603 sec
-		AP of client: none
-		Channel of AP: none
-		Code: non-Wi-5 Equipment
-
-[ShowScannedStationsStatistics]
-[ShowScannedStationsStatistics] Agent: /192.168.1.14 in channel 8
-	Station MAC: 00:19:E0:68:16:E0
-		num packets: 3
-		avg rate: 1000 kbps
-		avg signal: -50 dBm
-		avg length: 42 bytes
-		air time: 1.008 ms
-		init time: 1497610021.135052241 sec
-		end time: 1497610021.700429284 sec
-		AP of client: none
-		Channel of AP: none
-		Code: non-Wi-5 Equipment
-```
-
-In the [`poolfile`](https://github.com/Wi5/odin-wi5-controller/blob/master/poolfile) you can specify a filename, and a file will be created with this content:
+In order to distinguish between the APs and the STAs, we use the `DS status` flag of the `Frame Control Field` of the 802.11 header. By using it, we can know if each of the MAC addresses corresponds to a STA or an AP. We can also use the information we have about the associated devices, in order to know if the STA is associated to a Wi-5 AP, or if it is an AP that does not belong to the Wi-5 network (see the `Code` information in the example below). The output by the screen is like this (three agents scanning in channel 1):
 
 ```
 [ShowScannedStationsStatistics] External Monitoring Table
@@ -89,61 +15,113 @@ In the [`poolfile`](https://github.com/Wi5/odin-wi5-controller/blob/master/poolf
 [ShowScannedStationsStatistics] Agent: /192.168.1.13
 [ShowScannedStationsStatistics]
 [ShowScannedStationsStatistics] Agent: /192.168.1.13 in channel 1
-	Station MAC: 00:22:6B:9C:94:B5
-		num packets: 8
-		avg rate: 1000 kbps
-		avg signal: -74.8811663902 dBm
-		avg length: 75 bytes
-		air time: 4.8 ms
-		init time: 1499344829.866023894 sec
-		end time: 1499344833.966264438 sec
-		AP of client: none
-		Channel of AP: none
-		Code: non-Wi-5 Equipment
 
-	Station MAC: 68:C4:4D:FE:09:F4
-		num packets: 1
-		avg rate: 1000 kbps
-		avg signal: -80 dBm
-		avg length: 42 bytes
-		air time: 0.336 ms
-		init time: 1499344829.213198179 sec
-		end time: 1499344829.213616994 sec
-		AP of client: none
-		Channel of AP: none
-		Code: non-Wi-5 Equipment
+	Station MAC: 00:1B:B3:05:9B:A0
+		num packets: 553
+		avg rate: 54000 kbps
+		avg signal: -40 dBm
+		avg length: 65.4611211573 bytes
+		air time: 5.36296296296 ms
+		init time: 1501053420.417960557 sec
+		end time: 1501053426.419703544 sec
+		AP of client: /192.168.1.14
+		Channel of AP: 6
+		Code: Wi-5 LVAP
 (...)
+	Station MAC: 40:A5:EF:05:9B:A0
+		num packets: 5
+		avg rate: 24000 kbps
+		avg signal: -70 dBm
+		avg length: 116 bytes
+		air time: 0.219111111111 ms
+		init time: 1501053420.460779354 sec
+		end time: 1501053425.467050619 sec
+		AP of client: /192.168.1.14
+		Channel of AP: 6
+		Code: Wi-5 STA
+(...)
+	Station MAC: 00:1B:B3:61:54:2A
+		num packets: 1
+		avg rate: 54000 kbps
+		avg signal: -40 dBm
+		avg length: 65 bytes
+		air time: 0.00962962962963 ms
+		init time: 1501053423.455033875 sec
+		end time: 1501053423.455171990 sec
+		AP of client: unknown
+		Channel of AP: unknown
+		Code: non-Wi-5 STA
+(...)
+	Station MAC: 54:A2:74:1D:58:60
+		num packets: 147
+		avg rate: 8755.10204082 kbps
+		avg signal: -80.1902323731 dBm
+		avg length: 153.693877551 bytes
+		air time: 68.9476363636 ms
+		init time: 1501053420.515692089 sec
+		end time: 1501053426.363289051 sec
+		AP of client: unknown
+		Channel of AP: unknown
+		Code: non-Wi-5 AP
+```
 
+In the [`poolfile`](https://github.com/Wi5/odin-wi5-controller/blob/master/poolfile) you can specify a filename, and a file will be created with the same content:
+
+```
+[ShowScannedStationsStatistics] External Monitoring Table
+[ShowScannedStationsStatistics] ================
 [ShowScannedStationsStatistics]
-[ShowScannedStationsStatistics] Agent: /192.168.1.15 in channel 1
-	Station MAC: 00:C0:CA:72:76:62
-		num packets: 1
-		avg rate: 11000 kbps
-		avg signal: -90 dBm
-		avg length: 84 bytes
-		air time: 0.0610909090909 ms
-		init time: 1499344828.984932476 sec
-		end time: 1499344828.985072334 sec
-		AP of client: none
-		Channel of AP: none
-		Code: non-Wi-5 Equipment
-
-(...)
-
-[ShowScannedStationsStatistics] Scanning channel 5
+[ShowScannedStationsStatistics] Scanning channel 1
 [ShowScannedStationsStatistics] Request for scanning during the interval of  5000 ms in SSID *
 [ShowScannedStationsStatistics] Agent: /192.168.1.13
 [ShowScannedStationsStatistics]
-[ShowScannedStationsStatistics] Agent: /192.168.1.13 in channel 5
-	Station MAC: 00:80:5A:5C:4B:0C
+[ShowScannedStationsStatistics] Agent: /192.168.1.13 in channel 1
+
+	Station MAC: 00:1B:B3:05:9B:A0
+		num packets: 553
+		avg rate: 54000 kbps
+		avg signal: -40 dBm
+		avg length: 65.4611211573 bytes
+		air time: 5.36296296296 ms
+		init time: 1501053420.417960557 sec
+		end time: 1501053426.419703544 sec
+		AP of client: /192.168.1.14
+		Channel of AP: 6
+		Code: Wi-5 LVAP
+(...)
+	Station MAC: 40:A5:EF:05:9B:A0
+		num packets: 5
+		avg rate: 24000 kbps
+		avg signal: -70 dBm
+		avg length: 116 bytes
+		air time: 0.219111111111 ms
+		init time: 1501053420.460779354 sec
+		end time: 1501053425.467050619 sec
+		AP of client: /192.168.1.14
+		Channel of AP: 6
+		Code: Wi-5 STA
+(...)
+	Station MAC: 00:1B:B3:61:54:2A
 		num packets: 1
-		avg rate: 1000 kbps
-		avg signal: -80 dBm
-		avg length: 136 bytes
-		air time: 1.088 ms
-		init time: 1499344857.167473254 sec
-		end time: 1499344857.167612083 sec
-		AP of client: none
-		Channel of AP: none
-		Code: non-Wi-5 Equipment
+		avg rate: 54000 kbps
+		avg signal: -40 dBm
+		avg length: 65 bytes
+		air time: 0.00962962962963 ms
+		init time: 1501053423.455033875 sec
+		end time: 1501053423.455171990 sec
+		AP of client: unknown
+		Channel of AP: unknown
+		Code: non-Wi-5 STA
+(...)
+	Station MAC: 54:A2:74:1D:58:60
+		num packets: 147
+		avg rate: 8755.10204082 kbps
+		avg signal: -80.1902323731 dBm
+		avg length: 153.693877551 bytes
+		air time: 68.9476363636 ms
+		init time: 1501053420.515692089 sec
+		end time: 1501053426.363289051 sec
+		AP of client: unknown
+		Channel of AP: unknown
+		Code: non-Wi-5 AP
 ```
