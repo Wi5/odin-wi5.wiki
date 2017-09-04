@@ -1,3 +1,5 @@
+# Applications for channel assignment
+
 There are three applications for channel assignment:
 
 - [ChannelPrompt](https://github.com/Wi5/odin-wi5-controller/blob/master/src/main/java/net/floodlightcontroller/odin/applications/ChannelPrompt.java). Interactive (prompt-based) application, which allows the user to introduce a channel number for each AP throught the keyboard.
@@ -6,6 +8,7 @@ There are three applications for channel assignment:
 
 - [ChannelAssignment](https://github.com/Wi5/odin-wi5-controller/blob/master/src/main/java/net/floodlightcontroller/odin/applications/ChannelAssignment.java). Algorithm for optimal channel assignment. It takes monitoring info as an input, runs an algorithm and implements the resulting channel assigmnent in the APs, moving the AP itself and its associated STAs.
 
+## Parameters
 
 These are the parameters that the user can set for the application, using [poolfile](https://github.com/Wi5/odin-wi5-controller/blob/master/poolfile):
 
@@ -19,9 +22,64 @@ These are the parameters that the user can set for the application, using [poolf
   - `2`: Random channel selection.
   - `3`: Least Congested Channel (LCC).
 
+## How it works
+
+The scheme of the operation of switching an AP with its associated STAs is illustrated in [ShowMatrixOfDistancedBs](https://github.com/Wi5/odin-wi5/wiki/Application-ShowMatrixOfDistancedBs). We also show here some parts of the log information shown by the controller.
+
+First, this is the information sent by the last AP:
+```
+[ChannelAssignment] Agent: /192.168.1.13 in channel 6
+	AP MAC: 60:E3:27:4F:CA:63
+	avg signal: -44.3179827593 dBm
+[ChannelAssignment]
+[ChannelAssignment] Agent: /192.168.1.15 in channel 6
+	AP MAC: 60:E3:27:4F:CA:63
+	avg signal: -50 dBm
+[ChannelAssignment]
+[ChannelAssignment] Agent: /192.168.1.14 in channel 6
+	AP MAC: 60:E3:27:4F:CA:63
+	avg signal: -31.0237290871 dBm
+```
+
+Now, the controller has all the information so it can build the matrix of distances and run the algorithm (in this example, 4 APs have been used), obtaining a channel assignment including channels 1, 6 and 11 in this case:
+
+```
+[ChannelAssignment] === MATRIX OF DISTANCES (dBs) ===
+
+192.168.1.13	----------	-57.95 dBm	-55.52 dBm	-43.97 dBm
+192.168.1.15	-54.68 dBm	----------	-50 dBm   	-42.14 dBm
+192.168.1.14	-50 dBm   	-40 dBm   	----------	-30 dBm   
+192.168.1.10	-44.31 dBm	-50 dBm   	-31.02 dBm	----------
+
+[ChannelAssignment] =================================
+Optimization terminated.
+[ChannelAssignment] =======CHANNEL ASSIGNMENTS=======
+1    11     6    11
+```
+
+When the optimisation algorithm has finished, and a channel assignment has been decided, a message WRITE odinagent.channel 1 is sent by the controller to each AP:
+
+```
+[ChannelAssignment] =================================
+[ChannelAssignment] Setting AP /192.168.1.13 to channel: 1
+[ChannelAssignment] Setting AP /192.168.1.15 to channel: 11
+[ChannelAssignment] Setting AP /192.168.1.14 to channel: 6
+[ChannelAssignment] Setting AP /192.168.1.10 to channel: 11
+[ChannelAssignment] =================================
+```
+
+When the AP receives the message, it has to instruct all the associated STAs to switch to the new channel. Beacons with the Channel Switch Announcement element are used for this. A countdown is implemented so the STA switches to the new channel when it reaches zero. 
+
+When the AP has finished the channel switch (including the switch of the associated STAs), it sends to the Wi-5 controller a `200 write handler 'odinagent.channel' OK` message.
 
 
-For this one, you need some additional configurations in the controller:
+Scheme of the operation of the ChannelAssignment application
+
+
+
+## Additional requirements for [ChannelAssignment](https://github.com/Wi5/odin-wi5-controller/blob/master/src/main/java/net/floodlightcontroller/odin/applications/ChannelAssignment.java)
+
+You need some additional configurations in the controller:
 
 1. Download and Install MATLAB Compiler Runtime (MCR) libraries R2015a (v8.5) from https://www.mathworks.com/products/compiler/mcr.html
 
