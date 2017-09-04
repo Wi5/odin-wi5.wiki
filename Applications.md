@@ -4,6 +4,8 @@ They can be found in the [applications directory](https://github.com/Wi5/odin-wi
 
 Some examples are:
 
+* [`Applications for Channel Assignmnent`](https://github.com/Wi5/odin-wi5/wiki/Applications-for-Channel-Assignment), able to modify the channel of the APs and their associated STAs.
+
 * `HandoverMultichannel`: It is able to make a kind of ping-pong of a STA between two APs. A period is defined, and the STAs periodically make a seamless handoff between the APs, as long as the minimum power threshold is accomplished.
 
 * [`MobilityManager`](https://github.com/Wi5/odin-wi5/wiki/Application-MobilityManager): When the STA moves, this application uses the statistics obtained with the auxiliary wireless interface, for selecting the best suited AP for it. It then runs a seamless handoff between the "origin" and the "destination" APs.
