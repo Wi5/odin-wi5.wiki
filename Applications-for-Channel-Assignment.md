@@ -2,7 +2,7 @@
 
 There are three applications for channel assignment:
 
-- [ChannelAssignment](https://github.com/Wi5/odin-wi5-controller/blob/master/src/main/java/net/floodlightcontroller/odin/applications/ChannelAssignment.java). Algorithm for optimal channel assignment. It takes monitoring info as an input, runs an algorithm and implements the resulting channel assigmnent in the APs, moving the AP itself and its associated STAs.
+- [ChannelAssignment](https://github.com/Wi5/odin-wi5-controller/blob/master/src/main/java/net/floodlightcontroller/odin/applications/ChannelAssignment.java). Algorithm for optimal channel assignment. It takes monitoring info as an input, runs an algorithm and implements the resulting channel assigmnent in the APs, moving the AP itself and its associated STAs. It uses as an input the result of the [application for obtaining the distance in dBs](https://github.com/Wi5/odin-wi5/wiki/Application-ShowMatrixOfDistancedBs). This application integrates the [channel assignment algorithms](https://github.com/Wi5/Wi-5-Channel-Assignment) with the Wi-5 controller. For this aim, the Matlab code implementing the algorithm  has been exported as a Java library , which is integrated in the controller and can then be called from the channel assignment application. As the code is compiled previously, it can run fast and does not need the controller to have Matlab.
 
 - [ChannelPrompt](https://github.com/Wi5/odin-wi5-controller/blob/master/src/main/java/net/floodlightcontroller/odin/applications/ChannelPrompt.java). Interactive (prompt-based) application, which allows the user to introduce a channel number for each AP throught the keyboard.
 
@@ -57,7 +57,7 @@ Optimization terminated.
 1    11     6    11
 ```
 
-When the optimisation algorithm has finished, and a channel assignment has been decided, a message WRITE odinagent.channel 1 is sent by the controller to each AP:
+When the optimisation algorithm has finished, and a channel assignment has been decided, a message `WRITE odinagent.channel 1` is sent by the controller to each AP:
 
 ```
 [ChannelAssignment] =================================
