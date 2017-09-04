@@ -1,5 +1,3 @@
-# Applications for channel assignment
-
 There are three applications for channel assignment:
 
 - [ChannelAssignment](https://github.com/Wi5/odin-wi5-controller/blob/master/src/main/java/net/floodlightcontroller/odin/applications/ChannelAssignment.java). Algorithm for optimal channel assignment. It takes monitoring info as an input, runs an algorithm and implements the resulting channel assigmnent in the APs, moving the AP itself and its associated STAs. It uses as an input the result of the [application for obtaining the distance in dBs](https://github.com/Wi5/odin-wi5/wiki/Application-ShowMatrixOfDistancedBs). This application integrates the [channel assignment algorithms](https://github.com/Wi5/Wi-5-Channel-Assignment) with the Wi-5 controller. For this aim, the Matlab code implementing the algorithm  has been exported as a Java library , which is integrated in the controller and can then be called from the channel assignment application. As the code is compiled previously, it can run fast and does not need the controller to have Matlab.
