@@ -2,11 +2,11 @@
 
 There are three applications for channel assignment:
 
+- [ChannelAssignment](https://github.com/Wi5/odin-wi5-controller/blob/master/src/main/java/net/floodlightcontroller/odin/applications/ChannelAssignment.java). Algorithm for optimal channel assignment. It takes monitoring info as an input, runs an algorithm and implements the resulting channel assigmnent in the APs, moving the AP itself and its associated STAs.
+
 - [ChannelPrompt](https://github.com/Wi5/odin-wi5-controller/blob/master/src/main/java/net/floodlightcontroller/odin/applications/ChannelPrompt.java). Interactive (prompt-based) application, which allows the user to introduce a channel number for each AP throught the keyboard.
 
 - [ChannelLoop](https://github.com/Wi5/odin-wi5-controller/blob/master/src/main/java/net/floodlightcontroller/odin/applications/ChannelLoop.java). It performs a continuous loop (10 sec) between the 11 channels of 2.4 GHz. The application moves an AP between all the channels.
-
-- [ChannelAssignment](https://github.com/Wi5/odin-wi5-controller/blob/master/src/main/java/net/floodlightcontroller/odin/applications/ChannelAssignment.java). Algorithm for optimal channel assignment. It takes monitoring info as an input, runs an algorithm and implements the resulting channel assigmnent in the APs, moving the AP itself and its associated STAs.
 
 ## Parameters
 
@@ -72,8 +72,8 @@ When the AP receives the message, it has to instruct all the associated STAs to 
 
 When the AP has finished the channel switch (including the switch of the associated STAs), it sends to the Wi-5 controller a `200 write handler 'odinagent.channel' OK` message.
 
+![Scheme of the operation of the ChannelAssignment application](https://github.com/Wi5/odin-wi5/blob/master/pictures/wi-5%20odin%20channel%20assignment%20scheme_v2.png)
 
-Scheme of the operation of the ChannelAssignment application
 
 
 
