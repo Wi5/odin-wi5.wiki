@@ -303,7 +303,7 @@ After the compilation, **the directory `~/openwrt/trunk/bin/ar71xx` contains the
 
 - Archer C5/C7: `openwrt-ar71xx-generic-archer-c7-v2-squashfs-sysupgrade.bin`
 
-Note: You may have some problems with the size of the `.bin` files. In these cases, you will not obtain some of the `.bin` files. You will then have to remove some packages.
+Note: You may have some problems with the size of the `.bin` files. In these cases, you will not obtain some of the `.bin` files. You will then have to remove some packages (don't remove kmod-* packages).
 
 
 ## Flash the `.bin` file in your device
