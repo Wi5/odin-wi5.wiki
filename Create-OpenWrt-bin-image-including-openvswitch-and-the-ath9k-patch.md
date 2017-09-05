@@ -9,7 +9,7 @@ We are using the next routers, which run with `ath9k` driver:
 
 * **TP-Link AC1750 v2** (Archer C7). More information: https://wiki.openwrt.org/toh/tp-link/archer-c5-c7-wdr7500
 
-* **TP-Link TL-WR1043ND**. More information: https://wiki.openwrt.org/toh/tp-link/tl-wr1043nd. **Note**. This device only has a USB port, so you cannot use an external USB memory stick, and an extra wireless card at the same time.
+* **TP-Link TL-WR1043ND**. More information: https://wiki.openwrt.org/toh/tp-link/tl-wr1043nd. **Note**. This device only has a USB port, so you cannot use an external USB memory stick, and an extra wireless card at the same time,or you can use USB Hub.
 
 * **TP-Link TL-WDR4300**. More information: https://wiki.openwrt.org/toh/tp-link/tl-wdr4300
 
