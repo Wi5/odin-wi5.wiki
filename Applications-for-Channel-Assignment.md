@@ -74,7 +74,7 @@ When the AP has finished the channel switch (including the switch of the associa
 
 ## Additional requirements for running [ChannelAssignment](https://github.com/Wi5/odin-wi5-controller/blob/master/src/main/java/net/floodlightcontroller/odin/applications/ChannelAssignment.java)
 
-You can also see them [here](https://github.com/Wi5/Wi-5-Channel-Assignment/blob/master/jar/README.odt)
+You can also follow [the instructions here](https://github.com/Wi5/Wi-5-Channel-Assignment/blob/master/jar/README.odt)
 
 ### How to generate the `.jar` archive from the Matlab code:
 
@@ -121,20 +121,20 @@ This document assumes that the MCR is installed to location `$MCR`. You can set 
 5. The following directories should be added to the `LD_LIBRARY_PATH`. 
 
 ```  
-$MCR/MATLAB_Runtime/v85/runtime/glnxa64:$MCR/MATLAB_Runtime/v85/bin/glnxa64:$MCR/MATLAB_Runtime/v85/sys/os/glnxa64:$MCR/MATLAB_Runtime/v85/sys/opengl/lib/glnxa64
+$MCR/MATLAB_Runtime/v85/runtime/glnxa64:$MCR/MATLAB_Runtime/v85/bin/glnxa64:$MCR/MATLAB_Runtime/vXX/sys/os/glnxa64:$MCR/MATLAB_Runtime/v85/sys/opengl/lib/glnxa64
 ```  
 
-*IMPORTANT*: We have observed system errors when `LD_LIBRARY_PATH` is modified permanently (by modifying `/etc/ld.so.conf.d/` or by other means). 
+**IMPORTANT**: We have observed system errors when `LD_LIBRARY_PATH` is modified permanently (by modifying `/etc/ld.so.conf.d/` or by other means). 
 
 Therefore, we modify it within the terminal that is to run the odin controller with the following command:
 
 ```
-export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$MCR/MATLAB_Runtime/v85/runtime/glnxa64:$MCR/MATLAB_Runtime/v85/bin/glnxa64:$MCR/MATLAB_Runtime/v85/sys/os/glnxa64:$MCR/MATLAB_Runtime/v85/sys/opengl/lib/glnxa64
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$MCR/MATLAB_Runtime/v85/runtime/glnxa64:$MCR/MATLAB_Runtime/vXX/bin/glnxa64:$MCR/MATLAB_Runtime/v85/sys/os/glnxa64:$MCR/MATLAB_Runtime/v85/sys/opengl/lib/glnxa64
 ```
 
 It is adequate to run this command once, just before odin controller is started. For subsequent runs, you do not need to run the command again.
     
-For example, with MCR installed in `/usr/local/MATLAB`, you have to execute the following command:
+For example, with MCR version 8.5 installed in `/usr/local/MATLAB`, you have to execute the following command:
    
 ```
 export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/MATLAB/MATLAB_Runtime/v85/runtime/glnxa64:/usr/local/MATLAB/MATLAB_Runtime/v85/bin/glnxa64:/usr/local/MATLAB/MATLAB_Runtime/v85/sys/os/glnxa64:/usr/local/MATLAB/MATLAB_Runtime/v85/sys/opengl/lib/glnxa64
