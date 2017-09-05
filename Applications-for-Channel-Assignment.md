@@ -13,7 +13,7 @@ These are the parameters that the user can set for the application, using [poolf
 - `TimeToStart`(sec): The application will wait some seconds before starting. It gives time to the user to start the agents.
 - `Period`(sec): The optimisation algorithm is run every period.
 - `ScanningInterval`(sec): Time used for collecting the monitoring information. 
-- `AddedTime`(sec)
+- `AddedTime`(sec): An extra time after scanning (a margin). Recommended value: 1 second.
 - `Channel`: Channel used for the measurement of the distance (sending and hearing for special beacons). 
 - `Method`: Three values can be chosen: 
   - `1`: Wi-5 algorithm. It will use the algorithm for optimal channel selection.
