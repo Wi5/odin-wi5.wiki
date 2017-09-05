@@ -72,14 +72,32 @@ When the AP has finished the channel switch (including the switch of the associa
 
 ![Scheme of the operation of the ChannelAssignment application](https://github.com/Wi5/odin-wi5/blob/master/pictures/wi-5%20odin%20channel%20assignment%20scheme_v2.png)
 
+## Additional requirements for running [ChannelAssignment](https://github.com/Wi5/odin-wi5-controller/blob/master/src/main/java/net/floodlightcontroller/odin/applications/ChannelAssignment.java)
+
+You can also see them [here](https://github.com/Wi5/Wi-5-Channel-Assignment/blob/master/jar/README.odt)
+
+### How to generate the `.jar` archive from the Matlab code:
+
+1. Run the Matlab Compiler by typing `deploytool` in Matlab command line and select `Library Compiler`.
+
+2. In the compiler window, select `Java Package` as `Type`.
+
+3. Click the plus sign (`+`) next to the `Exported Functions` section, and select the file [`getChannelAssignments.m`](https://github.com/Wi5/Wi-5-Channel-Assignment/blob/master/getChannelAssignments.m)
+
+4. Fill in the Library Information as you see fit. In this section, the most important part is the Class Name. This will be the name of the class that needs to be instantiated in the Java code. Change the default value of `Class1` to a more suitable name, e.g. `wi5`.
+
+5. Save the project.
+
+6. Click the `Package` button to create the `.jar` file.
+
+7. Go to the folder `for_redistribution_files_only` in the output file and copy the generated `.jar` file in order to deploy it on another computer.
+
+**Note**. A version generated with Matlab version R2015a (v8.5) can be downloaded from [here](https://github.com/Wi5/odin-wi5-controller/blob/master/lib/wi5.jar).
 
 
+### Additional configurations required in the computer acting as the Wi-5 controller,
 
-## Additional requirements for [ChannelAssignment](https://github.com/Wi5/odin-wi5-controller/blob/master/src/main/java/net/floodlightcontroller/odin/applications/ChannelAssignment.java)
-
-You need some additional configurations in the controller:
-
-1. Download and Install MATLAB Compiler Runtime (MCR) libraries R2015a (v8.5) from https://www.mathworks.com/products/compiler/mcr.html
+1. Download and Install MATLAB Compiler Runtime (MCR) from https://www.mathworks.com/products/compiler/mcr.html. Make sure to select the version corresponding to the Matlab version used for generating the jar file.
 
 This document assumes that the MCR is installed to location `$MCR`. You can set an environment variable named `$MCR` for your system, or replace `$MCR` with the exact path to the installation in the following steps.
    
@@ -90,14 +108,17 @@ This document assumes that the MCR is installed to location `$MCR`. You can set 
    ./install -mode silent -agreeToLicense yes
 ````
 
-3. Copy the following `jar` into your project, and add it to the build path.
+3. Copy the following `.jar` into your project, and add it to the build path where XX should be replaced with the MCR version.
 ```
-    $MCR/MATLAB_Runtime/v85/toolbox/javabuilder/jar/javabuilder.jar
+    $MCR/MATLAB_Runtime/vXX/toolbox/javabuilder/jar/javabuilder.jar
 ```
+**Note**. In [this directory](https://github.com/Wi5/odin-wi5-controller/tree/master/lib) you have the [`javabuilder.jar`](https://github.com/Wi5/odin-wi5-controller/blob/master/lib/javabuilder.jar) version R2015a (v8.5). In this case `vXX` would be `v85`.
  
-4. Copy `wi5.jar` in this zip archieve into the project and add it to the build path.
+4. Copy the `.jar` file generated previously (e.g. `wi5.jar`) into the project and add it to the build path.
 
-5. The following direcotires should be added to the `LD_LIBRARY_PATH`. 
+**Note**. In [this directory](https://github.com/Wi5/odin-wi5-controller/tree/master/lib) you have a file called [`wi5.jar`](https://github.com/Wi5/odin-wi5-controller/blob/master/lib/wi5.jar), which is the result of this compilation.
+
+5. The following directories should be added to the `LD_LIBRARY_PATH`. 
 
 ```  
 $MCR/MATLAB_Runtime/v85/runtime/glnxa64:$MCR/MATLAB_Runtime/v85/bin/glnxa64:$MCR/MATLAB_Runtime/v85/sys/os/glnxa64:$MCR/MATLAB_Runtime/v85/sys/opengl/lib/glnxa64
@@ -111,10 +132,12 @@ Therefore, we modify it within the terminal that is to run the odin controller w
 export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$MCR/MATLAB_Runtime/v85/runtime/glnxa64:$MCR/MATLAB_Runtime/v85/bin/glnxa64:$MCR/MATLAB_Runtime/v85/sys/os/glnxa64:$MCR/MATLAB_Runtime/v85/sys/opengl/lib/glnxa64
 ```
 
-It is adequate to run this command once, just before odin controller is started. 
+It is adequate to run this command once, just before odin controller is started. For subsequent runs, you do not need to run the command again.
     
 For example, with MCR installed in `/usr/local/MATLAB`, you have to execute the following command:
    
 ```
 export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/MATLAB/MATLAB_Runtime/v85/runtime/glnxa64:/usr/local/MATLAB/MATLAB_Runtime/v85/bin/glnxa64:/usr/local/MATLAB/MATLAB_Runtime/v85/sys/os/glnxa64:/usr/local/MATLAB/MATLAB_Runtime/v85/sys/opengl/lib/glnxa64
 ```
+
+6. For the use of the library, you can take a look at the sample java file provided.
