@@ -9,11 +9,20 @@ There are three applications for channel assignment:
 ## Parameters
 
 These are the parameters that the user can set for the application, using [poolfile](https://github.com/Wi5/odin-wi5-controller/blob/master/poolfile):
+```
+Scan     Scan      Scan         Scan & Algorithm         Restart
+ |         |         |     ...    |                         |
+ V_________V_________V____________V_________________________V_____
+ <--------><---------><------->...<------------------------->     t
+   Pause      Pause     Pause               IdleTime
+```
 
 - `TimeToStart`(sec): The application will wait some seconds before starting. It gives time to the user to start the agents.
-- `Period`(sec): The optimisation algorithm is run every period.
+- `PauseBetweenScans`(sec): Time between successive scans.
 - `ScanningInterval`(sec): Time used for collecting the monitoring information. 
 - `AddedTime`(sec): An extra time after scanning (a margin). Recommended value: 1 second.
+- `NumberOfScans`: Number of scans to calculate the cumulative moving average and run the algorithm.
+- `IdleTime`(sec): Time between channel assignment and restart the process.
 - `Channel`: Channel used for the measurement of the distance (sending and hearing for special beacons). 
 - `Method`: Three values can be chosen: 
   - `1`: Wi-5 algorithm. It will use the algorithm for optimal channel selection.
