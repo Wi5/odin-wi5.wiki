@@ -1,26 +1,30 @@
-Different applications can run in the controller. To activate or de-activate them, you have to put their name(s) in the [`poolfile`](https://github.com/Wi5/odin-wi5-controller/blob/Development/poolfile) of the controller.
+Different applications can run in the controller. To activate or de-activate them, you have to put their name(s) in the [`poolfile`](https://github.com/Wi5/odin-wi5-controller/blob/master/poolfile) of the controller.
 
 They can be found in the [applications directory](https://github.com/Wi5/odin-wi5-controller/tree/Development/src/main/java/net/floodlightcontroller/odin/applications) of the controller.
 
-Some examples are:
+### Applications that act on the wireless environment
 
 * [`Applications for Channel Assignmnent`](https://github.com/Wi5/odin-wi5/wiki/Applications-for-Channel-Assignment), able to modify the channel of the APs and their associated STAs.
 
-* `HandoverMultichannel`: It is able to make a kind of ping-pong of a STA between two APs. A period is defined, and the STAs periodically make a seamless handoff between the APs, as long as the minimum power threshold is accomplished.
+* [`MobilityManager`](https://github.com/Wi5/odin-wi5/wiki/Application-MobilityManager): It is a proactive application that is in charge of handoffs. When the STA moves, the origin AP reports this fact to the controller, and this triggers the whole proccess. The statistics obtained with the auxiliary wireless interface are used for selecting the best suited AP for the STA. A seamless handoff is run between the "origin" and the "destination" APs.
 
-* [`MobilityManager`](https://github.com/Wi5/odin-wi5/wiki/Application-MobilityManager): When the STA moves, this application uses the statistics obtained with the auxiliary wireless interface, for selecting the best suited AP for it. It then runs a seamless handoff between the "origin" and the "destination" APs.
-
-* `OdinMobilityManager`: It is an old version of MobilityManager.java. The entity that starts the handoff is the destination AP, when it feels a new STA approaching. It only works if the APs are in the same channel.
+### Applications only for monitoring purposes:
 
 * [`ShowStatistics`](https://github.com/Wi5/odin-wi5/wiki/Application-ShowStatistics): It gets the statistics from the APs, and periodically shows them by the screen of the controller.
-
-* `SimpleLoadBalancer`: It makes a distribution of the STAs between the APs. In principle, it uses a round-robin algorithm. It works with APs in the same channel.
 
 * `FlowDetectionManager`: It gets the information from the [detection agent](https://github.com/Wi5/odin-wi5-flow-detection) and shows it by the screen of the controller.
 
 * [`ShowMatrixOfDistancedBs`](https://github.com/Wi5/odin-wi5/wiki/Application-ShowMatrixOfDistancedBs): It builds a matrix of the "distance" in dB between Wi-5 APs. During a time interval, each AP sends beacons with a special SSID, and the rest of APs hear them. They can then calculate the average signal level. Both things (sending and receiving) are performed by the auxiliary wireless interface.
 
 * [`ShowScannedStationsStatistics`](https://github.com/Wi5/odin-wi5/wiki/Application-ShowScannedStationsStatistics): An AP uses its secondary interface to scan all the channels, and obtain all the frames heard, and their statistics. This is done with the auxiliary wireless interface.
+
+### Applications that are only used for testing or research purposes:
+
+* `HandoverMultichannel`: It is able to make a kind of ping-pong of a STA between two APs. A period is defined, and the STAs periodically make a seamless handoff between the APs, as long as the minimum power threshold is accomplished.
+
+* `OdinMobilityManager`: It is an old version of MobilityManager.java. The entity that starts the handoff is the destination AP, when it feels a new STA approaching. It only works if the APs are in the same channel.
+
+* `SimpleLoadBalancer`: It makes a distribution of the STAs between the APs. In principle, it uses a round-robin algorithm. It works with APs in the same channel.
 
 ## Some things to take into account
 
