@@ -10,7 +10,7 @@ There are three applications for channel assignment:
 
 These are the parameters that the user can set for the application, using [poolfile](https://github.com/Wi5/odin-wi5-controller/blob/master/poolfile):
 
-![Parameters of the ChannelAssignment application](https://github.com/Wi5/odin-wi5/blob/master/pictures/wi-5%20odin%20channel%20assignment%20times.png)
+![Parameters of the ChannelAssignment application](https://github.com/Wi5/odin-wi5/blob/master/pictures/wi-5%20odin%20channel%20assignment%20times_.png)
 
 - `TimeToStart`(sec): The application will wait some seconds before starting. It gives time to the user to start the agents.
 - `PauseBetweenScans`(sec): Time between successive scans.
