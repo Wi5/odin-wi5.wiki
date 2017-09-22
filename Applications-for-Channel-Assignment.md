@@ -24,6 +24,26 @@ These are the parameters that the user can set for the application, using [poolf
   - `2`: Random channel selection.
   - `3`: Least Congested Channel (LCC).
 
+## Delays
+
+After the initial wait for agents’ connections, the application orders a scan, waits `ScanningInterval + AddedTime` seconds and gets the distance in dBm, doing that for each agent. It repeats the loop after `PauseBetweenScans` seconds for `NumberOfScans` times, each iteration saving the cumulative moving average.
+
+Using this average, it runs the channel assignment algorithm and sets the APs’ channels according to that result. Then, it waits `IdleTime` seconds until it restarts the process.
+
+This will result on the algorithm being run every:
+
+```
+IdleTime + AlgorithmTime +
++ NumberOfScans*[NumberOfAgents * (ScanningInterval + AddedTime + ProcessingTime) + PauseBetweenScans]
+```
+
+As an example, the line `CHANNEL 30 30 2 1 3 180 6 1` in `poolfile` will result in the channel assignment algorithm being run every 308.5 seconds.
+
+`AlgorithmTime` is the time required for running the Matlab code, which in our setup (Intel Core i3) varies between 1 and 8 seconds.
+
+`ProcessingTime` is the time required after each scanning. In our setup it is about 0.5 seconds.
+
+
 ## How it works
 
 The scheme of the operation of switching an AP with its associated STAs is illustrated in [ShowMatrixOfDistancedBs](https://github.com/Wi5/odin-wi5/wiki/Application-ShowMatrixOfDistancedBs). We also show here some parts of the log information shown by the controller.
