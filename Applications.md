@@ -12,7 +12,7 @@ They can be found in the [applications directory](https://github.com/Wi5/odin-wi
 
 * [`ShowStatistics`](https://github.com/Wi5/odin-wi5/wiki/Application-ShowStatistics): It gets the statistics from the APs, and periodically shows them by the screen of the controller.
 
-* `FlowDetectionManager`: It gets the information from the [detection agent](https://github.com/Wi5/odin-wi5-flow-detection) and shows it by the screen of the controller.
+* [`FlowDetectionManager`](https://github.com/Wi5/odin-wi5-controller/blob/Development/src/main/java/net/floodlightcontroller/odin/applications/FlowDetectionManager.java): It gets the information from the [detection agent](https://github.com/Wi5/odin-wi5-flow-detection) and shows it by the screen of the controller.
 
 * [`ShowMatrixOfDistancedBs`](https://github.com/Wi5/odin-wi5/wiki/Application-ShowMatrixOfDistancedBs): It builds a matrix of the "distance" in dB between Wi-5 APs. During a time interval, each AP sends beacons with a special SSID, and the rest of APs hear them. They can then calculate the average signal level. Both things (sending and receiving) are performed by the auxiliary wireless interface.
 
@@ -20,11 +20,11 @@ They can be found in the [applications directory](https://github.com/Wi5/odin-wi
 
 ### Applications that are used for testing or research purposes
 
-* `HandoverMultichannel`: It is able to make a kind of ping-pong of a STA between two APs. A period is defined, and the STAs periodically make a seamless handoff between the APs, as long as the minimum power threshold is accomplished.
+* [`HandoverMultichannel`](https://github.com/Wi5/odin-wi5-controller/blob/Development/src/main/java/net/floodlightcontroller/odin/applications/HandoverMultichannel.java): It is able to make a kind of ping-pong of a STA between two APs. A period is defined, and the STAs periodically make a seamless handoff between the APs, as long as the minimum power threshold is accomplished.
 
-* `OdinMobilityManager`: It is an old version of MobilityManager.java. The entity that starts the handoff is the destination AP, when it feels a new STA approaching. It only works if the APs are in the same channel.
+* [`OdinMobilityManager`](https://github.com/Wi5/odin-wi5-controller/blob/Development/src/main/java/net/floodlightcontroller/odin/applications/OdinMobilityManager.java): It is an old version of [`MobilityManager`](https://github.com/Wi5/odin-wi5/wiki/Application-MobilityManager). The entity that starts the handoff is the destination AP, when it feels a new STA approaching. It only works if the APs are in the same channel.
 
-* `SimpleLoadBalancer`: It makes a distribution of the STAs between the APs. In principle, it uses a round-robin algorithm. It works with APs in the same channel.
+* [`SimpleLoadBalancer`](https://github.com/Wi5/odin-wi5-controller/blob/Development/src/main/java/net/floodlightcontroller/odin/applications/SimpleLoadBalancer.java): It makes a distribution of the STAs between the APs. In principle, it uses a round-robin algorithm. It works with APs in the same channel.
 
 ## Some things to take into account
 
