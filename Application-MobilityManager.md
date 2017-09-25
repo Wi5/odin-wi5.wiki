@@ -10,13 +10,13 @@ The handoff scheme follows the next process:
 
 Initially, the wi5 controller establishes different “subscriptions” in the APs, in order to raise an event whenever a power threshold (noise level, power, etc.) is reached by an STA associated to an AP. Thus, the entity that starts the handoff process is the origin AP, when it "feels" that the STA is going away.
 
-* When the STA moves **(1)** away from the Origin AP (AP1 in channel A), it detects that the signal is below a threshold and sends a PUBLISH message to the controller **(2)**.
+* When the STA moves **(1)** away from the Origin AP (AP1 in channel A), it detects that the signal is below a threshold and sends a `PUBLISH` message to the controller **(2)**.
 
-* According to its AP map, the controller sends a Scan Request message to the neighbouring APs **(3)**. 
+* According to its AP map, the controller sends a `Scan Request` message to the neighbouring APs **(3)**. 
 
-* For a short period of time, all neighbouring APs switch their auxiliary interfaces to channel A and listen to packets originated by the STA. If an AP successfully hears the STA’s packets, it sends a Scan Response message to the controller **(4)**.
+* For a short period of time, all neighbouring APs switch their auxiliary interfaces to channel A and listen to packets originated by the STA. If an AP successfully hears the STA’s packets, it sends a `Scan Response` message to the controller **(4)**.
 
-* Once the controller has received the Scan Response messages from the APs, it runs its algorithms **(5)** and selects the best suited one for the STA. The decision is: “move STA to AP2.” Next, the controller tells AP1 **(6)** to send a series of CSAs to the STA **(7)**. They are understood by the STA like a countdown, meaning “after N beacons, switch to channel B”.
+* Once the controller has received the `Scan Response` messages from the APs, it runs its algorithms **(5)** and selects the best suited one for the STA. The decision is: “move STA to AP2.” Next, the controller tells AP1 **(6)** to send a series of CSAs to the STA **(7)**. They are understood by the STA like a countdown, meaning “after N beacons, switch to channel B”.
 
 * When the countdown ends, three events must occur in a specific order: a) the STA switches to channel B (while AP1 does not) **(8)**; b) the controller sends an `Add LVAP` message to AP2, which starts sending beacons to the STA in channel B **(9)**, and c) a `Remove LVAP` message is sent to AP1 **(10)**.
 
