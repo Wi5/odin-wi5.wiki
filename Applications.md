@@ -8,7 +8,7 @@ They can be found in the [applications directory](https://github.com/Wi5/odin-wi
 
 * [`MobilityManager`](https://github.com/Wi5/odin-wi5/wiki/Application-MobilityManager): It is a proactive application that is in charge of handoffs. When the STA moves, the origin AP reports this fact to the controller, and this triggers the whole proccess. The statistics obtained with the auxiliary wireless interface are used for selecting the best suited AP for the STA. A seamless handoff is run between the "origin" and the "destination" APs.
 
-### Applications only for monitoring purposes:
+### Applications for monitoring purposes:
 
 * [`ShowStatistics`](https://github.com/Wi5/odin-wi5/wiki/Application-ShowStatistics): It gets the statistics from the APs, and periodically shows them by the screen of the controller.
 
@@ -18,7 +18,7 @@ They can be found in the [applications directory](https://github.com/Wi5/odin-wi
 
 * [`ShowScannedStationsStatistics`](https://github.com/Wi5/odin-wi5/wiki/Application-ShowScannedStationsStatistics): An AP uses its secondary interface to scan all the channels, and obtain all the frames heard, and their statistics. This is done with the auxiliary wireless interface.
 
-### Applications that are only used for testing or research purposes:
+### Applications that are used for testing or research purposes:
 
 * `HandoverMultichannel`: It is able to make a kind of ping-pong of a STA between two APs. A period is defined, and the STAs periodically make a seamless handoff between the APs, as long as the minimum power threshold is accomplished.
 
