@@ -12,7 +12,7 @@ They can be found in the [applications directory](https://github.com/Wi5/odin-wi
 
 * [`ShowStatistics`](https://github.com/Wi5/odin-wi5/wiki/Application-ShowStatistics): It gets the statistics from the APs, and periodically shows them by the screen of the controller.
 
-* [`FlowDetectionManager`](https://github.com/Wi5/odin-wi5-controller/blob/Development/src/main/java/net/floodlightcontroller/odin/applications/FlowDetectionManager.java): It gets the information from the [detection agent](https://github.com/Wi5/odin-wi5-flow-detection) and shows it by the screen of the controller.
+* [`FlowDetectionManager`](https://github.com/Wi5/odin-wi5-controller/blob/master/src/main/java/net/floodlightcontroller/odin/applications/FlowDetectionManager.java): It gets the information from the [detection agent](https://github.com/Wi5/odin-wi5-flow-detection) and shows it by the screen of the controller.
 
 * [`ShowMatrixOfDistancedBs`](https://github.com/Wi5/odin-wi5/wiki/Application-ShowMatrixOfDistancedBs): It builds a matrix of the "distance" in dB between Wi-5 APs. During a time interval, each AP sends beacons with a special SSID, and the rest of APs hear them. They can then calculate the average signal level. Both things (sending and receiving) are performed by the auxiliary wireless interface.
 
