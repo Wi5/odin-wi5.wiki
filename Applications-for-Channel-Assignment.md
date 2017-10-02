@@ -38,7 +38,7 @@ IdleTime + AlgorithmTime +
 +(NumberOfScans-1)*PauseBetweenScans 
 ```
 
-As an example, the line CHANNEL 30 30 2 1 3 7200 6 1 in poolfile, with 3 agents, will result in the channel assignment algorithm being run every 7299.5 seconds (roughly 2 hours).
+As an example, the line `CHANNEL 30 30 2 1 3 7200 6 1` in `poolfile`, with 3 agents, will result in the channel assignment algorithm being run every 7299.5 seconds (roughly 2 hours).
 
 `AlgorithmTime` is the time required for running the Matlab code, which in our setup (Intel Core i3) varies between 1 and 8 seconds.
 
