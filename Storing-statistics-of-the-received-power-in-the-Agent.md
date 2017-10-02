@@ -5,7 +5,7 @@ Using the option `MAC_CAPTURE`, you can define a mask in order to only monitor s
 This is the format of the file you will obtain:
 
 ```
-Time(sec);Src;Dst;Bssid;Seq;Rate(Mbs);Signal(mW);
+Time(sec);Src;Dst;Bssid;Seq;Rate(Mbps);RadioTapPowerLevel;
 1505918409,463767559;00:1D:E0:BF:86:45;00:1B:B3:BF:86:45;00:80:C8:3C:BF:7B;3104;54;206;
 1505918409,480170868;00:1D:E0:BF:86:45;00:1B:B3:BF:86:45;00:80:C8:3C:BF:7B;3105;54;204;
 (...)
@@ -18,4 +18,4 @@ Each row corresponds to a frame. These are the parameters:
 * Bssid: BSSID.
 * Seq: Sequence number.
 * Rate (Mbps): Wireless rate
-* Signal (mW): Power level
+* RadioTapPowerLevel: Power level in RadioTap header, value showed as dBm + 256
