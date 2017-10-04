@@ -15,6 +15,10 @@ These are two examples:
 
 ![Scheme of the Netgear R6100 router](https://github.com/Wi5/odin-wi5/blob/master/pictures/Netgear_R6100_with_mon1.png)
 
+# Option 1
+
+This is the most straightforward option, in which you will need three cables for each AP. 
+
 
 ## Modify the configuration files
 
@@ -179,3 +183,7 @@ config wifi-iface
 	option ssid     OpenWrt-152
 	option encryption none
 ```
+
+# Option 2
+
+Configuring an out-port in the AP as a trunk with 3 Vlans, instead of using 3 cables.
