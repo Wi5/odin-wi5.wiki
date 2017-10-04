@@ -19,6 +19,7 @@ These are two examples:
 
 This is the most straightforward option, in which you will need three cables for each AP. 
 
+If you want to use a single cable with 3 VLANs, go to [Option 2](https://github.com/Wi5/odin-wi5/wiki/Configure-the-network-of-the-AP-after-flashing.-Prepare-OpenVswitch#option-2)
 
 ## Modify the configuration files
 
