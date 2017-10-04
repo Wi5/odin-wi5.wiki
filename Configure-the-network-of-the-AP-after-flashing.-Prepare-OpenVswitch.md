@@ -1,6 +1,4 @@
-[UNDER CONSTRUCTION]
-
-## Find the information about the internal structure of your router
+# Find the information about the internal structure of your router
 
 You can find detailed information in the [OpenWrt wiki](https://wiki.openwrt.org/toh).
 
@@ -15,7 +13,7 @@ These are two examples:
 
 ![Scheme of the Netgear R6100 router](https://github.com/Wi5/odin-wi5/blob/master/pictures/Netgear_R6100_with_mon1.png)
 
-# Option 1
+# Option 1. Using 3 cables for each AP
 
 This is the most straightforward option, in which you will need three cables for each AP. 
 
@@ -185,6 +183,6 @@ config wifi-iface
 	option encryption none
 ```
 
-# Option 2
+# Option 2. Using 1 cable for each AP
 
 Configuring an out-port in the AP as a trunk with 3 Vlans, instead of using 3 cables.
