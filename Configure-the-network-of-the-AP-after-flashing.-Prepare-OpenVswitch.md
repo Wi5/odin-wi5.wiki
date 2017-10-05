@@ -191,6 +191,7 @@ config wifi-iface
 - control_vlan_id    = Control VLAN ID (0-4094)
 - data_vlan_id       = Data VLAN ID (0-4094)
 
+```
 config interface 'loopback'
         option ifname 'lo'
         option proto 'static'
@@ -263,10 +264,6 @@ config interface 'lan3'
 config interface 'lan4'
         option ifname 'eth1.4'
         option proto 'static'
-
-
-
-
-
+```
 
 Configuring an out-port in the AP as a trunk with 3 Vlans, instead of using 3 cables.
