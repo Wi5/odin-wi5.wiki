@@ -185,4 +185,86 @@ config wifi-iface
 
 # Option 2. Using 1 cable for each AP
 
+- management_vlan_id = Management VLAN ID (0-4094)
+- control_vlan_id    = Control VLAN ID (0-4094)
+- data_vlan_id       = Data VLAN ID (0-4094)
+
+config interface 'loopback'
+        option ifname 'lo'
+        option proto 'static'
+        option ipaddr '127.0.0.1'
+        option netmask '255.0.0.0'
+
+config switch
+        option name 'switch0'
+        option reset '1'
+        option enable_vlan '1'
+        option enable_learning '0'
+
+config switch_vlan
+        option vlan '1'
+        option vid  'control_vlan_id'
+        option ports '2 5t 0t'
+        option device 'switch0'
+
+config switch_vlan
+        option vlan '2'
+        option vid  'data_vlan_id'
+        option ports '3 5t 0t'
+        option device 'switch0'
+
+config switch_vlan
+        option vlan '3'
+        option ports '4 5t 0t'
+        option device 'switch0'
+
+config switch_vlan
+        option vlan '4'
+        option ports '5t 0t'
+        option device 'switch0'
+
+config switch_vlan
+        option vlan '5'
+        option vid  'management_vlan_id'
+        option ports '1 5t 6'
+        option device 'switch0'
+
+config interface 'wan'
+        option ifname 'eth0'
+        option proto 'static'
+        option netmask '255.255.255.0'
+        option ipaddr 'x.y.z.t'
+        option gateway 'x.y.z.1'
+        option broadcast 'x.y.z.255'
+        option dns 'a.b.c.d'
+
+config interface 'lan1'
+        option ifname 'eth1.control_vlan_id'
+        option force_link '1'
+        option proto 'static'
+        option netmask '255.255.255.0'
+        option ip6assign '60'
+        option ipaddr '192.168.1.t'
+
+config interface 'lan2'
+        option ifname 'eth1.data_vlan_id'
+        option force_link '1'
+        option proto 'static'
+        option netmask '255.255.255.0'
+        option ip6assign '60'
+        option ipaddr '192.168.2.t'
+
+config interface 'lan3'
+        option ifname 'eth1.3'
+        option proto 'static'
+
+config interface 'lan4'
+        option ifname 'eth1.4'
+        option proto 'static'
+
+
+
+
+
+
 Configuring an out-port in the AP as a trunk with 3 Vlans, instead of using 3 cables.
