@@ -185,14 +185,23 @@ config wifi-iface
 
 # Option 2. Using 1 cable for each AP
 
-- For using one cable, only the file /etc/config/network in set different from above
-- In addition we also have to change the Data plane interface in the start script to match the one below 
+- In this case, you are configuring an out-port in the AP (the blue WAN in this case, which corresponds to port 5 of the internal switch) as a trunk with 3 VLANs, instead of using 3 cables.
+
+- You have to connect the AP to a switch which supports VLANs.
+
+- For using one cable, only the file `/etc/config/network` in set different from [Option 1](https://github.com/Wi5/odin-wi5/wiki/Configure-the-network-of-the-AP-after-flashing.-Prepare-OpenVswitch#option-1-using-3-cables-for-each-ap).
+
+- In addition you also have to change the Data plane interface in the [`start.sh`](https://github.com/Wi5/odin-wi5-agent/blob/master/scripts_start_ap_odin/start.sh) script to match the one below, i.e. instead of using `eth1.2`, you should use `eth1.data_vlan_id`.
 
 ### Edit the content of `/etc/config/network` file
 
-- management_vlan_id = Management VLAN ID (0-4094)
-- control_vlan_id    = Control VLAN ID (0-4094)
-- data_vlan_id       = Data VLAN ID (0-4094)
+You have to assign a number for each of these VLAN IDs:
+
+- `management_vlan_id` = Management VLAN ID (0-4094)
+- `control_vlan_id`    = Control VLAN ID (0-4094)
+- `data_vlan_id`       = Data VLAN ID (0-4094)
+
+And substitute them in the code (for the TP-Link AC1750 v2 router):
 
 ```
 config interface 'loopback'
@@ -268,5 +277,3 @@ config interface 'lan4'
         option ifname 'eth1.4'
         option proto 'static'
 ```
-
-Configuring an out-port in the AP as a trunk with 3 Vlans, instead of using 3 cables.
