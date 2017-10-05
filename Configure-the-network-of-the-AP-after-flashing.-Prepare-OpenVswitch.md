@@ -186,11 +186,11 @@ config wifi-iface
 # Option 2. Using 1 cable for each AP
 
 ### Edit the content of `/etc/config/network` file
-
-- management_vlan_id = Management VLAN ID (0-4094)
-- control_vlan_id    = Control VLAN ID (0-4094)
-- data_vlan_id       = Data VLAN ID (0-4094)
-
+```
+  management_vlan_id = Management VLAN ID (0-4094)
+  control_vlan_id    = Control VLAN ID (0-4094)
+  data_vlan_id       = Data VLAN ID (0-4094)
+```
 ```
 config interface 'loopback'
         option ifname 'lo'
