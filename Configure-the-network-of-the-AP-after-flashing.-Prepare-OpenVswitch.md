@@ -185,6 +185,9 @@ config wifi-iface
 
 # Option 2. Using 1 cable for each AP
 
+- For using one cable, only the file /etc/config/network in set different from above
+- In addition we also have to change the interface in the start script to match the one below 
+
 ### Edit the content of `/etc/config/network` file
 
 - management_vlan_id = Management VLAN ID (0-4094)
