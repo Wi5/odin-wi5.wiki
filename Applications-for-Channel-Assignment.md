@@ -53,26 +53,32 @@ First, this is the information sent by the last AP:
 ```
 [ChannelAssignment] Agent: /192.168.1.13 in channel 6
 	AP MAC: 60:E3:27:4F:CA:63
+	AP TxPower: 10 dBm
 	avg signal: -44.3179827593 dBm
+	pathloss: 54.3179827593 dB
 [ChannelAssignment]
 [ChannelAssignment] Agent: /192.168.1.15 in channel 6
 	AP MAC: 60:E3:27:4F:CA:63
+	AP TxPower: 10 dBm
 	avg signal: -50 dBm
+	pathloss: 60.0 dB
 [ChannelAssignment]
 [ChannelAssignment] Agent: /192.168.1.14 in channel 6
 	AP MAC: 60:E3:27:4F:CA:63
+	AP TxPower: 10 dBm
 	avg signal: -31.0237290871 dBm
+	pathloss: 41.0237290871 dB
 ```
 
-Now, the controller has all the information so it can build the matrix of distances and run the algorithm (in this example, 4 APs have been used), obtaining a channel assignment including channels 1, 6 and 11 in this case:
+Now, the controller has all the information so it can build the matrix of pathloss and run the algorithm (in this example, 4 APs have been used), obtaining a channel assignment including channels 1, 6 and 11 in this case:
 
 ```
-[ChannelAssignment] === MATRIX OF DISTANCES (dBs) ===
+[ChannelAssignment] === MATRIX OF PATHLOSS (dB) ===
 
-192.168.1.13	----------	-57.95 dBm	-55.52 dBm	-43.97 dBm
-192.168.1.15	-54.68 dBm	----------	-50 dBm   	-42.14 dBm
-192.168.1.14	-50 dBm   	-40 dBm   	----------	-30 dBm   
-192.168.1.10	-44.31 dBm	-50 dBm   	-31.02 dBm	----------
+192.168.1.13	----------	67.95 dB	65.52 dB	53.97 dB
+192.168.1.15	64.68 dB	----------	60 dB   	52.14 dB
+192.168.1.14	60 dB   	50 dB   	----------	40 dB   
+192.168.1.10	54.31 dB	60 dB   	41.02 dB	----------
 
 [ChannelAssignment] =================================
 Optimization terminated.
