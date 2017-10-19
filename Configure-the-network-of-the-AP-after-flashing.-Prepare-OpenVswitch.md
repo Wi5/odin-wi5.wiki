@@ -185,7 +185,7 @@ config wifi-iface
 
 # Option 2. Using 1 cable for each AP
 
-- In this case, you are configuring an out-port in the AP (the blue WAN in this case, which corresponds to port 5 of the internal switch) as a trunk with 3 VLANs, instead of using 3 cables.
+- In this case, you are configuring an out-port in the AP (the yellow LAN port number 4, which corresponds to port 5 of the internal switch) as a trunk with 3 VLANs, instead of using 3 cables.
 
 - You have to connect the AP to a switch which supports VLANs.
 
