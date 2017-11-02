@@ -1,0 +1,41 @@
+The code is [here](https://github.com/Wi5/odin-wi5-controller/blob/master/src/main/java/net/floodlightcontroller/odin/applications/SmartApSelection.java).
+
+This proactive application scans the channels used by Odin's APs with the auxiliary wireless interface, creating a database with the parameter calculated in each AP for all the STAs associated. Once the data is processed, it decides if a handoff is needed.
+
+In this first implementation of the SmartAPSelection app, the application orders to scan and only asks for the RSSI received (uplink) of all STAs.
+
+An example can be found in the following link:
+
+[![SmartApSelection Video](https://img.youtube.com/vi/FWUsw8AhDQU/0.jpg)](https://www.youtube.com/watch?v=FWUsw8AhDQU)
+
+In this case, it will store the RSSI for each STA seen by all the APs (not only the one where it is associated).
+
+```
+            AP1             AP2            AP3
+STA1      RSSI1,1         RSSI1,2        RSSI1,3
+STA2      RSSI2,1         RSSI2,2        RSSI2,3
+STA3      RSSI3,1         RSSI3,2        RSSI3,3
+```
+
+In order to keep some historical data, the value of the RSSIi,j is obtained as:
+```
+RSSIi,j = alpha x old_RSSIi,j + (1-alpha) x new_RSSIi,j
+```
+The application decides if a handover is needed when there is an AP with better RSSI, a hysteresis time has passed
+and a threshold of power is reached.
+
+The figure shows the handoff scheme, in which we suppose that an STA is associated to AP1 (in channel 1). AP2 is in channel 6.
+
+![Proactive Multichannel Handoff](https://github.com/Wi5/odin-wi5/blob/master/pictures/wi-5%20odin%20proactive%20handoff.png)
+
+The handoff scheme follows the next process:
+
+* The application orders to scan in the channels used by Wi5-APs and retrieves the data. 
+ 
+* It updates previous data and makes a decision.
+
+* Next, the controller tells AP1 to send a series of CSAs to the STA. They are understood by the STA like a countdown, meaning “after N beacons, switch to channel 6”.
+
+* When the countdown ends, three events must occur in a specific order: a) the STA switches to channel 6 (while AP1 does not); b) the controller sends an `Add LVAP` message to AP2, which starts sending beacons to the STA in channel 6, and c) a `Remove LVAP` message is sent to AP1.
+
+After that moment, the STA starts receiving beacons from AP2 in channel 6. The synchronization of these events is the most critical part of the handoff, as we will see in the subsequent tests and measurements. It should be noted that the STA interprets this as a channel switch carried out by the same AP, so Layer 3 and upwards are not aware of the handoff. Therefore, on-going communications are only interrupted briefly due to the channel switching.
