@@ -34,7 +34,7 @@ The handoff scheme follows the next process:
  
 * It updates previous data and makes a decision.
 
-* Next, the controller tells AP1 to send a series of CSAs to the STA. They are understood by the STA like a countdown, meaning “after N beacons, switch to channel 6”.
+* Next, if it triggers the handoff, the controller tells AP1 to send a series of CSAs to the STA. They are understood by the STA like a countdown, meaning “after N beacons, switch to channel 6”.
 
 * When the countdown ends, three events must occur in a specific order: a) the STA switches to channel 6 (while AP1 does not); b) the controller sends an `Add LVAP` message to AP2, which starts sending beacons to the STA in channel 6, and c) a `Remove LVAP` message is sent to AP1.
 
