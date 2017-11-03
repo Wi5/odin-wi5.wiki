@@ -6,7 +6,9 @@ They can be found in the [applications directory](https://github.com/Wi5/odin-wi
 
 * [`Applications for Channel Assignmnent`](https://github.com/Wi5/odin-wi5/wiki/Applications-for-Channel-Assignment), able to modify the channel of the APs and their associated STAs.
 
-* [`MobilityManager`](https://github.com/Wi5/odin-wi5/wiki/Application-MobilityManager): It is a proactive application that is in charge of handoffs. When the STA moves, the origin AP reports this fact to the controller, and this triggers the whole proccess. The statistics obtained with the auxiliary wireless interface are used for selecting the best suited AP for the STA. A seamless handoff is run between the "origin" and the "destination" APs.
+* [`MobilityManager`](https://github.com/Wi5/odin-wi5/wiki/Application-MobilityManager): It is a reactive application that is in charge of handoffs. When the STA moves, the origin AP reports this fact to the controller, and this triggers the whole proccess. The statistics obtained with the auxiliary wireless interface are used for selecting the best suited AP for the STA. A seamless handoff is run between the "origin" and the "destination" APs.
+
+* [`SmartApSelection`](https://github.com/Wi5/odin-wi5/wiki/Application-SmartApSelection):  It is a proactive application that is in charge of handoffs. It performs periodical scans, gets the information and, if needed, hands off STAs between APs.
 
 ### Applications for monitoring purposes
 
