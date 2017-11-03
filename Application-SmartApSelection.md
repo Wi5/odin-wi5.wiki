@@ -1,14 +1,14 @@
 The code is [here](https://github.com/Wi5/odin-wi5-controller/blob/master/src/main/java/net/floodlightcontroller/odin/applications/SmartApSelection.java).
 
-This proactive application scans the channels used by Odin's APs with the auxiliary wireless interface, creating a database with the parameter calculated in each AP for all the STAs associated. Once the data is processed, it decides if a handoff is needed.
+This proactive application uses the auxiliary wireless interface of each AP to scan in the channels used by Odin's APs. It creates a database with the heared STAs and their associated wireless parameters seen from each Wi-5 AP. Once the data is processed, it decides if STA needs to be handed off to another AP.
 
-In this first implementation of the SmartAPSelection app, the application orders to scan and only asks for the RSSI received (uplink) of all STAs.
+In this first implementation of the SmartAPSelection app, the application sends to the AP a scanning order, and then it requests the RSSI level received (uplink) of each of the STAs heared.
 
 An example can be found in the following link:
 
 [![SmartApSelection Video](https://img.youtube.com/vi/FWUsw8AhDQU/0.jpg)](https://www.youtube.com/watch?v=FWUsw8AhDQU)
 
-In this case, it will store the RSSI for each STA seen by all the APs (not only the one where it is associated).
+In this case, it will store the RSSI for each STA seen by each of the APs (not only by the one where it is associated).
 
 ```
             AP1             AP2            AP3
@@ -21,8 +21,12 @@ In order to keep some historical data, the value of the RSSIi,j is obtained as:
 ```
 RSSIi,j = alpha x old_RSSIi,j + (1-alpha) x new_RSSIi,j
 ```
-The application decides if a handover is needed when there is an AP with better RSSI, a hysteresis time has passed
-and a threshold of power is reached.
+The application decides if a handover is needed when three conditions are accomplished:
+* there is an AP with better RSSI
+
+* a hysteresis time has passed
+
+* a power threshold is reached
 
 The figure shows the handoff scheme, in which we suppose that an STA is associated to AP1 (in channel 1). AP2 is in channel 6.
 
@@ -34,7 +38,7 @@ The handoff scheme follows the next process:
  
 * It updates previous data and makes a decision.
 
-* Next, if it triggers the handoff, the controller tells AP1 to send a series of CSAs to the STA. They are understood by the STA like a countdown, meaning “after N beacons, switch to channel 6”.
+* Next, if it triggers the handoff, the controller tells AP1 to send a series of CSAs to the STA. They are understood by the STA like a countdown, meaning “after N beacons, switch to channel 6.”
 
 * When the countdown ends, three events must occur in a specific order: a) the STA switches to channel 6 (while AP1 does not); b) the controller sends an `Add LVAP` message to AP2, which starts sending beacons to the STA in channel 6, and c) a `Remove LVAP` message is sent to AP1.
 
