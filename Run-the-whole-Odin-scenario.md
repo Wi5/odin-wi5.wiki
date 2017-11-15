@@ -50,7 +50,7 @@ You shoud see:
 
 Use the file [`agent-click-file-gen.py`](https://github.com/Wi5/odin-wi5-agent/tree/master) to generate the `.cli` file required by the agent. Always refer to the info provided by the script.
 
-Configure and use this script to generate the appropriate Odin agent click file.
+The scheme should be something like this: ![Scheme of the .cli script](https://github.com/Wi5/odin-wi5/blob/master/pictures/diagram_Odin_Click_agent_2ifaces.png)
 
 
 ### Align the `.cli` file
