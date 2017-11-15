@@ -12,6 +12,6 @@ This is a list of things that you must take into account before running Odin. Ot
 
 * You must specify **the same Odin UDP socket port** (default 2819) in two places: a) the `.cli` file running in the Agent, generated [with this script](https://github.com/Wi5/odin-wi5-agent/blob/master/agent-click-file-gen.py); b) the `src/main/resources/floodlightdefault.properties` [file](https://github.com/Wi5/odin-wi5-controller/blob/master/src/main/resources/floodlightdefault.properties), line `net.floodlightcontroller.odin.master.OdinMaster.masterPort = 2819`
 
-* In the Agent, you must create a monitor device (e.g. `mon0`) in addition to the wireless device (e.g. `wlan0`), but both interfaces must be up during operation. The reason is that a device in monitor mode does not send layer-2 ACKs.
+* In the Agent, you must create a monitor device (e.g. `mon0`) in addition to the wireless device (e.g. `wlan0`), but both interfaces must be up during operation. The reason is that a device in monitor mode does not send layer-2 ACKs, if the main interface is not active.
 
 * In the Agent, the name of the auxiliary interface MUST BE `wlan1`, and the corresponding `mon1`.
