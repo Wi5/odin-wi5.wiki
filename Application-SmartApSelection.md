@@ -35,6 +35,7 @@ RSSIi,j = alpha x new_RSSIi,j + (1-alpha) x old_RSSIi,j
 ## Behaviour of the application
 
 ###`RSSI` mode
+
 The application decides if a handover is needed when three conditions are accomplished:
 
 * there is an AP with better RSSI
@@ -44,9 +45,11 @@ The application decides if a handover is needed when three conditions are accomp
 * a power threshold is reached
 
 ###`FF` mode
+
 work in progress
 
 ###`BALANCER` mode
+
 work in progress
 
 ##Implementing the decision of the algorithm
