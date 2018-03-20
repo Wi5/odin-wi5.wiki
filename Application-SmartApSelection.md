@@ -10,7 +10,9 @@ It has different working modes (expressed in the `Mode` parameter of [`poolfile`
 
 * `BALANCER`: It performs load balancing at the same time.
 
-In this first implementation of the SmartAPSelection app, the application sends to the AP a scanning order, and then it requests the RSSI level received (uplink) of each of the STAs heared.
+## Input information
+
+The application sends to each AP a scanning order, requesting the RSSI level received (uplink) of each of the STAs heared.
 
 An example can be found in the following link:
 
@@ -29,12 +31,25 @@ In order to keep some historical data, the value of the RSSIi,j is obtained as:
 ```
 RSSIi,j = alpha x new_RSSIi,j + (1-alpha) x old_RSSIi,j
 ```
+
+## Behaviour of the application
+
+###`RSSI` mode
 The application decides if a handover is needed when three conditions are accomplished:
+
 * there is an AP with better RSSI
 
 * a hysteresis time has passed
 
 * a power threshold is reached
+
+###`FF` mode
+work in progress
+
+###`BALANCER` mode
+work in progress
+
+##Implementing the decision of the algorithm
 
 The figure shows the handoff scheme, in which we suppose that an STA is associated to AP1 (in channel 1). AP2 is in channel 6.
 
