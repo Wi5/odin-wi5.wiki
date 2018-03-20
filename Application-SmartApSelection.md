@@ -2,6 +2,14 @@ The code is [here](https://github.com/Wi5/odin-wi5-controller/blob/master/src/ma
 
 This proactive application uses the auxiliary wireless interface of each AP to scan in the channels used by Odin's APs. It creates a database with the heared STAs and their associated wireless parameters seen from each Wi-5 AP. Once the data is processed, it decides if any STA needs to be handed off to another AP.
 
+It has different working modes:
+
+* `RSSI`: Each STA is assigned to the AP in which it has the best RSSI.
+
+* `FF`: Each STA is assgned to the AP in which the Fittingness Factor is the highest, i.e. the available throughput is close to the required throughput.
+
+* `BALANCER`: It performs load balancing at the same time.
+
 In this first implementation of the SmartAPSelection app, the application sends to the AP a scanning order, and then it requests the RSSI level received (uplink) of each of the STAs heared.
 
 An example can be found in the following link:
@@ -19,7 +27,7 @@ STA3      RSSI3,1         RSSI3,2        RSSI3,3
 
 In order to keep some historical data, the value of the RSSIi,j is obtained as:
 ```
-RSSIi,j = alpha x old_RSSIi,j + (1-alpha) x new_RSSIi,j
+RSSIi,j = alpha x new_RSSIi,j + (1-alpha) x old_RSSIi,j
 ```
 The application decides if a handover is needed when three conditions are accomplished:
 * there is an AP with better RSSI
