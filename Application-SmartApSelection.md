@@ -2,7 +2,7 @@ The code is [here](https://github.com/Wi5/odin-wi5-controller/blob/master/src/ma
 
 This proactive application uses the auxiliary wireless interface of each AP to scan in the channels used by Odin's APs. It creates a database with the heared STAs and their associated wireless parameters seen from each Wi-5 AP. Once the data is processed, it decides if any STA needs to be handed off to another AP.
 
-It has different working modes (expressed in the `Mode` parameter of `poolfile`):
+It has different working modes (expressed in the `Mode` parameter of [`poolfile`](https://github.com/Wi5/odin-wi5-controller/blob/master/poolfile)):
 
 * `RSSI`: Each STA is assigned to the AP in which it has the best RSSI.
 
