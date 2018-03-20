@@ -10,7 +10,7 @@ It has different working modes (expressed in the `Mode` parameter of [`poolfile`
 
 * `BALANCER`: It performs load balancing at the same time.
 
-## Input information
+## Getting monitoring information
 
 The application sends to each AP a scanning order, requesting the RSSI level received (uplink) of each of the STAs heared.
 
@@ -34,7 +34,7 @@ RSSIi,j = alpha x new_RSSIi,j + (1-alpha) x old_RSSIi,j
 
 ## Behaviour of the application
 
-###`RSSI` mode
+### `RSSI` mode
 
 The application decides if a handover is needed when three conditions are accomplished:
 
@@ -44,15 +44,15 @@ The application decides if a handover is needed when three conditions are accomp
 
 * a power threshold is reached
 
-###`FF` mode
+### `FF` mode
 
 work in progress
 
-###`BALANCER` mode
+### `BALANCER` mode
 
 work in progress
 
-##Implementing the decision of the algorithm
+## Implementing the decisions of the algorithm
 
 The figure shows the handoff scheme, in which we suppose that an STA is associated to AP1 (in channel 1). AP2 is in channel 6.
 
