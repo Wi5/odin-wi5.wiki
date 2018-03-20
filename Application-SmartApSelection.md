@@ -32,7 +32,7 @@ In order to keep some historical data, the value of the RSSIi,j is obtained as:
 RSSIi,j = alpha x new_RSSIi,j + (1-alpha) x old_RSSIi,j
 ```
 
-## Behaviour of the application
+## Behaviour of the application. Different algorithms
 
 ### `RSSI` mode
 
