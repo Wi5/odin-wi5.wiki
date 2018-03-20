@@ -8,7 +8,7 @@ It has different working modes (expressed in the `Mode` parameter of [`poolfile`
 
 * `FF`: Each STA is assgned to the AP in which the Fittingness Factor is the highest, i.e. the available throughput is close to the required throughput.
 
-* `BALANCER`: It performs load balancing at the same time.
+* `BALANCER`: It performs load balancing and manages mobility at the same time.
 
 ## Getting monitoring information
 
