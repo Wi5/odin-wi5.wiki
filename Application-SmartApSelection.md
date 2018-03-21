@@ -52,6 +52,14 @@ work in progress
 
 work in progress
 
+It assures good link (`RSSI > SignalThreshold`).
+
+The number of STAS associated to each AP will be close to the average.
+
+This is the loop it follows:
+
+![smartAPselection scheme](https://github.com/Wi5/odin-wi5/blob/master/pictures/smartapselection.png)
+
 ## Implementing the decisions of the algorithm
 
 The figure shows the handoff scheme, in which we suppose that an STA is associated to AP1 (in channel 1). AP2 is in channel 6.
