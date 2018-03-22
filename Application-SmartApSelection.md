@@ -50,8 +50,6 @@ work in progress
 
 ### `BALANCER` mode
 
-work in progress
-
 It assures good link (`RSSI > SignalThreshold`).
 
 The number of STAS associated to each AP will be close to the average.
@@ -59,6 +57,31 @@ The number of STAS associated to each AP will be close to the average.
 This is the loop it follows:
 
 ![smartAPselection scheme](https://github.com/Wi5/odin-wi5/blob/master/pictures/smartapselection.png)
+
+The pseudo code implemented in the _"calculate best load balance"_ algorithm is:
+
+```
+Find all the APs able to hear any of the STAs with ( RSSI > threshold )
+
+Between these APs:
+
+	identify
+
+		APmin: AP with the minimum number of associated STAs (=minSTAs)
+
+		APmax: AP with the maximum number of associated STAs (=maxSTAs)
+
+	calculate
+
+		avgSTAs: Average number of associated STAs per AP
+
+
+if ( minSTAs < avgSTAs ) AND ( maxSTAs > avgSTAs )
+
+	STAtomove: STA that has the maximum RSSI in APmin
+
+	handoff STAtomove to APmin
+```
 
 ## Implementing the decisions of the algorithm
 
