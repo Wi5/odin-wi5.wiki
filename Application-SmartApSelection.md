@@ -61,7 +61,7 @@ This is the loop it follows:
 The pseudo code implemented in the _"calculate best load balance"_ algorithm is:
 
 ```
-Find all the APs able to hear any of the STAs with ( RSSI > threshold )
+Find all the APs able to hear any of the STAs with ( RSSI > SignalThreshold )
 
 Between these APs:
 
