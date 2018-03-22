@@ -46,7 +46,11 @@ The application decides if a handover is needed when three conditions are accomp
 
 ### `FF` mode
 
-work in progress
+The controller moves the STAs to the AP where the Fittingnes Factor has its max value.
+
+FF coef is calculated with the teoretical available throughput and the required one.
+
+![SmartAPselection FF](https://github.com/Wi5/odin-wi5/blob/master/pictures/SmartAPSelection_FF.png)
 
 ### `BALANCER` mode
 
