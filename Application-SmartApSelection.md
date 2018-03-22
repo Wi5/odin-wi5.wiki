@@ -62,6 +62,8 @@ This is the loop it follows:
 
 ![smartAPselection scheme](https://github.com/Wi5/odin-wi5/blob/master/pictures/smartapselection.png)
 
+A single STA can be handed off per cycle.
+
 The pseudo code implemented in the _"calculate best load balance"_ algorithm is:
 
 ```
