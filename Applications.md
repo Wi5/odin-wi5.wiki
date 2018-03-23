@@ -6,9 +6,11 @@ They can be found in the [applications directory](https://github.com/Wi5/odin-wi
 
 * [`Applications for Channel Assignmnent`](https://github.com/Wi5/odin-wi5/wiki/Applications-for-Channel-Assignment), able to modify the channel of the APs and their associated STAs.
 
-* [`MobilityManager`](https://github.com/Wi5/odin-wi5/wiki/Application-MobilityManager): It is a reactive application that is in charge of handoffs. When the STA moves, the origin AP reports this fact to the controller, and this triggers the whole proccess. The statistics obtained with the auxiliary wireless interface are used for selecting the best suited AP for the STA. A seamless handoff is run between the "origin" and the "destination" APs.
-
 * [`SmartApSelection`](https://github.com/Wi5/odin-wi5/wiki/Application-SmartApSelection):  It is a proactive application that is in charge of mobility management and load balancing simultaneously. It performs periodical scans, gets the information and, if needed, hands off STAs between APs.
+
+* [`SimpleLoadBalancer`](https://github.com/Wi5/odin-wi5-controller/blob/master/src/main/java/net/floodlightcontroller/odin/applications/SimpleLoadBalancer.java): It makes a distribution of the STAs between the APs. It uses a round-robin algorithm. Its main limitation is that it is not coordinated with mobility management.
+
+* [`MobilityManager`](https://github.com/Wi5/odin-wi5/wiki/Application-MobilityManager): It is a reactive application that is in charge of handoffs. When the STA moves, the origin AP reports this fact to the controller, and this triggers the whole proccess. The statistics obtained with the auxiliary wireless interface are used for selecting the best suited AP for the STA. A seamless handoff is run between the "origin" and the "destination" APs. It is not coordinated with load balancing.
 
 ### Applications for monitoring purposes
 
@@ -26,7 +28,6 @@ They can be found in the [applications directory](https://github.com/Wi5/odin-wi
 
 * [`OdinMobilityManager`](https://github.com/Wi5/odin-wi5-controller/blob/master/src/main/java/net/floodlightcontroller/odin/applications/OdinMobilityManager.java): It is an old version of [`MobilityManager`](https://github.com/Wi5/odin-wi5/wiki/Application-MobilityManager). The entity that starts the handoff is the destination AP, when it feels a new STA approaching. It only works if the APs are in the same channel.
 
-* [`SimpleLoadBalancer`](https://github.com/Wi5/odin-wi5-controller/blob/master/src/main/java/net/floodlightcontroller/odin/applications/SimpleLoadBalancer.java): It makes a distribution of the STAs between the APs. In principle, it uses a round-robin algorithm.
 
 ## Some things to take into account
 
