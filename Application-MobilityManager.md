@@ -1,6 +1,6 @@
 The code is [here](https://github.com/Wi5/odin-wi5-controller/blob/master/src/main/java/net/floodlightcontroller/odin/applications/MobilityManager.java).
 
-It is an application that performs a proactive handoff management.
+It is an application that performs a reactive management of the STA mobility.
 
 When the STA moves, this application uses the statistics obtained with the auxiliary wireless interface, for selecting the best suited AP for it. 
 
