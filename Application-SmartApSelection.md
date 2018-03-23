@@ -54,9 +54,7 @@ FF coef is calculated with the theoretical available throughput and the required
 
 ### `BALANCER` mode
 
-It assures good link (`RSSI > SignalThreshold`).
-
-The number of STAS associated to each AP will be close to the average.
+It assures good link (`RSSI > SignalThreshold`). At the same time, the number of STAs associated to each AP will be close to the average.
 
 This is the loop it follows:
 
