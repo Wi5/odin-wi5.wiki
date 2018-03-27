@@ -98,32 +98,31 @@ In addition to the application and its parameters, it is needed to define in the
 
 In this example, al STAs with an SSH session to 192.168.2.131 will be moved to VIP AP 192.168.1.2:
 
-![smartAPselection scheme](https://github.com/Wi5/odin-wi5/blob/master/pictures/smartapselection.png)
-![smartAPselection scheme](https://github.com/Wi5/odin-wi5/blob/master/pictures/smartapselection.png)
+![smartAPselection detector 1](https://github.com/Wi5/odin-wi5/blob/master/pictures/Detector00.jpeg)
+![smartAPselection detector 2](https://github.com/Wi5/odin-wi5/blob/master/pictures/Detector01.jpeg)
+![smartAPselection detector 3](https://github.com/Wi5/odin-wi5/blob/master/pictures/Detector02.jpeg)
+
+Configuration in poolfile:
 
 ```
-Find all the APs able to hear any of the STAs with ( RSSI > SignalThreshold )
+NAME pool-1
+NODES 192.168.1.13 192.168.1.14 192.168.1.15 192.168.1.2
+NETWORKS wi5-demo
 
-Between these APs:
+APPLICATION net.floodlightcontroller.odin.applications.SmartApSelection
+SMARTAPSELECTION 50 200 0 -60 4 0.8 0 DETECTOR 10 2000 SmartApSelectionLog.txt
 
-	identify
+VIPAP 192.168.1.2
 
-		APmin: AP with the minimum number of associated STAs (=minSTAs)
-
-		APmax: AP with the maximum number of associated STAs (=maxSTAs)
-
-	calculate
-
-		avgSTAs: Average number of associated STAs per AP
-
-
-if ( minSTAs < avgSTAs ) AND ( maxSTAs > avgSTAs )
-
-	STAtomove: STA that has the maximum RSSI in APmin
-
-	handoff STAtomove to APmin
 ```
-![SmartApSelection Detector]()
+
+Command in router:
+
+```
+
+iptables -t mangle -A PREROUTING -p tcp -d 192.168.2.131 --dport 22 -j TEE --gateway 192.168.100.200
+
+```
 
 ## Implementing the decisions of the algorithm
 
