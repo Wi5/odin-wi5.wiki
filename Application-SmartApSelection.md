@@ -114,6 +114,8 @@ NAME pool-1
 NODES 192.168.1.13 192.168.1.14 192.168.1.15 192.168.1.2
 NETWORKS wi5-demo
 
+DETECTION 192.168.1.200
+
 APPLICATION net.floodlightcontroller.odin.applications.SmartApSelection
 SMARTAPSELECTION 50 200 0 -60 4 0.8 0 DETECTOR 10 2000 SmartApSelectionLog.txt
 
