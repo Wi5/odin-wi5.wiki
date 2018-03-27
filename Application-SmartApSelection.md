@@ -10,6 +10,8 @@ It has different working modes (expressed in the `Mode` parameter of [`poolfile`
 
 * `BALANCER`: It performs load balancing and manages mobility at the same time.
 
+* `DETECTOR`: It uses the flows detected by the [`Detector Agent`](https://github.com/Wi5/odin-wi5-flow-detection) to move the STAs to a VIP AP.
+
 ## Getting monitoring information
 
 The application sends to each AP a scanning order, requesting the RSSI level received (uplink) of each of the STAs heared.
@@ -87,6 +89,41 @@ if ( minSTAs < avgSTAs ) AND ( maxSTAs > avgSTAs )
 	handoff STAtomove to APmin
 ```
 ![smartAPselection scheme](https://github.com/Wi5/odin-wi5/blob/master/pictures/SmartAPSelection_Balancer.png)
+
+### `DETECTOR` mode
+
+It allows to move an STA when a designated type of flow is detected by the [`Detector Agent`](https://github.com/Wi5/odin-wi5-flow-detection). The controller orders a handoff of the STA to a VIP AP. Once the flow is no longer active, the STA returns to the previous assigned AP.
+
+In addition to the application and its parameters, it is needed to define in the [`poolfile`](https://github.com/Wi5/odin-wi5-controller/blob/master/poolfile) the detector IP agent and the VIP AP IP (also included in the NODES section)
+
+In this example, al STAs with an SSH session to 192.168.2.131 will be moved to VIP AP 192.168.1.2:
+
+![smartAPselection scheme](https://github.com/Wi5/odin-wi5/blob/master/pictures/smartapselection.png)
+![smartAPselection scheme](https://github.com/Wi5/odin-wi5/blob/master/pictures/smartapselection.png)
+
+```
+Find all the APs able to hear any of the STAs with ( RSSI > SignalThreshold )
+
+Between these APs:
+
+	identify
+
+		APmin: AP with the minimum number of associated STAs (=minSTAs)
+
+		APmax: AP with the maximum number of associated STAs (=maxSTAs)
+
+	calculate
+
+		avgSTAs: Average number of associated STAs per AP
+
+
+if ( minSTAs < avgSTAs ) AND ( maxSTAs > avgSTAs )
+
+	STAtomove: STA that has the maximum RSSI in APmin
+
+	handoff STAtomove to APmin
+```
+![SmartApSelection Detector]()
 
 ## Implementing the decisions of the algorithm
 
