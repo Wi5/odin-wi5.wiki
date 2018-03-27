@@ -98,8 +98,13 @@ In addition to the application and its parameters, it is needed to define in the
 
 In this example, al STAs with an SSH session to 192.168.2.131 will be moved to VIP AP 192.168.1.2:
 
+Firstly, all STAs are associated to other AP different from VIP AP:
 ![smartAPselection detector 1](https://github.com/Wi5/odin-wi5/blob/master/pictures/Detector00.jpeg)
+
+A SSH flow is detected from STA 192.168.202, the controller moves it to AP VIP:
 ![smartAPselection detector 2](https://github.com/Wi5/odin-wi5/blob/master/pictures/Detector01.jpeg)
+
+Other SSH flow is detected from STA 192.168.208, the controller moves it to AP VIP:
 ![smartAPselection detector 3](https://github.com/Wi5/odin-wi5/blob/master/pictures/Detector02.jpeg)
 
 Configuration in poolfile:
