@@ -94,20 +94,20 @@ if ( minSTAs < avgSTAs ) AND ( maxSTAs > avgSTAs )
 
 It allows to move an STA when a designated type of flow is detected by the [`Detector Agent`](https://github.com/Wi5/odin-wi5-flow-detection). The controller orders a handoff of the STA to a VIP AP. Once the flow is no longer active, the STA returns to the previous assigned AP.
 
-In addition to the application and its parameters, it is needed to define in the [`poolfile`](https://github.com/Wi5/odin-wi5-controller/blob/master/poolfile) the detector IP agent and the VIP AP IP (also included in the NODES section)
+In addition to the application and its parameters, it is needed to define in the [`poolfile`](https://github.com/Wi5/odin-wi5-controller/blob/master/poolfile) the IP address of the detector agent and the IP address of a "VIP AP" (also included in the NODES section)
 
-In this example, al STAs with an SSH session to 192.168.2.131 will be moved to VIP AP 192.168.1.2:
+In this example, all STAs with an SSH session (`--dport 22`) to `192.168.2.131` will be moved to the VIP AP (`192.168.1.2`):
 
-Firstly, all STAs are associated to other AP different from VIP AP:
+Firstly, all STAs are associated (green) to other AP different from the VIP AP (brown):
 ![smartAPselection detector 1](https://github.com/Wi5/odin-wi5/blob/master/pictures/Detector00.jpeg)
 
-A SSH flow is detected from STA 192.168.202, the controller moves it to AP VIP:
+A SSH flow is detected from STA 192.168.202, the controller moves it to the VIP AP (gold):
 ![smartAPselection detector 2](https://github.com/Wi5/odin-wi5/blob/master/pictures/Detector01.jpeg)
 
-Other SSH flow is detected from STA 192.168.208, the controller moves it to AP VIP:
+Other SSH flow is detected from STA 192.168.208, the controller moves it to the VIP AP (gold):
 ![smartAPselection detector 3](https://github.com/Wi5/odin-wi5/blob/master/pictures/Detector02.jpeg)
 
-Configuration in poolfile:
+Configuration in [`poolfile`](https://github.com/Wi5/odin-wi5-controller/blob/master/poolfile):
 
 ```
 NAME pool-1
