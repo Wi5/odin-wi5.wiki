@@ -6,6 +6,8 @@ If you want to build it, follow the **[Steps for setting up your own Odin Wi5 En
 
 This is the **[terminology we are using](https://github.com/Wi5/odin-wi5/wiki/terminology)**.
 
+These are the **[Wi-5 applications](https://github.com/Wi5/odin-wi5/wiki/Applications)**.
+
 These are the **[schemes we are using](https://github.com/Wi5/odin-wi5/wiki/schemes)**.
 
 This is a **[list of supported routers](https://github.com/Wi5/odin-wi5/wiki/Supported-hardware)**.
