@@ -34,6 +34,20 @@ In order to keep some historical data, the value of the RSSIi,j is obtained as:
 RSSIi,j = alpha x new_RSSIi,j + (1-alpha) x old_RSSIi,j
 ```
 
+## Parameters of the application in [`poolfile`](https://github.com/Wi5/odin-wi5-controller/blob/master/poolfile)
+
+* `TimeToStart`(sec): There is an initial time interval after starting of the application, which gives the user a margin to start the APs.
+* `ScanningInterval`(msec)
+* `AddedTime`(msec)
+* `SignalThreshold`(dBm)
+* `Hysteresis`(sec): After a handoff, a node will not be moved again until this time has passed. Recommended value = `4`.
+* `Alpha`(0-1): A parameter that gives a different weight to historical RSSI data. Recommended value = `0.8`.
+* `Pause`(sec)
+* `Mode`. It selects the different modes for running the application. It can be `RSSI, FF, BALANCER, DETECTOR`.
+* `TxpowerSTA`(dBm)
+* `ThReqSTA`(kbps)
+* `Filename`: Name of the file where the log will be stored.
+
 ## Behaviour of the application. Different algorithms
 
 ### `RSSI` mode
