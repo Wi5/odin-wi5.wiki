@@ -44,8 +44,8 @@ RSSIi,j = alpha x new_RSSIi,j + (1-alpha) x old_RSSIi,j
 * `Alpha`(0-1): A parameter that gives a different weight to historical RSSI data. Recommended value = `0.8`.
 * `Pause`(sec)
 * `Mode`. It selects the different modes for running the application. It can be `RSSI, FF, BALANCER, DETECTOR`.
-* `TxpowerSTA`(dBm)
-* `ThReqSTA`(kbps)
+* `TxpowerSTA`(dBm). Only used in `FF` mode. It is an estimation of the transmission power of the STAs. The FittingnessFactor algorithm uses it to calculate the available throughput. It may range between 10 and 15 dBm.
+* `ThReqSTA`(kbps). Only used in `FF` mode. It represents the bandwidth required by the STAs. The FittingnessFactor algorithm uses it.
 * `Filename`: Name of the file where the log will be stored.
 
 ## Behaviour of the application. Different algorithms
