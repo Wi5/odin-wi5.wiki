@@ -36,10 +36,10 @@ RSSIi,j = alpha x new_RSSIi,j + (1-alpha) x old_RSSIi,j
 
 ## Parameters of the application in [`poolfile`](https://github.com/Wi5/odin-wi5-controller/blob/master/poolfile)
 
-* `TimeToStart`(sec): There is an initial time interval after starting of the application, which gives the user a margin to start the APs.
-* `ScanningInterval`(msec)
+* `TimeToStart`(sec). There is an initial time interval after starting of the application, which gives the user a margin to start the APs.
+* `ScanningInterval`(msec). It is the interval during which the AP scans on each channels, in order to build the RSSI matrix.
 * `AddedTime`(msec)
-* `SignalThreshold`(dBm)
+* `SignalThreshold`(dBm). It is used in `BALANCER` and `DETECTOR` modes. It represents the minimum RSSI value which is considered acceptable for moving a STA to an AP.
 * `Hysteresis`(sec): After a handoff, a node will not be moved again until this time has passed. Recommended value = `4`.
 * `Alpha`(0-1): A parameter that gives a different weight to historical RSSI data. Recommended value = `0.8`.
 * `Pause`(sec)
