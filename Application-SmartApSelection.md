@@ -36,16 +36,16 @@ RSSIi,j = alpha x new_RSSIi,j + (1-alpha) x old_RSSIi,j
 
 ## Parameters of the application in [`poolfile`](https://github.com/Wi5/odin-wi5-controller/blob/master/poolfile)
 
-* `TimeToStart`(sec). There is an initial time interval after starting of the application, which gives the user a margin to start the APs.
-* `ScanningInterval`(msec). It is the interval during which the AP scans on each channels, in order to build the RSSI matrix.
-* `AddedTime`(msec)
-* `SignalThreshold`(dBm). It is used in `BALANCER` and `DETECTOR` modes. It represents the minimum RSSI value which is considered acceptable for moving a STA to an AP.
+* `TimeToStart`(sec): There is an initial time interval after starting of the application, which gives the user a margin to start the APs.
+* `ScanningInterval`(msec): It is the interval during which the AP scans on each channels, in order to build the RSSI matrix.
+* `AddedTime`(msec): Interval after each scan to give time the agent to perform other tasks. For testing, recommended value = `0`.
+* `SignalThreshold`(dBm): It is used in `RSSI`, `BALANCER` and `DETECTOR` modes. It represents the minimum RSSI value which is considered acceptable for moving a STA to an AP.
 * `Hysteresis`(sec): After a handoff, a node will not be moved again until this time has passed. Recommended value = `4`.
 * `Alpha`(0-1): A parameter that gives a different weight to historical RSSI data. Recommended value = `0.8`.
-* `Pause`(sec)
-* `Mode`. It selects the different modes for running the application. It can be `RSSI, FF, BALANCER, DETECTOR`.
-* `TxpowerSTA`(dBm). Only used in `FF` mode. It is an estimation of the transmission power of the STAs. The FittingnessFactor algorithm uses it to calculate the available throughput. It may range between 10 and 15 dBm.
-* `ThReqSTA`(kbps). Only used in `FF` mode. It represents the bandwidth required by the STAs. The FittingnessFactor algorithm uses it.
+* `Pause`(sec): Interval after each assignation to give time the controller to perform other tasks. For testing, recommended value = `0`.
+* `Mode`: It selects the different modes for running the application. It can be `RSSI, FF, BALANCER, DETECTOR`.
+* `TxpowerSTA`(dBm): Only used in `FF` mode. It is an estimation of the transmission power of the STAs. The FittingnessFactor algorithm uses it to calculate the available throughput. It may range between 10 and 15 dBm.
+* `ThReqSTA`(kbps): Only used in `FF` mode. It represents the bandwidth required by the STAs. The FittingnessFactor algorithm uses it.
 * `Filename`: Name of the file where the log will be stored.
 
 ## Behaviour of the application. Different algorithms
