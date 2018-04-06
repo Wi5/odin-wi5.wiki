@@ -14,6 +14,8 @@ They can be found in the [applications directory](https://github.com/Wi5/odin-wi
 
 ### Applications for monitoring purposes
 
+* [`DemoStatistics`](https://github.com/Wi5/odin-wi5/wiki/Application-DemoStatistics): It allows the user to select between the Wi-5 APs and the associated STAs, and get detailed statistics of each of them, and also about the wireless environment.
+
 * [`ShowStatistics`](https://github.com/Wi5/odin-wi5/wiki/Application-ShowStatistics): It gets the statistics from the APs, and periodically shows them by the screen of the controller.
 
 * [`FlowDetectionManager`](https://github.com/Wi5/odin-wi5-controller/blob/master/src/main/java/net/floodlightcontroller/odin/applications/FlowDetectionManager.java): It gets the information from the [detection agent](https://github.com/Wi5/odin-wi5-flow-detection) and shows it by the screen of the controller.
