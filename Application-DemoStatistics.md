@@ -4,10 +4,9 @@ It presents a menu to the user, who can get different statistics from the APs an
 
 It distinguishes between
 
-```
-[DemoStatistics] 1) Internal statistics
-[DemoStatistics] 2) External statistics
-```
+* Internal statistics
+* External statistics
+
 
 ```
 [DemoStatistics] =======Internal statistics=======
