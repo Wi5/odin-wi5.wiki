@@ -8,6 +8,8 @@ It distinguishes between
 * External statistics
 
 
+This is an example of the internal statistics obtained in the internal wireless interface of an AP (Agent):
+
 ```
 [DemoStatistics] =======Internal statistics=======
 [DemoStatistics] Agent [0]: /192.168.1.13
