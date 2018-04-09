@@ -53,7 +53,7 @@ IP: 192.168.2.215
 		end time: 1519733574.344232353 sec
 ```
 
-Active scanning can also be used to gather information about the wireless environment:
+Passive scanning can also be used to gather information about the wireless environment:
 
 ```
 [DemoStatistics]
