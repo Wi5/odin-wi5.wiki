@@ -68,7 +68,7 @@ FF coef is calculated with the theoretical available throughput and the required
 
 This is the loop it follows:
 
-![smartAPselection scheme](https://github.com/Wi5/odin-wi5/blob/master/pictures/smartAPSelection_FF.png)
+![smartAPselection scheme](https://github.com/Wi5/odin-wi5/blob/master/pictures/smartAPselection_FF.png)
 
 And a screenshot:
 
@@ -80,7 +80,7 @@ It assures good link (`RSSI > SignalThreshold`). At the same time, the number of
 
 This is the loop it follows:
 
-![smartAPselection scheme](https://github.com/Wi5/odin-wi5/blob/master/pictures/smartAPSelection_Balancer.png)
+![smartAPselection scheme](https://github.com/Wi5/odin-wi5/blob/master/pictures/smartAPselection_Balancer.png)
 
 A single STA can be handed off per cycle.
 
@@ -118,7 +118,7 @@ In addition to the application and its parameters, it is needed to define in the
 
 This is the loop it follows:
 
-![smartAPselection scheme](https://github.com/Wi5/odin-wi5/blob/master/pictures/smartAPSelection_Detector.png)
+![smartAPselection scheme](https://github.com/Wi5/odin-wi5/blob/master/pictures/smartAPselection_Detector.png)
 
 In this example, all STAs with an SSH session (`--dport 22`) to `192.168.2.131` will be moved to the VIP AP (`192.168.1.2`):
 
