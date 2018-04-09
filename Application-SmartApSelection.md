@@ -66,6 +66,12 @@ The controller moves the STAs to the AP where the Fittingnes Factor has its max 
 
 FF coef is calculated with the theoretical available throughput and the required one.
 
+This is the loop it follows:
+
+![smartAPselection scheme](https://github.com/Wi5/odin-wi5/blob/master/pictures/smartAPSelection_FF.png)
+
+And a screenshot:
+
 ![SmartAPselection FF](https://github.com/Wi5/odin-wi5/blob/master/pictures/SmartAPSelection_FF.png)
 
 ### `BALANCER` mode
@@ -74,7 +80,7 @@ It assures good link (`RSSI > SignalThreshold`). At the same time, the number of
 
 This is the loop it follows:
 
-![smartAPselection scheme](https://github.com/Wi5/odin-wi5/blob/master/pictures/smartapselection.png)
+![smartAPselection scheme](https://github.com/Wi5/odin-wi5/blob/master/pictures/smartAPSelection_Balancer.png)
 
 A single STA can be handed off per cycle.
 
@@ -109,6 +115,10 @@ if ( minSTAs < avgSTAs ) AND ( maxSTAs > avgSTAs )
 It allows to move an STA when a designated type of flow is detected by the [`Detector Agent`](https://github.com/Wi5/odin-wi5-flow-detection). The controller orders a handoff of the STA to a VIP AP. Once the flow is no longer active, the STA returns to the previous assigned AP.
 
 In addition to the application and its parameters, it is needed to define in the [`poolfile`](https://github.com/Wi5/odin-wi5-controller/blob/master/poolfile) the IP address of the detector agent and the IP address of a "VIP AP" (also included in the NODES section)
+
+This is the loop it follows:
+
+![smartAPselection scheme](https://github.com/Wi5/odin-wi5/blob/master/pictures/smartAPSelection_Detector.png)
 
 In this example, all STAs with an SSH session (`--dport 22`) to `192.168.2.131` will be moved to the VIP AP (`192.168.1.2`):
 
