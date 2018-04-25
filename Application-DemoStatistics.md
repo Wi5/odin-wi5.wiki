@@ -1,6 +1,6 @@
 The code is [here](https://github.com/Wi5/odin-wi5-controller/blob/master/src/main/java/net/floodlightcontroller/odin/applications/DemoStatistics.java).
 
-It presents a menu to the user, who can get different statistics from the APs and the connected STAs..
+It presents a menu to the user, who can get different statistics from the APs and the connected STAs.
 
 It distinguishes between
 
