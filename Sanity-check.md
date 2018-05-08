@@ -15,3 +15,5 @@ This is a list of things that you must take into account before running Odin. Ot
 * In the Agent, you must create a monitor device (e.g. `mon0`) in addition to the wireless device (e.g. `wlan0`), but both interfaces must be up during operation. The reason is that a device in monitor mode does not send layer-2 ACKs, if the main interface is not active.
 
 * In the Agent, the name of the auxiliary interface MUST BE `wlan1`, and the corresponding `mon1`.
+
+* If the auxiliary interface is not created properly, check [this page](https://github.com/Wi5/odin-wi5/wiki/Solving-potential-problems-with-the-auxiliary-interface)
