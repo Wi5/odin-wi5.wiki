@@ -104,7 +104,32 @@ When the AP has finished the channel switch (including the switch of the associa
 ![Scheme of the operation of the ChannelAssignment application](https://github.com/Wi5/odin-wi5/blob/master/pictures/wi-5%20odin%20channel%20assignment%20scheme_v2.png)
 
 ### [ChannelAssignment based on Internal and External Interference Impact](https://github.com/Wi5/odin-wi5-controller/blob/master/src/main/java/net/floodlightcontroller/odin/applications/ChannelAssignment_II.java)
-It calculates the optimal channel assignment, but it also takes into account the Internal and External Interference Impact.
+It calculates the optimal channel assignment, but it also takes into account the External Interference Impact, the value of interference "heard" by al Wi-5 APs in all channels.
+
+Once the controller calculates the Internal Interference Impact, if it is above the `Threshold` assigned as parameter, the APs will scan in all channels with the auxiliary interface to create the External Interference Impact matrix. The algorithm will use both Interference Impact values to calculate the channel assignments.
+
+![Scheme of the operation of the ChannelAssignment_II application](https://github.com/Wi5/odin-wi5/blob/master/pictures/ChannelAssignmentII_v2.png)
+
+#### Parameters
+
+These are the parameters that the user can set for the application, using [poolfile](https://github.com/Wi5/odin-wi5-controller/blob/master/poolfile):
+
+- `TimeToStart`(sec): The application will wait some seconds before starting. It gives time to the user to start the agents.
+- `PauseBetweenScans`(sec): Time between successive scans.
+- `ScanningInterval`(sec): Time used for collecting the monitoring information. 
+- `AddedTime`(sec): An extra time after scanning (a margin). Recommended value: 1 second.
+- `NumberOfScans`: Number of scans to calculate the cumulative moving average and run the algorithm.
+- `Timeout`(sec): Time until order a rescan.
+- `Channel`: Channel used for the measurement of the distance (sending and hearing for special beacons). 
+- `Method`: Three values can be chosen: 
+  - `1`: Wi-5 algorithm. It will use the algorithm for optimal channel selection.
+  - `2`: Random channel selection.
+  - `3`: Least Congested Channel (LCC).
+- `Threshold`: If Internal Interference Impact is below this value, the algorithm will not be triggered. 
+- `Mode`: Two values can be chosen: 
+  - `auto`: The scans and algorithm will execute without user interaction
+  - `manual`: User will be able to choose channels and STAs' agents before scans and algorithm.
+- `Filename`: Optional, all console info will be stored in a file if this parameter is used.  
 
 ### [ChannelPrompt](https://github.com/Wi5/odin-wi5-controller/blob/master/src/main/java/net/floodlightcontroller/odin/applications/ChannelPrompt.java)
 Interactive (prompt-based) application, which allows the user to introduce a channel number for each AP throught the keyboard.
