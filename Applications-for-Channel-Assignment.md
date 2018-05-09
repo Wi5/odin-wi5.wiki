@@ -1,14 +1,9 @@
-There are three applications for channel assignment:
+There are four applications for channel assignment:
 
-- [ChannelAssignment initial version](https://github.com/Wi5/odin-wi5-controller/blob/master/src/main/java/net/floodlightcontroller/odin/applications/ChannelAssignment.java). Algorithm for optimal channel assignment, only based on the "distance in dBs" between APs. It takes monitoring info as an input, runs an algorithm and implements the resulting channel assigmnent in the APs, moving the AP itself and its associated STAs. It uses as an input the result of the [application for obtaining the distance in dBs](https://github.com/Wi5/odin-wi5/wiki/Application-ShowMatrixOfDistancedBs). This application integrates the [channel assignment algorithms](https://github.com/Wi5/Wi-5-Channel-Assignment) with the Wi-5 controller. For this aim, the Matlab code implementing the algorithm  has been exported as a Java library , which is integrated in the controller and can then be called from the channel assignment application. As the code is compiled previously, it can run fast and does not need the controller to have Matlab. However, you have to install [MATLAB Compiler Runtime (MCR)](https://www.mathworks.com/products/compiler/mcr.html) libraries in the Wi-5 controller. See [this](https://github.com/Wi5/odin-wi5/wiki/Applications-for-Channel-Assignment#additional-requirements-for-running-channelassignment).
+### [ChannelAssignment initial version](https://github.com/Wi5/odin-wi5-controller/blob/master/src/main/java/net/floodlightcontroller/odin/applications/ChannelAssignment.java) 
+Algorithm for optimal channel assignment, only based on the "distance in dBs" between APs. It takes monitoring info as an input, calculate the Internal Interference Impact and runs an algorithm and implements the resulting channel assigmnent in the APs, moving the AP itself and its associated STAs. It uses as an input the result of the [application for obtaining the distance in dBs](https://github.com/Wi5/odin-wi5/wiki/Application-ShowMatrixOfDistancedBs). This application integrates the [channel assignment algorithms](https://github.com/Wi5/Wi-5-Channel-Assignment) with the Wi-5 controller. For this aim, the Matlab code implementing the algorithm  has been exported as a Java library , which is integrated in the controller and can then be called from the channel assignment application. As the code is compiled previously, it can run fast and does not need the controller to have Matlab. However, you have to install [MATLAB Compiler Runtime (MCR)](https://www.mathworks.com/products/compiler/mcr.html) libraries in the Wi-5 controller. See [this](https://github.com/Wi5/odin-wi5/wiki/Applications-for-Channel-Assignment#additional-requirements-for-running-channelassignment).
 
-- [ChannelAssignment based on Internal and External Interference Impact](https://github.com/Wi5/odin-wi5-controller/blob/master/src/main/java/net/floodlightcontroller/odin/applications/ChannelAssignment_II.java). It calculates the optimal channel assignment, but it also takes into account the Internal and External Interference Impact.
-
-- [ChannelPrompt](https://github.com/Wi5/odin-wi5-controller/blob/master/src/main/java/net/floodlightcontroller/odin/applications/ChannelPrompt.java). Interactive (prompt-based) application, which allows the user to introduce a channel number for each AP throught the keyboard.
-
-- [ChannelLoop](https://github.com/Wi5/odin-wi5-controller/blob/master/src/main/java/net/floodlightcontroller/odin/applications/ChannelLoop.java). It performs a continuous loop (10 sec) between the 11 channels of 2.4 GHz. The application moves an AP between all the channels.
-
-## Parameters
+#### Parameters
 
 These are the parameters that the user can set for the application, using [poolfile](https://github.com/Wi5/odin-wi5-controller/blob/master/poolfile):
 
@@ -30,8 +25,7 @@ These are the parameters that the user can set for the application, using [poolf
   - `auto`: The scans and algorithm will execute without user interaction
   - `manual`: User will be able to choose channels and STAs' agents before scans and algorithm.
 - `Filename`: Optional, all console info will be stored in a file if this parameter is used.  
-
-## Delays
+#### Delays
 
 After the initial wait for agents’ connections, the application orders a scan, waits `ScanningInterval + AddedTime` seconds and gets the distance in dBm, doing that for each agent. It repeats the loop after `PauseBetweenScans` seconds for `NumberOfScans` times, each iteration saving the cumulative moving average.
 
@@ -51,8 +45,7 @@ As an example, the line `CHANNEL 30 30 2 1 3 7200 6 1` in `poolfile`, with 3 age
 
 `ProcessingTime` is the time required after each scanning. In our setup it is about 0.5 seconds.
 
-
-## How it works
+#### How it works
 
 The scheme of the operation of switching an AP with its associated STAs is illustrated in [ShowMatrixOfDistancedBs](https://github.com/Wi5/odin-wi5/wiki/Application-ShowMatrixOfDistancedBs). We also show here some parts of the log information shown by the controller.
 
@@ -110,7 +103,18 @@ When the AP has finished the channel switch (including the switch of the associa
 
 ![Scheme of the operation of the ChannelAssignment application](https://github.com/Wi5/odin-wi5/blob/master/pictures/wi-5%20odin%20channel%20assignment%20scheme_v2.png)
 
-## Additional requirements for running [ChannelAssignment](https://github.com/Wi5/odin-wi5-controller/blob/master/src/main/java/net/floodlightcontroller/odin/applications/ChannelAssignment.java)
+### [ChannelAssignment based on Internal and External Interference Impact](https://github.com/Wi5/odin-wi5-controller/blob/master/src/main/java/net/floodlightcontroller/odin/applications/ChannelAssignment_II.java)
+It calculates the optimal channel assignment, but it also takes into account the Internal and External Interference Impact.
+
+### [ChannelPrompt](https://github.com/Wi5/odin-wi5-controller/blob/master/src/main/java/net/floodlightcontroller/odin/applications/ChannelPrompt.java)
+Interactive (prompt-based) application, which allows the user to introduce a channel number for each AP throught the keyboard.
+
+### [ChannelLoop](https://github.com/Wi5/odin-wi5-controller/blob/master/src/main/java/net/floodlightcontroller/odin/applications/ChannelLoop.java)
+It performs a continuous loop (10 sec) between the 11 channels of 2.4 GHz. The application moves an AP between all the channels.
+
+***
+
+### Additional requirements for running [ChannelAssignment](https://github.com/Wi5/odin-wi5-controller/blob/master/src/main/java/net/floodlightcontroller/odin/applications/ChannelAssignment.java)
 
 You can also follow [the instructions here](https://github.com/Wi5/Wi-5-Channel-Assignment/blob/master/jar/README.odt)
 
@@ -131,7 +135,6 @@ You can also follow [the instructions here](https://github.com/Wi5/Wi-5-Channel-
 7. Go to the folder `for_redistribution_files_only` in the output file and copy the generated `.jar` file in order to deploy it on another computer.
 
 **Note**. A version generated with Matlab version R2015a (v8.5) can be downloaded from [here](https://github.com/Wi5/odin-wi5-controller/blob/master/lib/wi5.jar).
-
 
 ### Additional configurations required in the computer acting as the Wi-5 controller,
 
