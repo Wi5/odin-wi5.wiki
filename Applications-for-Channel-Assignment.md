@@ -25,6 +25,7 @@ These are the parameters that the user can set for the application, using [poolf
   - `1`: Wi-5 algorithm. It will use the algorithm for optimal channel selection.
   - `2`: Random channel selection.
   - `3`: Least Congested Channel (LCC).
+- `Threshold`: If Internal Interference Impact is below this value, the algorithm will not be triggered. 
 - `Mode`: Two values can be chosen: 
   - `auto`: The scans and algorithm will execute without user interaction
   - `manual`: User will be able to choose channels and STAs' agents before scans and algorithm.
