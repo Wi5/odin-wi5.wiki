@@ -108,7 +108,8 @@ It calculates the optimal channel assignment, but it also takes into account the
 
 Once the controller calculates the Internal Interference Impact, if it is above the `Threshold` assigned as parameter, the APs will scan in all channels with the auxiliary interface to create the External Interference Impact matrix. The algorithm will use both Interference Impact values to calculate the channel assignments.
 
-![Scheme of the operation of the ChannelAssignment_II application](https://github.com/Wi5/odin-wi5/blob/master/pictures/ChannelAssignmentII_v3.png|width=300)
+![Scheme of the operation of the ChannelAssignment_II application](https://github.com/Wi5/odin-wi5/blob/master/pictures/ChannelAssignmentII_v3.png | width=300)
+
 
 #### Parameters
 
