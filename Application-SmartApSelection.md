@@ -4,15 +4,15 @@ This proactive application uses the auxiliary wireless interface of each AP to s
 
 It has different working modes (expressed in the `Mode` parameter of [`poolfile`](https://github.com/Wi5/odin-wi5-controller/blob/master/poolfile)):
 
-* `RSSI`: Each STA is assigned to the AP in which it has the best RSSI.
+* [`RSSI`](https://github.com/Wi5/odin-wi5/wiki/Application-SmartApSelection#rssi-mode): Each STA is assigned to the AP in which it has the best RSSI.
 
-* `FF`: Each STA is assgned to the AP in which the Fittingness Factor is the highest, i.e. the available throughput is close to the required throughput.
+* [`FF`](https://github.com/Wi5/odin-wi5/wiki/Application-SmartApSelection#ff-mode): Each STA is assgned to the AP in which the Fittingness Factor is the highest, i.e. the available throughput is close to the required throughput.
 
-* `BALANCER`: It performs load balancing and manages mobility at the same time.
+* [`BALANCER`](https://github.com/Wi5/odin-wi5/wiki/Application-SmartApSelection#balancer-mode): It performs load balancing and manages mobility at the same time.
 
-* `JAIN-BALANCER`: It performs load balancing and manages mobility at the same time as the previous mode, but in this case using Jain's Fairness index algorithm.
+* [`JAIN-BALANCER`](https://github.com/Wi5/odin-wi5/wiki/Application-SmartApSelection#jain-balancer-mode): It performs load balancing and manages mobility at the same time as the previous mode, but in this case using Jain's Fairness index algorithm.
 
-* `DETECTOR`: It uses the flows detected by the [`Detector Agent`](https://github.com/Wi5/odin-wi5-flow-detection) to move the STAs to a VIP AP.
+* [`DETECTOR`](https://github.com/Wi5/odin-wi5/wiki/Application-SmartApSelection#detector-mode): It uses the flows detected by the [`Detector Agent`](https://github.com/Wi5/odin-wi5-flow-detection) to move the STAs to a VIP AP.
 
 ## Getting monitoring information
 
