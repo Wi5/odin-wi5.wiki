@@ -1,5 +1,13 @@
 There are four applications for channel assignment:
 
+* [ChannelAssignment initial version](https://github.com/Wi5/odin-wi5/wiki/Applications-for-Channel-Assignment#channelassignment-initial-version)
+
+* [ChannelAssignment based on Internal and External Interference Impact](https://github.com/Wi5/odin-wi5/wiki/Applications-for-Channel-Assignment#channelassignment-based-on-internal-and-external-interference-impact)
+
+* [ChannelPrompt](https://github.com/Wi5/odin-wi5/wiki/Applications-for-Channel-Assignment#channelprompt)
+
+* [ChannelLoop](https://github.com/Wi5/odin-wi5/wiki/Applications-for-Channel-Assignment#channelloop)
+
 ### [ChannelAssignment initial version](https://github.com/Wi5/odin-wi5-controller/blob/master/src/main/java/net/floodlightcontroller/odin/applications/ChannelAssignment.java) 
 Algorithm for optimal channel assignment, only based on the "distance in dBs" between APs. It takes monitoring info as an input, calculate the Internal Interference Impact and runs an algorithm and implements the resulting channel assigmnent in the APs, moving the AP itself and its associated STAs. It uses as an input the result of the [application for obtaining the distance in dBs](https://github.com/Wi5/odin-wi5/wiki/Application-ShowMatrixOfDistancedBs). This application integrates the [channel assignment algorithms](https://github.com/Wi5/Wi-5-Channel-Assignment) with the Wi-5 controller. For this aim, the Matlab code implementing the algorithm  has been exported as a Java library , which is integrated in the controller and can then be called from the channel assignment application. As the code is compiled previously, it can run fast and does not need the controller to have Matlab. However, you have to install [MATLAB Compiler Runtime (MCR)](https://www.mathworks.com/products/compiler/mcr.html) libraries in the Wi-5 controller: see [this](https://github.com/Wi5/odin-wi5/wiki/Applications-for-Channel-Assignment#additional-requirements-for-running-channelassignment).
 
