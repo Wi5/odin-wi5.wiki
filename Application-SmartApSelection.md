@@ -6,7 +6,7 @@ It has different working modes (expressed in the `Mode` parameter of [`poolfile`
 
 * [`RSSI`](https://github.com/Wi5/odin-wi5/wiki/Application-SmartApSelection#rssi-mode): Each STA is assigned to the AP in which it has the best RSSI.
 
-* [`FF`](https://github.com/Wi5/odin-wi5/wiki/Application-SmartApSelection#ff-mode): Each STA is assgned to the AP in which the Fittingness Factor is the highest, i.e. the available throughput is close to the required throughput.
+* [`FF`](https://github.com/Wi5/odin-wi5/wiki/Application-SmartApSelection#ff-mode): Each STA is assigned to the AP in which the Fittingness Factor is the highest, i.e. the available throughput is close to the required throughput.
 
 * [`BALANCER`](https://github.com/Wi5/odin-wi5/wiki/Application-SmartApSelection#balancer-mode): It performs load balancing and manages mobility at the same time.
 
