@@ -10,6 +10,8 @@ It has different working modes (expressed in the `Mode` parameter of [`poolfile`
 
 * `BALANCER`: It performs load balancing and manages mobility at the same time.
 
+* `JAIN-BALANCER`: It performs load balancing and manages mobility at the same time as the previous mode, but in this case using Jain's Fairness index algorithm.
+
 * `DETECTOR`: It uses the flows detected by the [`Detector Agent`](https://github.com/Wi5/odin-wi5-flow-detection) to move the STAs to a VIP AP.
 
 ## Getting monitoring information
@@ -109,6 +111,12 @@ if ( minSTAs < avgSTAs ) AND ( maxSTAs > avgSTAs )
 	handoff STAtomove to APmin
 ```
 ![smartAPselection scheme](https://github.com/Wi5/odin-wi5/blob/master/pictures/SmartAPSelection_Balancer.png)
+
+### `JAIN-BALANCER` mode
+
+It assures good link (`RSSI > SignalThreshold`). At the same time, the number of STAs associated to each AP is based on Jain's Fairness index algorithm.
+
+![smartAPselection jains](https://github.com/Wi5/odin-wi5/blob/master/pictures/SmartApSelection-JainBalancer.png)
 
 ### `DETECTOR` mode
 
