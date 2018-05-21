@@ -6,7 +6,7 @@ It has different working modes (expressed in the `Mode` parameter of [`poolfile`
 
 * [`RSSI`](https://github.com/Wi5/odin-wi5/wiki/Application-SmartApSelection#rssi-mode): Each STA is assigned to the AP in which it has the best RSSI.
 
-* [`FF`](https://github.com/Wi5/odin-wi5/wiki/Application-SmartApSelection#ff-mode): Each STA is assigned to the AP in which the Fittingness Factor is the highest, i.e. the available throughput is close to the required throughput.
+* [`FF`](https://github.com/Wi5/odin-wi5/wiki/Application-SmartApSelection#ff-mode): Each STA is assigned to the AP in which the Fittingness Factor is the highest and its RSSI is above the Threshold, i.e. the available throughput is close to the required throughput. 
 
 * [`BALANCER`](https://github.com/Wi5/odin-wi5/wiki/Application-SmartApSelection#balancer-mode): It performs load balancing and manages mobility at the same time.
 
@@ -64,13 +64,13 @@ The application decides if a handover is needed when three conditions are accomp
 
 ### `FF` mode
 
-The controller moves the STAs to the AP where the Fittingnes Factor has its max value.
+The controller moves the STAs to the AP where the Fittingnes Factor has its max value and its RSSI is above the Threshold parameter.
 
 FF coef is calculated with the theoretical available throughput and the required one.
 
 This is the loop it follows:
 
-![smartAPselection scheme](https://github.com/Wi5/odin-wi5/blob/master/pictures/smartAPselection_FF.png)
+![smartAPselection scheme](https://github.com/Wi5/odin-wi5/blob/master/pictures/smartAPselection_FF_Threshold.png)
 
 And a screenshot:
 
