@@ -1,8 +1,8 @@
 There are four applications for channel assignment:
 
-* [ChannelAssignment initial version](https://github.com/Wi5/odin-wi5/wiki/Applications-for-Channel-Assignment#channelassignment-initial-version)
+* [ChannelAssignment initial version](https://github.com/Wi5/odin-wi5/wiki/Applications-for-Channel-Assignment#channelassignment-initial-version). In "Manual mode" it allows the user to directly establish the channels of the APs.
 
-* [ChannelAssignment based on Internal and External Interference Impact](https://github.com/Wi5/odin-wi5/wiki/Applications-for-Channel-Assignment#channelassignment-based-on-internal-and-external-interference-impact)
+* [ChannelAssignment based on Internal and External Interference Impact](https://github.com/Wi5/odin-wi5/wiki/Applications-for-Channel-Assignment#channelassignment-based-on-internal-and-external-interference-impact). In "Manual mode" it allows the user to directly establish the channels of the APs.
 
 * [ChannelPrompt](https://github.com/Wi5/odin-wi5/wiki/Applications-for-Channel-Assignment#channelprompt)
 
@@ -13,7 +13,7 @@ There are four applications for channel assignment:
 ***
 
 ### [ChannelAssignment initial version](https://github.com/Wi5/odin-wi5-controller/blob/master/src/main/java/net/floodlightcontroller/odin/applications/ChannelAssignment.java) 
-Algorithm for optimal channel assignment, only based on the "distance in dBs" between APs. It takes monitoring info as an input, calculate the Internal Interference Impact and runs an algorithm and implements the resulting channel assigmnent in the APs, moving the AP itself and its associated STAs. It uses as an input the result of the [application for obtaining the distance in dBs](https://github.com/Wi5/odin-wi5/wiki/Application-ShowMatrixOfDistancedBs). 
+Algorithm for optimal channel assignment, only based on the "distance in dBs" between APs. It takes monitoring info as an input, calculate the Internal Interference Impact, runs an algorithm and implements the resulting channel assigmnent in the APs, changing the channel of the AP itself and that of its associated STAs. It uses as an input the result of the [application for obtaining the distance in dBs](https://github.com/Wi5/odin-wi5/wiki/Application-ShowMatrixOfDistancedBs).
 
 #### Parameters
 
