@@ -4,9 +4,9 @@ They can be found in the [applications directory](https://github.com/Wi5/odin-wi
 
 ### Applications that act on the wireless environment
 
-* [`Applications for Channel Assignmnent`](https://github.com/Wi5/odin-wi5/wiki/Applications-for-Channel-Assignment), able to modify the channel of the APs and their associated STAs.
+* [`Applications for Channel Assignmnent`](https://github.com/Wi5/odin-wi5/wiki/Applications-for-Channel-Assignment), able to modify the channel of the APs and their associated STAs. They also allow to obtain real-time statistics of the APs and their STAs.
 
-* [`SmartApSelection`](https://github.com/Wi5/odin-wi5/wiki/Application-SmartApSelection):  It is a proactive application that is in charge of mobility management and load balancing simultaneously. It performs periodical scans, gets the information and, if needed, hands off STAs between APs.
+* [`SmartApSelection`](https://github.com/Wi5/odin-wi5/wiki/Application-SmartApSelection):  It is a proactive application that is in charge of mobility management and load balancing simultaneously. It performs periodical scans, gets the information and, if needed, hands off STAs between APs. It has different modes for load balancing.
 
 * [`SimpleLoadBalancer`](https://github.com/Wi5/odin-wi5-controller/blob/master/src/main/java/net/floodlightcontroller/odin/applications/SimpleLoadBalancer.java): It makes a distribution of the STAs between the APs. It uses a round-robin algorithm. Its main limitation is that it is not coordinated with mobility management.
 
