@@ -1,8 +1,8 @@
 There are four applications for channel assignment:
 
-* [ChannelAssignment initial version](https://github.com/Wi5/odin-wi5/wiki/Applications-for-Channel-Assignment#channelassignment-initial-version). In "Manual mode" it allows the user to directly establish the channels of the APs.
+* [ChannelAssignment initial version](https://github.com/Wi5/odin-wi5/wiki/Applications-for-Channel-Assignment#channelassignment-initial-version). In "Auto" mode the scans and the algorithm are executed without user interaction. In "Manual" mode it allows the user to directly establish the channels of the APs.
 
-* [ChannelAssignment based on Internal and External Interference Impact](https://github.com/Wi5/odin-wi5/wiki/Applications-for-Channel-Assignment#channelassignment-based-on-internal-and-external-interference-impact). In "Manual mode" it allows the user to directly establish the channels of the APs.
+* [ChannelAssignment based on Internal and External Interference Impact](https://github.com/Wi5/odin-wi5/wiki/Applications-for-Channel-Assignment#channelassignment-based-on-internal-and-external-interference-impact). In "Auto" mode the scans and the algorithm are executed without user interaction. In "Manual" mode it allows the user to directly establish the channels of the APs.
 
 * [ChannelPrompt](https://github.com/Wi5/odin-wi5/wiki/Applications-for-Channel-Assignment#channelprompt)
 
