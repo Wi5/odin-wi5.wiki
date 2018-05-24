@@ -4,9 +4,6 @@ There are four applications for channel assignment:
 
 * [ChannelAssignment based on Internal and External Interference Impact](https://github.com/Wi5/odin-wi5/wiki/Applications-for-Channel-Assignment#channelassignment-based-on-internal-and-external-interference-impact). In "Auto" mode the scans and the algorithm are executed without user interaction. In "Manual" mode it allows the user to directly establish the channels of the APs.
 
-See the application running in the following video:
-[![ChannelAssignment Video](https://img.youtube.com/vi/0PjuekK8Q1s/0.jpg)](https://www.youtube.com/watch?v=0PjuekK8Q1s)
-
 * [ChannelPrompt](https://github.com/Wi5/odin-wi5/wiki/Applications-for-Channel-Assignment#channelprompt)
 
 * [ChannelLoop](https://github.com/Wi5/odin-wi5/wiki/Applications-for-Channel-Assignment#channelloop)
@@ -145,6 +142,9 @@ These are the parameters that the user can set for the application, using [poolf
   - `auto`: The scans and algorithm will execute without user interaction
   - `manual`: User will be able to choose channels and STAs' agents before scans and algorithm.
 - `Filename`: Optional, all console info will be stored in a file if this parameter is used.  
+
+See the application running in the following video:
+[![ChannelAssignment Video](https://img.youtube.com/vi/0PjuekK8Q1s/0.jpg)](https://www.youtube.com/watch?v=0PjuekK8Q1s)
 
 ### [ChannelPrompt](https://github.com/Wi5/odin-wi5-controller/blob/master/src/main/java/net/floodlightcontroller/odin/applications/ChannelPrompt.java)
 Interactive (prompt-based) application, which allows the user to introduce a channel number for each AP throught the keyboard.
