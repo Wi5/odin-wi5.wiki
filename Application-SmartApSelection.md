@@ -62,6 +62,9 @@ The application decides if a handover is needed when three conditions are accomp
 
 * a power threshold is reached
 
+See the application running in the following video:
+[![RSSI mode Video](https://img.youtube.com/vi/D4CQKXjhYng/0.jpg)](https://www.youtube.com/watch?v=D4CQKXjhYng)
+
 ### `FF` mode
 
 The controller moves the STAs to the AP where the Fittingnes Factor has its max value and its RSSI is above the Threshold parameter.
@@ -71,6 +74,10 @@ FF coef is calculated with the theoretical available throughput and the required
 This is the loop it follows:
 
 ![smartAPselection scheme](https://github.com/Wi5/odin-wi5/blob/master/pictures/smartAPselection_FF_Threshold.png)
+
+See the application running in the following videos:
+[![FF mode Video](https://img.youtube.com/vi/P_uNzFMOUyA/0.jpg)](https://www.youtube.com/watch?v=P_uNzFMOUyA)
+[![FF mode test Video](https://img.youtube.com/vi/IJvrdmGLgJc/0.jpg)](https://www.youtube.com/watch?v=IJvrdmGLgJc)
 
 And a screenshot:
 
@@ -118,6 +125,9 @@ It assures good link (`RSSI > SignalThreshold`). At the same time, the number of
 
 ![smartAPselection jains](https://github.com/Wi5/odin-wi5/blob/master/pictures/SmartApSelection-JainBalancer.png)
 
+See the application running in the following video:
+[![JAIN-BALANCER mode Video](https://img.youtube.com/vi/zEr9DvC5vSw/0.jpg)](https://www.youtube.com/watch?v=zEr9DvC5vSw)
+
 ### `DETECTOR` mode
 
 It allows to move an STA when a designated type of flow is detected by the [`Detector Agent`](https://github.com/Wi5/odin-wi5-flow-detection). The controller orders a handoff of the STA to a VIP AP. Once the flow is no longer active, the STA returns to the previous assigned AP.
@@ -162,6 +172,9 @@ Command in router:
 iptables -t mangle -A PREROUTING -p tcp -d 192.168.2.131 --dport 22 -j TEE --gateway 192.168.100.200
 
 ```
+
+See the application running in the following video:
+[![DETECTOR mode Video](https://img.youtube.com/vi/abziwppfWic/0.jpg)](https://www.youtube.com/watch?v=abziwppfWic)
 
 ## Implementing the decisions of the algorithm
 
