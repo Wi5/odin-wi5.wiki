@@ -2,7 +2,7 @@ The code is [here](https://github.com/Wi5/odin-wi5-controller/blob/master/src/ma
 
 It presents a menu to the user, who can get different statistics from the APs and the connected STAs.
 
-<iframe width="560" height="315" src="https://www.youtube.com/embed/8i_2XSsoT0k" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+[![DemoStatistics Video](https://img.youtube.com/vi/8i_2XSsoT0k/0.jpg)](https://www.youtube.com/watch?v=8i_2XSsoT0k)
 
 It distinguishes between
 
