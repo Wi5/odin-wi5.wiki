@@ -32,12 +32,14 @@ If you don’t have them, install these tools as root: **ncurses, svn, awk, buil
 * In Debian, you can use:
 
         apt-get update
-        apt-get install ncurses svn awk build-essential git
+        apt-get install ncurses subversion gawk build-essential git
+        apt-get install libssl-dev zlibc
 
 * In Ubuntu, you can do:
 
         apt-get update
-        apt-get install subversion libssl-dev zlibc zlib1g zlib1g-dev gzip gawk libncurses5-dev git build-essential
+        apt-get install subversion libssl-dev zlibc zlib1g zlib1g-dev gzip 
+        apt-get install gawk libncurses5-dev git build-essential
 
 ***
 
