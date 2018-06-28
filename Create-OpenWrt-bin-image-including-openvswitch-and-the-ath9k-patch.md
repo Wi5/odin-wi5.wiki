@@ -50,7 +50,7 @@ Create the folder were the source will be downloaded (e.g. openwrt )
 
 Clone the repository from git (https://dev.openwrt.org/wiki/GetSource)
 
-      ~/openwrt$ git clone git://git.openwrt.org/15.05/openwrt.git trunk
+      ~/openwrt$ git clone git://git.archive.openwrt.org/15.05/openwrt.git trunk
 
 ### Configure OpenWrt sources
 
