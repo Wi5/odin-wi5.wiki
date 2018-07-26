@@ -17,3 +17,5 @@ Each agent has an IP address on each plane:
 - Control plane: 192.168.1.x, eth1.1
 
 - Data plane: 192.168.2.x, eth1.2
+
+The router performs **NAT** between data plane addresses and its public address, in order to provide access to the Internet.
