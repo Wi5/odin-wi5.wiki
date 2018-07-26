@@ -18,4 +18,17 @@ Each agent has an IP address on each plane:
 
 - Data plane: 192.168.2.x, eth1.2
 
-The router performs **NAT** between data plane addresses and its public address, in order to provide access to the Internet.
+The machine acting as **router & DHCP server** performs **NAT** between data plane addresses and its public address, in order to provide access to the Internet. This is the script that runs in the router:
+
+ ```
+#!/bin/bash
+
+#Activate forwarding
+echo 1 > /proc/sys/net/ipv4/ip_forward
+
+#Configure NAT
+iptables -t nat -A POSTROUTING -o eth0 -j MASQUERADE
+
+#Initiate the dhcp server
+/etc/init.d/isc-dhcp-server start
+```
