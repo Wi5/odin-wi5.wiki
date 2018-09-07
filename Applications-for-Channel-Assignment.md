@@ -15,6 +15,8 @@ There are four applications for channel assignment:
 ### [ChannelAssignment initial version](https://github.com/Wi5/odin-wi5-controller/blob/master/src/main/java/net/floodlightcontroller/odin/applications/ChannelAssignment.java) 
 Algorithm for optimal channel assignment, only based on the "distance in dBs" between APs. It takes monitoring info as an input, calculates the Internal Interference Impact, runs an algorithm and implements the resulting channel assigmnent in the APs, changing the channel of the AP itself and that of its associated STAs. It uses as an input the result of the [application for obtaining the distance in dBs](https://github.com/Wi5/odin-wi5/wiki/Application-ShowMatrixOfDistancedBs).
 
+The code is [here](https://github.com/Wi5/odin-wi5-controller/blob/master/src/main/java/net/floodlightcontroller/odin/applications/ChannelAssignment.java).
+
 #### Parameters
 
 These are the parameters that the user can set for the application, using [poolfile](https://github.com/Wi5/odin-wi5-controller/blob/master/poolfile):
@@ -116,6 +118,9 @@ When the AP has finished the channel switch (including the switch of the associa
 ![Scheme of the operation of the ChannelAssignment application](https://github.com/Wi5/odin-wi5/blob/master/pictures/wi-5%20odin%20channel%20assignment%20scheme_v2.png)
 
 ### [ChannelAssignment based on Internal and External Interference Impact](https://github.com/Wi5/odin-wi5-controller/blob/master/src/main/java/net/floodlightcontroller/odin/applications/ChannelAssignment_II.java)
+
+The code is [here](https://github.com/Wi5/odin-wi5-controller/blob/master/src/main/java/net/floodlightcontroller/odin/applications/ChannelAssignment_II.java).
+
 It calculates the optimal channel assignment, but it also takes into account the External Interference Impact, the value of interference "heard" by al Wi-5 APs in all channels.
 
 Once the controller calculates the Internal Interference Impact, if it is above the `Threshold` assigned as parameter, the APs will scan in all channels with the auxiliary interface to create the External Interference Impact matrix. The algorithm will use both Interference Impact values to calculate the channel assignments.
