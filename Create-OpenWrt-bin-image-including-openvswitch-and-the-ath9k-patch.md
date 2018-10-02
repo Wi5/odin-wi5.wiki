@@ -257,7 +257,7 @@ You have to patch the `debug.c` file. The idea is that you include some new func
 ### Find the correct `debug.c` file and patch it
 
 The good one is this one (45324 bytes):
-         ~/openwrt/trunk/build_dir/target-mips_34kc_uClibc-0.9.33.2/linux-ar71xx_generic/compat-wireless-2014-05-22/drivers/net/wireless/ath/ath9k/debug.c
+         ``~/openwrt/trunk/build_dir/target-mips_34kc_uClibc-0.9.33.2/linux-ar71xx_generic/compat-wireless-2014-05-22/drivers/net/wireless/ath/ath9k/debug.c``
 
 ### Apply the patch on it
 
