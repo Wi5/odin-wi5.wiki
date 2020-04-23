@@ -20,7 +20,7 @@ You can find some information and results in this research paper. Please refer t
 
 You can find a [Presentation here](https://es.slideshare.net/josemariasaldana/wi5-advanced-features-for-lowcost-wifi-aps).
 
-Some useful information is available on the [Deliverables of the Wi-5 Project](http://www.wi5.eu/?page_id=30), especially in [Deliverable 3.1](http://www.wi5.eu/wp-content/uploads/2015/02/D3_1-Definition-of-the-performance-monitoring-mechanisms.pdf) about monitoring, [D3.2](http://www.wi5.eu/wp-content/uploads/2015/02/D3_2-Specification-of-Smart-AP-solutions-final.pdf) and [D3.3](http://www.wi5.eu/wp-content/uploads/2015/02/D3_3-Specification-of-Smart-AP-solutions-version2.pdf), which specify the developed solutions.
+Some useful information is available on the [Deliverables of the Wi-5 Project](https://cordis.europa.eu/project/id/644262), especially in [Deliverable 3.1](https://cordis.europa.eu/project/id/644262) about monitoring, [D3.2](https://cordis.europa.eu/project/id/644262) and [D3.3](https://cordis.europa.eu/project/id/644262), which specify the developed solutions.
 
 The original system is described in the following Masters' thesis:
 http://lalithsuresh.files.wordpress.com/2011/04/lalith-thesis.pdf
