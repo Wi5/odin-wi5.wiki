@@ -190,6 +190,10 @@ They are needed in order to change the channel of the auxiliary interface.
 
           Kernel modules / Libraries  /	kmod-lib-crc32c
 
+* **Optional**. If you want to use `confuse`library, add it in:
+
+          Libraries / confuse
+
 * Add the **Support for wireless debugging** in ath9k driver (this will call **debug.c**).
 
           Kernel modules / Wireless drivers / kmod-ath / Atheros wireless debugging
